@@ -4,6 +4,21 @@ An interactive map of influence and events, in chronological order and by topic,
 
 **Status:** pilot. The map page and the first topic (energy) are in the `review` branch, waiting for the author.
 
+## Open the map
+
+### ▶ [Open the map in your browser](https://marynaro.github.io/resurgam-influence-map/review/)
+
+Nothing to install. It works on a computer and on a phone.
+
+| Other ways | Where |
+|---|---|
+| Download the map as one file. Open it with a double click; it needs no installation and no internet | [resurgam-influence-map.html](https://github.com/MarynaRo/resurgam-influence-map/releases/download/review-download/resurgam-influence-map.html) |
+| All project files as a ZIP | [review branch](https://github.com/MarynaRo/resurgam-influence-map/archive/refs/heads/review.zip) |
+
+This is the **review version**: the content waits for the author's approval.
+
+The one-file copy is made automatically after each change of the `review` branch (`.github/workflows/download.yml`). To make it on your own computer: `python scripts/build_offline.py`. The files in the ZIP need a web server to run; the one-file copy does not.
+
 ## Source and permission
 
 All content comes from [resurgamhub.org](https://resurgamhub.org). The materials are used and adapted with the permission of the site owner. Every event and every influence link on the map points to its source article.
@@ -18,15 +33,6 @@ Nothing goes on the site before the author has evaluated it.
 | `review` | New data waiting for the author | https://marynaro.github.io/resurgam-influence-map/review/ |
 
 For each batch the author gets one checklist (a GitHub issue) in plain words. A batch moves from `review` to `main` only when every box is ticked.
-
-## Download
-
-| What | Where |
-|---|---|
-| The map as one file. Open it with a double click; it needs no installation and no internet | [resurgam-influence-map.html](https://github.com/MarynaRo/resurgam-influence-map/releases/download/review-download/resurgam-influence-map.html) (review version) |
-| All project files as a ZIP | [review branch](https://github.com/MarynaRo/resurgam-influence-map/archive/refs/heads/review.zip) |
-
-The one-file copy is made automatically after each change of the `review` branch (`.github/workflows/download.yml`). To make it on your own computer: `python scripts/build_offline.py`. The files in the ZIP need a web server to run; the one-file copy does not.
 
 ## What is in this repository
 
