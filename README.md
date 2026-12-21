@@ -33,6 +33,7 @@ For each batch the author gets one checklist (a GitHub issue) in plain words. A 
 | `docs/checklist-pilot-energy.md` | The review list for the author |
 | `scripts/build_data.py` | Checks the topic files and makes the merged data and the review list |
 | `data/countries.json` | Every country that the articles mention (173), with the articles for each. Made by `scripts/build_countries.py` |
+| `data/stories.json` | Guided stories for new readers (3). Checked by `scripts/build_stories.py`, which also writes `docs/checklist-stories.md` for the author |
 | `vendor/` | D3 (ISC licence) and country shapes from Natural Earth (public domain), so the page needs no outside server |
 
 ## Languages
