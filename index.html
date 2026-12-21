@@ -100,6 +100,41 @@ td.nowrap { white-space: nowrap; }
 .legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 .ctry { cursor: pointer; }
 .ctry:hover { stroke: var(--ink); stroke-width: 1.5px; }
+.tools { margin-bottom: 8px; }
+#hintBox > summary { display: none; }
+.phone-only { display: none !important; }
+/* Phone: a compact top, the picture high on the first screen, long texts folded away. */
+@media (max-width: 520px) {
+  .phone-only { display: revert !important; }
+  .wide-only { display: none !important; }
+  .viz-root { padding: 10px 10px 28px; }
+  .card { padding: 10px; margin-bottom: 10px; }
+  h1 { font-size: 1.1rem; }
+  .src { font-size: .8rem; margin-bottom: 8px; }
+  #story:not(.active) { padding: 0; border: 0; background: none; }
+  #storyToggle { display: block !important; width: 100%; text-align: left; }
+  #story:not(.open):not(.active) .storylist { display: none; }
+  .storylist { margin-top: 8px; }
+  .storylist button { flex: 1 1 100%; text-align: left; }
+  #app.in-story #controls { display: none; }
+  #dateRow { gap: 8px; }
+  #dateRow label { display: none; }
+  #play { order: 1; }
+  #prevEv { order: 2; min-width: 40px; }
+  #dateLabel { order: 3; min-width: 0; flex: 1 1 auto; text-align: center; }
+  #nextEv { order: 4; min-width: 40px; }
+  #moreBtn { order: 5; }
+  #slider { order: 6; flex: 1 1 100%; }
+  #controls:not(.more-open) #searchRow, #controls:not(.more-open) #filterRow { display: none; }
+  #viewCard { display: flex; flex-direction: column; }
+  .tabs { order: 1; flex-wrap: nowrap; overflow-x: auto; }
+  .tabs button, .tools button { flex: none; white-space: nowrap; }
+  #view { order: 2; }
+  .tools { order: 3; flex-wrap: nowrap; overflow-x: auto; margin: 8px 0 0; }
+  #caption { order: 4; }
+  #hintBox { order: 5; }
+  #hintBox > summary { display: list-item; cursor: pointer; font-size: .85rem; color: var(--ink2); margin-top: 8px; }
+}
 #prep { display: none; }
 [hidden] { display: none !important; }
 </style>
@@ -108,7 +143,7 @@ td.nowrap { white-space: nowrap; }
 <div class="viz-root">
 <div class="wrap">
   <h1 id="title">Resurgam influence and events map</h1>
-  <p class="src">Source: <a href="https://resurgamhub.org" target="_blank" rel="noopener">resurgamhub.org</a> — International information and analytical community Resurgam</p>
+  <p class="src">Source: <a href="https://resurgamhub.org" target="_blank" rel="noopener">resurgamhub.org</a><span class="wide-only"> — International information and analytical community Resurgam</span></p>
 
   <div class="card" id="prep">
     <p><strong>In preparation.</strong> The map has no approved content yet.</p>
@@ -118,14 +153,15 @@ td.nowrap { white-space: nowrap; }
   <div id="app" hidden>
     <div class="card" id="story" hidden></div>
 
-    <div class="card">
-      <div class="row">
+    <div class="card" id="controls">
+      <div class="row" id="dateRow">
         <button id="play" type="button" class="primary">▶ Play</button>
         <label class="small" for="slider">Date:</label>
         <input id="slider" type="range" min="0" max="83" step="1">
         <span id="dateLabel"></span>
-        <button id="prevEv" type="button" title="Go to the event before this one">‹ Previous event</button>
-        <button id="nextEv" type="button" title="Go to the next event">Next event ›</button>
+        <button id="prevEv" type="button" title="Go to the event before this one" aria-label="Previous event">‹<span class="wide-only"> Previous event</span></button>
+        <button id="nextEv" type="button" title="Go to the next event" aria-label="Next event"><span class="wide-only">Next event </span>›</button>
+        <button id="moreBtn" type="button" class="phone-only" aria-expanded="false">More</button>
       </div>
       <div class="row" id="searchRow">
         <input id="search" type="search" list="names" placeholder="Type a country or a name" aria-label="Search a country, a person or a company">
@@ -141,17 +177,17 @@ td.nowrap { white-space: nowrap; }
     </div>
 
     <div class="layout">
-      <div class="card">
+      <div class="card" id="viewCard">
         <div class="tabs" role="tablist">
-          <button role="tab" data-view="map" type="button">World map</button>
-          <button role="tab" data-view="network" type="button">Who influences whom</button>
+          <button role="tab" data-view="map" type="button" aria-label="World map"><span class="wide-only">World map</span><span class="phone-only">Map</span></button>
+          <button role="tab" data-view="network" type="button" aria-label="Who influences whom"><span class="wide-only">Who influences whom</span><span class="phone-only">Influence</span></button>
           <button role="tab" data-view="timeline" type="button">Timeline</button>
           <button role="tab" data-view="list" type="button">List</button>
         </div>
-        <div id="viewTools" class="row" style="margin-bottom:8px"></div>
+        <div id="viewTools" class="row tools"></div>
         <div id="view"></div>
         <button id="caption" type="button" title="Click to read more"></button>
-        <p class="hint" id="hint"></p>
+        <details id="hintBox" open><summary>How to read this</summary><p class="hint" id="hint"></p></details>
       </div>
       <div class="card" id="detail" aria-live="polite"></div>
     </div>
@@ -262,7 +298,12 @@ const sentence = l => `${aname(l.from)} has influence on ${aname(l.to)} through 
 const now = new Date();
 const NOW_I = Math.max(0, Math.min(83, (now.getFullYear() - 2021) * 12 + now.getMonth()));
 const state = { i: NOW_I, means: new Set(MEANS), actor: "", view: "map", sel: null, allYears: false, mapWorld: false,
-  siteLayer: true, showAll: false, netAll: false, story: null, caption: null, panTo: false };
+  siteLayer: true, showAll: false, netAll: false, story: null, storyOpen: false, caption: null, panTo: false };
+// Phone layout: the same page, more compact (see the styles for the same width).
+const phoneMq = window.matchMedia("(max-width: 520px)");
+const hintBox = document.getElementById("hintBox"), controls = document.getElementById("controls"), moreBtn = document.getElementById("moreBtn");
+hintBox.open = !phoneMq.matches; // on a phone the explaining text opens with a tap
+moreBtn.addEventListener("click", () => { const open = controls.classList.toggle("more-open"); moreBtn.setAttribute("aria-expanded", open); });
 const monthStart = i => new Date(2021, i, 1);
 const cutoff = () => monthStart(state.i + 1);
 const cutIso = () => { const d = cutoff(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`; };
@@ -392,10 +433,15 @@ function closeStory(redraw = true, keepDate = false) {
 function drawStory() {
   storyEl.hidden = !stories.length;
   if (!stories.length) return;
+  storyEl.classList.toggle("active", !!state.story);
+  storyEl.classList.toggle("open", state.storyOpen);
   if (!state.story) {
-    storyEl.innerHTML = `<div class="storyhead" style="margin-top:0">New here? Start with a story</div><div class="row">` +
+    // On a phone the stories are one button that opens the list.
+    storyEl.innerHTML = `<button type="button" id="storyToggle" class="phone-only" aria-expanded="${state.storyOpen}">${state.storyOpen ? "▾" : "▸"} New here? Start with a story</button>
+      <div class="storyhead wide-only" style="margin-top:0">New here? Start with a story</div><div class="row storylist">` +
       stories.map(s => `<button type="button" data-story="${esc(s.id)}">${esc(s.title)}</button>`).join("") + `</div>`;
-    storyEl.querySelectorAll("[data-story]").forEach(b => b.addEventListener("click", () => { state.story = { id: b.dataset.story, step: 0 }; applyStep(); }));
+    storyEl.querySelector("#storyToggle").addEventListener("click", () => { state.storyOpen = !state.storyOpen; drawStory(); });
+    storyEl.querySelectorAll("[data-story]").forEach(b => b.addEventListener("click", () => { state.story = { id: b.dataset.story, step: 0 }; state.storyOpen = false; applyStep(); }));
     return;
   }
   const s = stories.find(x => x.id === state.story.id), n = state.story.step, st = s.steps[n];
@@ -583,7 +629,9 @@ function directionLegend(name) { viewEl.insertAdjacentHTML("beforeend", directio
 // ---- world map ---------------------------------------------------------
 let mapZoom = null, mapW = 0;
 function renderMap() {
-  const H = Math.round(state.mapWorld ? Math.max(220, viewEl.clientWidth * 0.52) : Math.min(520, Math.max(300, viewEl.clientWidth * 0.8)));
+  // On a phone the map of Europe takes a bit more than half of the screen height.
+  const H = Math.round(state.mapWorld ? Math.max(220, viewEl.clientWidth * 0.52)
+    : phoneMq.matches ? Math.min(560, Math.max(300, window.innerHeight * 0.55)) : Math.min(520, Math.max(300, viewEl.clientWidth * 0.8)));
   toolButton("Europe", !state.mapWorld, () => { state.mapWorld = false; mapZoom = null; update(); });
   toolButton("World", state.mapWorld, () => { state.mapWorld = true; mapZoom = null; update(); });
   if (siteCountries.length) toolButton("All countries on the site", state.siteLayer, () => { state.siteLayer = !state.siteLayer; update(); });
@@ -701,7 +749,9 @@ function renderMap() {
         { anchor: "start", dx: 15, dy: 4, x0: n.x + 14, x1: n.x + 14 + wd, y0: n.y - 7, y1: n.y + 7 },
         { anchor: "end", dx: -15, dy: 4, x0: n.x - 14 - wd, x1: n.x - 14, y0: n.y - 7, y1: n.y + 7 }];
       let best = cand[0], low = Infinity;
-      cand.forEach((b, i) => { const cost = boxes.reduce((sum, o) => sum + (o.c === n.c ? 0 : cover(b, o)), 0) + i; if (cost < low) { low = cost; best = b; } });
+      // a name must also stay inside the picture: the part outside counts as covered
+      const outside = b => (Math.max(0, -(b.x0 + mapZoom.x)) + Math.max(0, b.x1 + mapZoom.x - w)) * 14 + (Math.max(0, -(b.y0 + mapZoom.y)) + Math.max(0, b.y1 + mapZoom.y - H)) * (b.x1 - b.x0);
+      cand.forEach((b, i) => { const cost = boxes.reduce((sum, o) => sum + (o.c === n.c ? 0 : cover(b, o)), 0) + outside(b) + i; if (cost < low) { low = cost; best = b; } });
       boxes.push({ ...best, c: null }); side.set(n.c, best);
     });
     cg.filter(c => side.has(c)).append("text").attr("class", "node-label").attr("text-anchor", c => side.get(c).anchor).style("font-size", 11 / k + "px")
@@ -828,7 +878,8 @@ function renderDetail() {
 // ---- update ------------------------------------------------------------
 function update() {
   const d = monthStart(state.i);
-  document.getElementById("dateLabel").textContent = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  document.getElementById("dateLabel").textContent = `${phoneMq.matches ? MONTHS[d.getMonth()].slice(0, 3) : MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  document.getElementById("app").classList.toggle("in-story", !!state.story);
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === state.view));
   usedMeans.forEach(m => chipButtons[m].setAttribute("aria-pressed", state.means.has(m)));
   const hidden = usedMeans.filter(m => !state.means.has(m)).length;
@@ -881,6 +932,7 @@ copyBtn.addEventListener("click", async () => {
   copyBtn.textContent = "Link copied"; setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1600);
 });
 if (location.hash.length > 1) readHash();
+phoneMq.addEventListener("change", () => { hintBox.open = !phoneMq.matches; });
 let rs = null, lastW = window.innerWidth;
 window.addEventListener("resize", () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rs); rs = setTimeout(update, 150); });
 update();
