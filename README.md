@@ -2,7 +2,20 @@
 
 An interactive map of influence and events, in chronological order and by topic, built from the articles of [resurgamhub.org](https://resurgamhub.org) — International information and analytical community Resurgam.
 
-**Status:** in preparation. The map is not built yet.
+**Status:** pilot. The map is built and waits for the author's approval. It lives in the `review` branch; this `main` branch gets it after the approval.
+
+## Open the map
+
+### ▶ [Open the map in your browser](https://marynaro.github.io/resurgam-influence-map/review/)
+
+Nothing to install. It works on a computer and on a phone.
+
+| Other ways | Where |
+|---|---|
+| Download the map as one file. Open it with a double click; it needs no installation and no internet | [resurgam-influence-map.html](https://github.com/MarynaRo/resurgam-influence-map/releases/download/review-download/resurgam-influence-map.html) |
+| All project files as a ZIP | [review branch](https://github.com/MarynaRo/resurgam-influence-map/archive/refs/heads/review.zip) |
+
+This is the **review version**: the content waits for the author's approval.
 
 ## Source and permission
 
