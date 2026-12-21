@@ -34,7 +34,7 @@ For each batch the author gets one checklist (a GitHub issue) in plain words. A 
 | `scripts/build_data.py` | Checks the topic files and makes the merged data and the review list |
 | `data/countries.json` | Every country that the articles mention (173), with the articles for each. Made by `scripts/build_countries.py` |
 | `data/stories.json` | Guided stories for new readers (3). Checked by `scripts/build_stories.py`, which also writes `docs/checklist-stories.md` for the author |
-| `vendor/` | D3 (ISC licence) and country shapes from Natural Earth (public domain), so the page needs no outside server |
+| `vendor/` | D3 (ISC licence) and country shapes from Natural Earth (public domain), so the page needs no outside server. `vendor/flags/` holds 25 round-cut flags from [flag-icons](https://github.com/lipis/flag-icons) 7.9.0 (MIT licence, text in `vendor/flags/LICENSE`); the page shows them inside the country circles. Crimea is drawn as part of Ukraine (borders of 1991): the page moves it when it loads, the map file is unchanged |
 
 ## Languages
 

@@ -12,7 +12,7 @@
   --m-energy: #257de0; --m-money: #f47230; --m-sanctions: #00b894; --m-law: #f2a600;
   --m-votes: #ee7fac; --m-diplomacy: #008a17; --m-media: #6a4ce2; --m-military: #ec4647;
   --wait: #8a5a00; --wait-bg: #fff4d6; --soft: #f1f1f1;
-  --c1: #dcdcdc; --c2: #c2c2c2; --c3: #a3a3a3; --c4: #808080;
+  --c1: #8db4e2; --c2: #c3bccb; --c3: #e6b592; --c4: #f09a4a;
 }
 @media (prefers-color-scheme: dark) {
   .viz-root {
@@ -22,7 +22,7 @@
     --m-energy: #338ced; --m-money: #e76624; --m-sanctions: #00a888; --m-law: #d28e05;
     --m-votes: #e24d8b; --m-diplomacy: #0aac23; --m-media: #9887ef; --m-military: #eb6263;
     --wait: #fbb315; --wait-bg: #3a2c05; --soft: #242424;
-    --c1: #353535; --c2: #484848; --c3: #5f5f5f; --c4: #7c7c7c;
+    --c1: #2c5a94; --c2: #5f5a7a; --c3: #96644a; --c4: #cf7a2c;
   }
 }
 * { box-sizing: border-box; }
@@ -72,6 +72,7 @@ button.chip[aria-pressed="true"] { background: var(--surface); color: var(--ink)
 .item:first-of-type { border-top: 0; }
 .item .when { font-weight: 600; font-size: .9rem; }
 .item p { margin: 2px 0 4px; }
+ul.arts { margin: 4px 0 10px; padding-left: 18px; } ul.arts li { margin: 0 0 6px; }
 .item .meta { font-size: .82rem; color: var(--ink2); }
 .badge { display: inline-block; font-size: .74rem; font-weight: 400; padding: 1px 7px; border-radius: 999px; background: var(--wait-bg); color: var(--wait); margin-left: 6px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
 .linkbtn { border: 0; background: none; padding: 0; color: var(--m-energy); text-decoration: underline; cursor: pointer; font: inherit; }
@@ -186,7 +187,41 @@ try {
   document.getElementById("prep").style.display = "block";
   return;
 }
+// The picture shows only countries and the European Union. What a person, a company, a party,
+// a pipeline or a foundation does counts for its country. The names stay in the texts and in the
+// articles, and the data files still hold every actor.
+let inner = []; // influence inside one country: no arrow, shown under the country
+{
+  const EU_BODIES = new Set(["european-commission", "european-parliament", "cjeu"]);
+  const countryActor = new Map(actors.filter(a => a.type === "country").map(a => [a.country, a.id]));
+  actors.forEach(a => {
+    if (a.type === "country" || a.id === "eu" || EU_BODIES.has(a.id) || countryActor.has(a.country)) return;
+    countryActor.set(a.country, "c-" + a.country); // a country that had no circle yet
+  });
+  const home = new Map(actors.map(a => [a.id, a.type === "country" || a.id === "eu" ? a.id : EU_BODIES.has(a.id) ? "eu" : countryActor.get(a.country)]));
+  const fold = id => home.get(id) || id;
+  links.forEach(l => { l.from = fold(l.from); l.to = fold(l.to); });
+  inner = links.filter(l => l.from === l.to);
+  links = links.filter(l => l.from !== l.to);
+  events.forEach(e => { e.actors = [...new Set(e.actors.map(fold))]; });
+  const made = [...countryActor].filter(([, id]) => id.startsWith("c-")).map(([c, id]) => ({ id, name: cname(c), type: "country", country: c }));
+  actors = actors.filter(a => a.type === "country" || a.id === "eu").concat(made);
+}
 try { world = await fetch("vendor/countries-110m.json").then(r => r.json()); } catch (err) { world = null; }
+// Ukraine in its borders of 1991: the map file draws Crimea with Russia, so the page moves it to Ukraine.
+if (world) {
+  try {
+    const gs = world.objects.countries.geometries, ru = gs.find(g => +g.id === 643), ua = gs.find(g => +g.id === 804);
+    const polys = g => (g.type === "Polygon" ? [g.arcs] : g.arcs);
+    const isCrimea = arcs => { const [lon, lat] = d3.geoCentroid(topojson.feature(world, { type: "Polygon", arcs })); return lon > 32.4 && lon < 36.8 && lat > 44.2 && lat < 46.3; };
+    const crimea = polys(ru).filter(isCrimea);
+    if (crimea.length) {
+      ru.type = "MultiPolygon"; ru.arcs = polys(ru).filter(a => !crimea.includes(a));
+      const merged = topojson.mergeArcs(world, polys(ua).concat(crimea).map(arcs => ({ type: "Polygon", arcs })));
+      ua.type = merged.type; ua.arcs = merged.arcs;
+    }
+  } catch (err) { /* keep the map as it is */ }
+}
 // Optional: every country that the site's articles mention, and the guided stories.
 let siteCountries = [], AR = new Map(), stories = [];
 try {
@@ -195,6 +230,8 @@ try {
   siteCountries = cs.map(c => ({ ...c, arts: c.articles.map(id => AR.get(id)).filter(Boolean).sort((a, b) => (a.date < b.date ? 1 : -1)) }));
 } catch (err) { siteCountries = []; }
 try { stories = await getJson("stories"); } catch (err) { stories = []; }
+// Round flags for the circles (flag-icons, MIT licence, saved in vendor/flags). BE stands for the European Union here.
+const flagUrl = c => `vendor/flags/${c === "BE" ? "eu" : c.toLowerCase()}.svg`;
 const SC = new Map(siteCountries.map(c => [c.key, c]));
 const STEPS = [[50, "c4", "50 or more"], [20, "c3", "20–49"], [5, "c2", "5–19"], [1, "c1", "1–4"]];
 document.getElementById("app").hidden = false;
@@ -210,7 +247,7 @@ function midOf(s) { const p = s.split("-").map(Number); return new Date(p[0], p.
 function nice(s) { const p = s.split("-"); return p.length === 1 ? p[0] : p.length === 2 ? `${MONTHS[+p[1] - 1]} ${p[0]}` : `${+p[2]} ${MONTHS[+p[1] - 1]} ${p[0]}`; }
 const when = e => (e.date_text || nice(e.date)) + (e.planned ? " (planned)" : "");
 events.forEach(e => { e.t0 = startOf(e.date); e.tm = midOf(e.date); });
-links.forEach(l => { l.t0 = l.start ? startOf(l.start) : new Date(1900, 0, 1); l.t1 = l.end ? startOf(l.end) : null; });
+links.concat(inner).forEach(l => { l.t0 = l.start ? startOf(l.start) : new Date(1900, 0, 1); l.t1 = l.end ? startOf(l.end) : null; });
 const sentence = l => `${aname(l.from)} has influence on ${aname(l.to)} through ${MEAN_TEXT[l.means][1]}`;
 
 // ---- state -------------------------------------------------------------
@@ -344,6 +381,7 @@ function svgRoot(h) {
   const w = Math.max(300, viewEl.clientWidth);
   const svg = d3.select(viewEl).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h).attr("role", "img");
   const defs = svg.append("defs");
+  defs.append("clipPath").attr("id", "round").attr("clipPathUnits", "objectBoundingBox").append("circle").attr("cx", 0.5).attr("cy", 0.5).attr("r", 0.5);
   usedMeans.forEach(m => defs.append("marker").attr("id", "arr-" + m).attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5)
     .attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto-start-reverse")
     .append("path").attr("d", "M0,1 L10,5 L0,9 z").attr("fill", `var(--m-${m})`));
@@ -472,7 +510,9 @@ function renderNetwork() {
     .attr("opacity", n => (!live.has(n.id) ? 0.15 : near(n) ? 1 : 0.3)).style("cursor", "pointer")
     .on("mousemove", (ev, n) => showTip(ev, `<b>${esc(aname(n.id))}</b><br>${TYPE_TEXT[A.get(n.id).type] || A.get(n.id).type}, ${esc(cname(A.get(n.id).country))}`))
     .on("mouseleave", hideTip).on("click", (ev, n) => select({ type: "actor", id: n.id }));
-  ng.append("circle").attr("r", r).attr("fill", "var(--surface)").attr("stroke", "var(--ink)").attr("stroke-width", 1.5).classed("sel", n => state.actor === n.id);
+  ng.append("circle").attr("r", r).attr("fill", "var(--surface)");
+  ng.append("image").attr("href", n => flagUrl(A.get(n.id).country)).attr("x", n => -r(n)).attr("y", n => -r(n)).attr("width", n => 2 * r(n)).attr("height", n => 2 * r(n)).attr("clip-path", "url(#round)");
+  ng.append("circle").attr("r", r).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 1.5).classed("sel", n => state.actor === n.id);
   ng.append("text").attr("class", "node-label").attr("text-anchor", "middle").attr("dy", n => -r(n) - 4)
     .text(n => (focus ? (near(n) ? short(aname(n.id), 24) : "") : (!full || n.deg >= 3 || w > 560 ? short(aname(n.id), 24) : "")));
   const zoom = d3.zoom().scaleExtent([0.6, 6]).on("zoom", ev => { netZoom = ev.transform; g.attr("transform", netZoom); });
@@ -488,8 +528,8 @@ function renderMap() {
   toolButton("World", state.mapWorld, () => { state.mapWorld = true; mapZoom = null; update(); });
   if (siteCountries.length) toolButton("All countries on the site", state.siteLayer, () => { state.siteLayer = !state.siteLayer; update(); });
   const layer = state.siteLayer && siteCountries.length;
-  hint.textContent = "A black circle shows where events happened; bigger means more events. An arrow shows influence from one country on another; the colour shows the kind. " +
-    (layer ? "The shade of a country shows how often resurgamhub.org writes about it (see the legend). " : "") + "Click a circle, an arrow or a country to read more.";
+  hint.textContent = "A circle with a flag shows where events happened; bigger means more events. An arrow shows influence from one country on another; the colour shows the kind. " +
+    (layer ? "The colour of a country shows how often resurgamhub.org writes about it: blue for few articles, orange for many (see the legend). " : "") + "Click a circle, an arrow or a country to read more.";
   const { svg, w } = svgRoot(H);
   const proj = d3.geoNaturalEarth1().fitSize([w, H], { type: "Sphere" });
   const path = d3.geoPath(proj);
@@ -506,8 +546,8 @@ function renderMap() {
     g.append("path").attr("d", path(topojson.feature(world, world.objects.land))).attr("fill", "var(--land)");
     if (layer) {
       const fill = c => { const n = artsOf(c).length; const st = STEPS.find(x => n >= x[0]); return st ? `var(--${st[1]})` : "var(--land)"; };
-      const tipOf = c => `<b>${esc(c.name)}</b><br>${artsOf(c).length} article${artsOf(c).length === 1 ? "" : "s"} mention it up to this date`;
-      g.selectAll("path.ctry").data(topojson.feature(world, world.objects.countries).features.map(f => ({ f, c: SC.get(String(f.id ?? f.properties.name)) })).filter(d => d.c))
+      const feats = topojson.feature(world, world.objects.countries).features.map(f => ({ f, c: SC.get(String(f.id ?? f.properties.name)) })).filter(d => d.c);
+      g.selectAll("path.ctry").data(feats)
         .join("path").attr("class", "ctry").attr("d", d => path(d.f)).attr("fill", d => fill(d.c)).attr("vector-effect", "non-scaling-stroke")
         .classed("sel", d => state.sel && state.sel.type === "sitecountry" && state.sel.id === d.c.key)
         .on("mousemove", (ev, d) => showTip(ev, tipOf(d.c))).on("mouseleave", hideTip).on("click", (ev, d) => select({ type: "sitecountry", id: d.c.key }));
@@ -547,11 +587,13 @@ function renderMap() {
     const cg = dotsG.selectAll("g").data(cs).join("g").attr("transform", c => `translate(${pos(c)})`).style("cursor", "pointer")
       .on("mousemove", (ev, c) => showTip(ev, `<b>${esc(cname(c))}</b><br>${byC.get(c) || 0} event${byC.get(c) === 1 ? "" : "s"} up to this date`))
       .on("mouseleave", hideTip).on("click", (ev, c) => select({ type: "country", id: c }));
-    cg.append("circle").attr("r", c => Math.max(3, rad(byC.get(c) || 0)) / k).attr("fill", "var(--ink)").attr("fill-opacity", 0.78)
-      .attr("stroke", "var(--surface)").attr("stroke-width", 2 / k).classed("sel", c => selC === c);
+    const fr = c => Math.max(7, rad(byC.get(c) || 0)) / k;
+    cg.append("circle").attr("r", fr).attr("fill", "var(--surface)");
+    cg.append("image").attr("href", flagUrl).attr("x", c => -fr(c)).attr("y", c => -fr(c)).attr("width", c => 2 * fr(c)).attr("height", c => 2 * fr(c)).attr("clip-path", "url(#round)");
+    cg.append("circle").attr("r", fr).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 1.5 / k).classed("sel", c => selC === c);
     cg.append("circle").attr("r", c => Math.max(14, rad(byC.get(c) || 0) + 4) / k).attr("fill", "transparent");
     cg.append("text").attr("class", "node-label").attr("text-anchor", "middle").style("font-size", 11 / k + "px")
-      .style("stroke-width", 3 / k + "px").attr("dy", c => -(Math.max(3, rad(byC.get(c) || 0)) + 4) / k)
+      .style("stroke-width", 3 / k + "px").attr("dy", c => -(Math.max(7, rad(byC.get(c) || 0)) + 4) / k)
       .text(c => (c === selC || k > k0 * 1.6 || (byC.get(c) || 0) >= 3 || agg.filter(d => d.a === c || d.b === c).length >= 3 ? cname(c) : ""));
   }
   const zoom = d3.zoom().scaleExtent([1, 40]).on("zoom", ev => { mapZoom = ev.transform; draw(); });
@@ -577,7 +619,7 @@ function renderList() {
   viewEl.innerHTML = `<div class="tablewrap"><table><thead><tr><th>Date</th><th>What happened</th><th>Article</th></tr></thead><tbody>` +
     ev.map(e => `<tr><td class="nowrap">${esc(when(e))}</td><td>${esc(e.text)}</td><td>${srcLinks(e)}</td></tr>`).join("") +
     `</tbody></table></div><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Who has influence on whom</th><th>Kind</th><th>How</th><th>Article</th></tr></thead><tbody>` +
-    ls.map(l => `<tr><td>${esc(aname(l.from))} → ${esc(aname(l.to))}</td><td class="nowrap">${chip(l.means)}</td><td>${esc(l.text)}</td><td>${srcLinks(l)}</td></tr>`).join("") +
+    ls.concat(inner.filter(l => active(l) && touchesActor(l))).map(l => `<tr><td>${l.from === l.to ? "Inside " + esc(aname(l.from)) : esc(aname(l.from)) + " → " + esc(aname(l.to))}</td><td class="nowrap">${chip(l.means)}</td><td>${esc(l.text)}</td><td>${srcLinks(l)}</td></tr>`).join("") +
     `</tbody></table></div>`;
 }
 
@@ -608,6 +650,19 @@ function articleList(c) {
     (list.length > n ? `<p><button type="button" id="showAll">Show all ${list.length} articles</button></p>` : "") +
     (list.length ? "" : '<p class="small">No articles up to this date.</p>');
 }
+const innerHtml = l => `<div class="item"><div class="when">Inside ${esc(aname(l.from))}: ${MEAN_TEXT[l.means][1]}${waiting(l)}</div>
+  <p>${esc(l.text)}</p><div class="meta">${chip(l.means)}
+  ${l.start ? " since " + esc(nice(l.start)) + (l.start_estimated ? " (estimate)" : "") : ""}${l.end ? " until " + esc(nice(l.end)) : ""}</div>
+  <div class="meta">Read the article: ${srcLinks(l)}</div></div>`;
+// One list of the articles behind everything that is shown for a country.
+function sourceList(items) {
+  const seen = new Map();
+  items.forEach(x => (x.sources || []).forEach(a => { if (!seen.has(a.url)) seen.set(a.url, a); }));
+  const list = [...seen.values()].sort((a, b) => ((a.date || "") < (b.date || "") ? 1 : -1));
+  return `<h3>Articles (${list.length})</h3>` + (list.length ? `<ul class="arts">` + list.map(a =>
+    `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title.trim())}</a>${a.date ? ` <span class="small">${esc(nice(a.date.slice(0, 10)))}</span>` : ""}</li>`).join("") + `</ul>`
+    : `<p class="small">Nothing up to this date.</p>`);
+}
 const siteByName = name => siteCountries.find(c => c.name === name);
 function renderDetail() {
   const el = document.getElementById("detail"), s = state.sel;
@@ -621,7 +676,8 @@ function renderDetail() {
   } else if (s.type === "event") {
     html = `<h2>What happened</h2>${eventHtml(events.find(e => e.id === s.id))}`;
   } else if (s.type === "link") {
-    html = `<h2>Influence</h2>${linkHtml(links.find(l => l.id === s.id))}`;
+    const il = inner.find(l => l.id === s.id);
+    html = il ? `<h2>Inside ${esc(aname(il.from))}</h2>${innerHtml(il)}` : `<h2>Influence</h2>${linkHtml(links.find(l => l.id === s.id))}`;
   } else if (s.type === "sitecountry") {
     const c = SC.get(s.id);
     html = `<h2>${esc(c.name)}</h2><p class="small">${artsOf(c).length} articles on resurgamhub.org mention this country up to the date you chose. This list is made automatically.</p>${articleList(c)}`;
@@ -635,8 +691,10 @@ function renderDetail() {
     const out = links.filter(l => active(l) && (isA ? l.from === s.id : inC(l.from)));
     const inn = links.filter(l => active(l) && (isA ? l.to === s.id : inC(l.to) && !inC(l.from)));
     const ev = events.filter(e => (happened(e) || e.planned) && (isA ? e.actors.includes(s.id) : e.place.includes(s.id))).sort(byDate);
-    html = `<h2>${esc(isA ? a.name : cname(s.id))}</h2>` + (isA ? `<p class="small">${esc(TYPE_TEXT[a.type] || a.type)}, ${esc(cname(a.country))}</p>` : "") +
-      `<h3>Has influence on others (${out.length})</h3>${out.map(linkHtml).join("") || none("Nothing at this date.")}
+    const ins = inner.filter(l => active(l) && (isA ? l.from === s.id : inC(l.from)));
+    html = `<h2>${esc(isA ? a.name : cname(s.id))}</h2>` + sourceList([...out, ...inn, ...ins, ...ev]) +
+      `<h3>Inside this country (${ins.length})</h3>${ins.map(innerHtml).join("") || none("Nothing at this date.")}
+       <h3>Has influence on others (${out.length})</h3>${out.map(linkHtml).join("") || none("Nothing at this date.")}
        <h3>Others have influence on it (${inn.length})</h3>${inn.map(linkHtml).join("") || none("Nothing at this date.")}
        <h3>What happened (${ev.length})</h3>${ev.map(eventHtml).join("") || none("Nothing up to this date.")}`;
     const sc = !isA && siteByName(cname(s.id));
