@@ -1,0 +1,155 @@
+{
+ "key": "bosnia-gas",
+ "article": "3ee67278-ae0a-4167-bc61-13c56247604a",
+ "events": [
+  {
+   "id": "e-bosnia-01",
+   "date": "2025-01",
+   "place": [
+    "BA"
+   ],
+   "actors": [
+    "bosnia",
+    "southern-interconnector",
+    "aafs",
+    "usa",
+    "croatia"
+   ],
+   "text": "The Parliament of Bosnia and Herzegovina approves the Southern Interconnector, a 236 km gas pipeline to Croatia. The American company AAFS Infrastructure and Energy is involved in building it."
+  },
+  {
+   "id": "e-bosnia-02",
+   "date": "2025-06",
+   "date_text": "first half of 2025",
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "usa",
+    "eu"
+   ],
+   "text": "The US provides more than half of the LNG imports of the EU and the UK. Total LNG imports grow by 40% to about 75 billion cubic metres in the half year."
+  },
+  {
+   "id": "e-bosnia-03",
+   "date": "2025-09",
+   "place": [
+    "TR"
+   ],
+   "actors": [
+    "botas",
+    "turkey",
+    "usa"
+   ],
+   "text": "Türkiye's BOTAŞ signs a contract with the US for LNG supplies until 2045."
+  },
+  {
+   "id": "e-bosnia-04",
+   "date": "2025-11",
+   "place": [
+    "BA"
+   ],
+   "actors": [
+    "republika-srpska",
+    "serbia",
+    "eastern-interconnector"
+   ],
+   "text": "The government of Republika Srpska approves the Eastern Interconnector, a gas link to Serbia."
+  },
+  {
+   "id": "e-bosnia-05",
+   "date": "2025-12",
+   "date_text": "date not given in the article",
+   "place": [
+    "TR"
+   ],
+   "actors": [
+    "turkey",
+    "russia",
+    "turkstream"
+   ],
+   "text": "Türkiye extends its contracts for Russian gas through TurkStream for only one year, not the ten years Moscow expected."
+  },
+  {
+   "id": "e-bosnia-06",
+   "date": "2026-03-31",
+   "place": [
+    "RS"
+   ],
+   "actors": [
+    "serbia",
+    "gazprom"
+   ],
+   "text": "End date of Serbia's temporarily extended contract for Russian gas. Belgrade negotiates gas purchases through the EU's joint mechanism."
+  }
+ ],
+ "links": [
+  {
+   "id": "l-bosnia-01",
+   "from": "russia",
+   "to": "serbia",
+   "means": "energy",
+   "start": "2025",
+   "text": "Gazprom provides about 80% of Serbia's gas imports, through TurkStream and long-term contracts.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-bosnia-02",
+   "from": "russia",
+   "to": "republika-srpska",
+   "means": "energy",
+   "start": "2025-11",
+   "text": "Three levels of dependence: TurkStream, then Serbia's gas system, then Republika Srpska as the final consumer. The Eastern Interconnector can keep Russian gas and Moscow's political leverage in Bosnia and Herzegovina."
+  },
+  {
+   "id": "l-bosnia-03",
+   "from": "serbia",
+   "to": "republika-srpska",
+   "means": "energy",
+   "start": "2025-11",
+   "text": "The Eastern Interconnector connects Republika Srpska directly to Serbia's gas system."
+  },
+  {
+   "id": "l-bosnia-04",
+   "from": "usa",
+   "to": "bosnia",
+   "means": "energy",
+   "start": "2025-01",
+   "text": "Washington backs the Southern Interconnector as an alternative to TurkStream. It promotes American gas and strengthens US influence in the Balkans."
+  },
+  {
+   "id": "l-bosnia-05",
+   "from": "trump",
+   "to": "aafs",
+   "means": "money",
+   "start": "2025-01",
+   "text": "AAFS is represented by Jesse Binnall, a lawyer of the Trump campaign, and Joe Flynn, brother of Michael Flynn: business circles loyal to the President carry out the project."
+  },
+  {
+   "id": "l-bosnia-06",
+   "from": "eu",
+   "to": "bosnia",
+   "means": "law",
+   "start": "2025",
+   "text": "Moving away from Russian gas is a condition for EU accession talks. EU energy rules limit the room for hidden energy ties between local elites and Russian structures.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-bosnia-07",
+   "from": "turkey",
+   "to": "russia",
+   "means": "energy",
+   "start": "2025",
+   "text": "TurkStream is the only route left for Russian gas to Europe. If Ankara closes it, Russia loses the European market, including the Balkans.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-bosnia-08",
+   "from": "usa",
+   "to": "eu",
+   "means": "energy",
+   "start": "2025",
+   "text": "A new dependence is forming: by 2030 Europe could get 75–80% of its LNG from the US, which makes the EU sensitive to prices and political decisions in Washington."
+  }
+ ]
+}

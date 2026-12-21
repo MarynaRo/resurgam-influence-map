@@ -1,0 +1,192 @@
+{
+ "key": "orban-oil",
+ "article": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+ "events": [
+  {
+   "id": "e-orban-01",
+   "date": "1991",
+   "place": [
+    "HU"
+   ],
+   "actors": [
+    "mol"
+   ],
+   "text": "MOL is created by merging nine state-owned oil and gas enterprises."
+  },
+  {
+   "id": "e-orban-02",
+   "date": "2009",
+   "place": [
+    "HU"
+   ],
+   "actors": [
+    "surgutneftegas",
+    "omv",
+    "mol",
+    "hungary"
+   ],
+   "text": "Russia's Surgutneftegas buys 21.2% of MOL from Austria's OMV for €1.4 billion. MOL's management and the Hungarian authorities refuse to recognise it as a legitimate shareholder."
+  },
+  {
+   "id": "e-orban-03",
+   "date": "2009",
+   "place": [
+    "HR"
+   ],
+   "actors": [
+    "hernadi",
+    "mol",
+    "ina",
+    "croatia"
+   ],
+   "text": "MOL chairman Hernádi is accused of arranging a €10 million bribe to Croatian Prime Minister Ivo Sanader for a controlling stake in INA. Croatian courts later sentence Hernádi in absentia to two years and Sanader to six years; Hungary refuses to extradite Hernádi."
+  },
+  {
+   "id": "e-orban-04",
+   "date": "2011",
+   "place": [
+    "HU"
+   ],
+   "actors": [
+    "hungary",
+    "orban",
+    "surgutneftegas",
+    "mol"
+   ],
+   "text": "The Hungarian government buys back the 21.2% stake in MOL from Surgutneftegas for €1.88 billion, using IMF loan funds, and becomes MOL's largest shareholder."
+  },
+  {
+   "id": "e-orban-05",
+   "date": "2019",
+   "end": "2021",
+   "place": [
+    "HU"
+   ],
+   "actors": [
+    "hungary",
+    "mol",
+    "mcc",
+    "corvinus-foundation"
+   ],
+   "text": "The government moves 10% of MOL each to the Corvinus foundation and the MCC Foundation. One fifth of MOL's profit no longer goes to the state budget, and a future government needs a two-thirds majority to take the shares back."
+  },
+  {
+   "id": "e-orban-06",
+   "date": "2022",
+   "place": [
+    "HU"
+   ],
+   "actors": [
+    "mcc",
+    "mol"
+   ],
+   "text": "MCC's assets pass $1.3 billion. Dividends from MOL shares bring it about €50 million a year."
+  },
+  {
+   "id": "e-orban-07",
+   "date": "2023",
+   "place": [
+    "HU"
+   ],
+   "actors": [
+    "mcc",
+    "libri"
+   ],
+   "text": "MCC takes 99% of Libri Group, the dominant company in Hungary's book market, and begins to change its editorial direction. Several authors leave the publisher."
+  },
+  {
+   "id": "e-orban-08",
+   "date": "2026",
+   "date_text": "by April 2026",
+   "place": [
+    "RS"
+   ],
+   "actors": [
+    "mol",
+    "gazprom-neft",
+    "nis",
+    "serbia"
+   ],
+   "text": "MOL acquires a stake in Serbia's only oil refiner from Gazprom Neft, after US sanctions over its Russian ownership."
+  }
+ ],
+ "links": [
+  {
+   "id": "l-orban-01",
+   "from": "russia",
+   "to": "hungary",
+   "means": "energy",
+   "start": "2011",
+   "text": "A political discount on Urals crude through the Druzhba pipeline works as a hidden fund for Orbán's system.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-orban-02",
+   "from": "mol",
+   "to": "fidesz",
+   "means": "money",
+   "start": "2011",
+   "text": "MOL's excess profits pay, through the \"Robin Hood tax\" and a tax on the Brent–Urals price spread, for low utility prices (Rezsicsökkentés) that keep rural and low-income voters with Fidesz.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-orban-03",
+   "from": "mol",
+   "to": "mcc",
+   "means": "money",
+   "start": "2019",
+   "text": "MCC holds 10% of MOL and receives about €50 million a year in dividends, outside state oversight."
+  },
+  {
+   "id": "l-orban-04",
+   "from": "hernadi",
+   "to": "corvinus-foundation",
+   "means": "money",
+   "start": "2019",
+   "text": "Hernádi leads MOL and also chairs the foundation's supervisory board: he helps make the profit and helps decide how the dividends are spent."
+  },
+  {
+   "id": "l-orban-05",
+   "from": "mcc",
+   "to": "fidesz",
+   "means": "media",
+   "start": "2019",
+   "text": "MCC, led by Balázs Orbán, trains a conservative elite for Fidesz and spreads the government's narratives in Hungary and abroad, also through the Libri book group."
+  },
+  {
+   "id": "l-orban-06",
+   "from": "mcc",
+   "to": "reform-uk",
+   "means": "money",
+   "start": "2022",
+   "text": "MCC provides 90% of the funding of the British branch of the Roger Scruton Legacy Foundation, which is linked to an adviser of Nigel Farage, and pays British commentators as visiting fellows.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-orban-07",
+   "from": "mol",
+   "to": "slovakia",
+   "means": "energy",
+   "start": "2011",
+   "text": "MOL fully owns Slovnaft, Slovakia's largest refinery. This helps to align Fico and Orbán on keeping Russian oil.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-orban-08",
+   "from": "hungary",
+   "to": "eu",
+   "means": "votes",
+   "start": "2022",
+   "text": "Budapest blocks support for Ukraine and joint sanctions, using an \"energy crisis\" as the reason, while income from Russian oil keeps flowing.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-orban-09",
+   "from": "mol",
+   "to": "serbia",
+   "means": "money",
+   "start": "2026",
+   "text": "MOL expands in the region with a stake in Serbia's oil refiner, and also tried to buy Lukoil's assets in Romania. This advances Hungarian and, at times, Russian interests in Eastern Europe."
+  }
+ ]
+}

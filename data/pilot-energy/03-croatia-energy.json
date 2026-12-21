@@ -1,0 +1,183 @@
+{
+ "key": "croatia-energy",
+ "article": "5d0589c9-0789-4138-af68-26f638d311e9",
+ "events": [
+  {
+   "id": "e-croatia-01",
+   "date": "1979",
+   "place": [
+    "HR"
+   ],
+   "actors": [
+    "adria",
+    "croatia"
+   ],
+   "text": "The JANAF (Adria) pipeline is built. It connects the port of Omišalj with refineries in Central and Eastern Europe."
+  },
+  {
+   "id": "e-croatia-02",
+   "date": "2021-01",
+   "place": [
+    "HR"
+   ],
+   "actors": [
+    "krk-lng",
+    "croatia"
+   ],
+   "text": "The LNG terminal on the island of Krk starts commercial operation. Its capacity later grows from 2.6 to 6.1 billion cubic metres a year."
+  },
+  {
+   "id": "e-croatia-03",
+   "date": "2022",
+   "place": [
+    "HR"
+   ],
+   "actors": [
+    "croatia",
+    "russia"
+   ],
+   "text": "Croatia stops importing Russian crude oil, which was 27.2% of its imports in 2021."
+  },
+  {
+   "id": "e-croatia-04",
+   "date": "2024",
+   "place": [
+    "HR"
+   ],
+   "actors": [
+    "usa",
+    "croatia",
+    "krk-lng"
+   ],
+   "text": "The US supplies 58.3% of Croatia's gas imports (1.51 billion cubic metres), followed by Algeria, Trinidad and Tobago, and Nigeria."
+  },
+  {
+   "id": "e-croatia-05",
+   "date": "2025-12",
+   "date_text": "end of 2025",
+   "place": [
+    "HR"
+   ],
+   "actors": [
+    "croatia",
+    "russia"
+   ],
+   "text": "Croatia's exemption from sanctions for Russian vacuum gas oil ends."
+  },
+  {
+   "id": "e-croatia-06",
+   "date": "2026-02",
+   "date_text": "after the Druzhba stop, early 2026",
+   "place": [
+    "HR"
+   ],
+   "actors": [
+    "croatia",
+    "adria",
+    "hungary",
+    "slovakia",
+    "mol"
+   ],
+   "text": "Croatia offers to cover the full needs of the Hungarian and Slovak refineries through the Adria pipeline, but refuses to carry Russian oil."
+  },
+  {
+   "id": "e-croatia-07",
+   "date": "2026-02",
+   "date_text": "early 2026",
+   "place": [
+    "HU",
+    "SK"
+   ],
+   "actors": [
+    "orban",
+    "fico",
+    "ukraine",
+    "druzhba"
+   ],
+   "text": "The governments of Orbán and Fico use the Druzhba stop for political pressure and accuse Kyiv of an artificial blockade."
+  },
+  {
+   "id": "e-croatia-08",
+   "date": "2026-03",
+   "date_text": "first quarter of 2026",
+   "place": [
+    "HR"
+   ],
+   "actors": [
+    "rijeka-refinery",
+    "ina",
+    "mol"
+   ],
+   "text": "The Rijeka refinery goes into commercial operation after a €700 million modernisation. It now makes its own vacuum gas oil, which ends the need to import it from Russia."
+  }
+ ],
+ "links": [
+  {
+   "id": "l-croatia-01",
+   "from": "croatia",
+   "to": "hungary",
+   "means": "energy",
+   "start": "2021",
+   "text": "Croatia is an alternative route for Hungary: oil through the Adria pipeline and gas through the Krk terminal, where MVM CEEnergy has booked capacity and a ten-year Shell contract for 200 million cubic metres a year.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-croatia-02",
+   "from": "croatia",
+   "to": "slovakia",
+   "means": "energy",
+   "start": "2026-01",
+   "text": "The Adria pipeline can supply the Slovnaft refinery with non-Russian oil."
+  },
+  {
+   "id": "l-croatia-03",
+   "from": "mol",
+   "to": "slovakia",
+   "means": "money",
+   "start": "2026-01",
+   "text": "MOL wants to keep the profit from the Urals discount: non-Russian oil through Adria costs Bratislava more than five times as much to transport as oil through Druzhba."
+  },
+  {
+   "id": "l-croatia-04",
+   "from": "usa",
+   "to": "croatia",
+   "means": "energy",
+   "start": "2021",
+   "text": "The US is Croatia's key partner for gas: American LNG through Krk has grown every year since the terminal opened.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-croatia-05",
+   "from": "mol",
+   "to": "croatia",
+   "means": "money",
+   "start": "2009",
+   "text": "MOL owns 49% of INA, the company that runs Croatia's only working refinery. The Croatian government holds 45%.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-croatia-06",
+   "from": "croatia",
+   "to": "bosnia",
+   "means": "energy",
+   "start": "2025",
+   "text": "The planned Southern Interconnector from Krk gives Bosnia and Herzegovina its first real alternative to Russian gas through Serbia."
+  },
+  {
+   "id": "l-croatia-07",
+   "from": "hungary",
+   "to": "ukraine",
+   "means": "diplomacy",
+   "start": "2026-01-27",
+   "text": "Orbán's government blames Kyiv for the Druzhba stop and ignores the Russian attack that caused it."
+  },
+  {
+   "id": "l-croatia-08",
+   "from": "slovakia",
+   "to": "ukraine",
+   "means": "diplomacy",
+   "start": "2026-01-27",
+   "text": "Fico's government blames Kyiv for the Druzhba stop and ignores the Russian attack that caused it."
+  }
+ ]
+}

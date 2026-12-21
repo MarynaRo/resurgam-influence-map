@@ -1,0 +1,1127 @@
+[
+ {
+  "id": "l-gunvor-02",
+  "from": "russia",
+  "to": "gunvor",
+  "means": "money",
+  "start": "1997",
+  "text": "Gunvor grew on Russian oil and on Timchenko's closeness to Putin. The speed of the Lukoil deal, its unclear financing and this history show that the tie to the Kremlin was not cut.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "b65af4e0-d793-4d9f-bbc8-c986e8302bbe",
+    "title": "The end of Lukoil's resale scheme with Gunvor",
+    "url": "https://resurgamhub.org/analytics/north-america/usa/international-relations/the-end-of-lukoil-s-resale-scheme-with-gunvor",
+    "date": "2025-11-11"
+   }
+  ]
+ },
+ {
+  "id": "l-nis-01",
+  "from": "russia",
+  "to": "serbia",
+  "means": "energy",
+  "start": "2008",
+  "text": "Russian companies own more than 56% of NIS. This gives Moscow a hold on Serbia's fuel supply, jobs and regional development, and stops Belgrade from joining sanctions.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "ebbf1b43-8da5-4019-bd79-a225a830fc1a",
+    "title": "The Balkan Energy Loop: NIS, sanctions and the transformation of Russian influence",
+    "url": "https://resurgamhub.org/analytics/europe/eu/the-balkan-energy-loop-nis-sanctions-and-the-transformation-of-russian-influence",
+    "date": "2026-01-03"
+   }
+  ]
+ },
+ {
+  "id": "l-croatia-05",
+  "from": "mol",
+  "to": "croatia",
+  "means": "money",
+  "start": "2009",
+  "text": "MOL owns 49% of INA, the company that runs Croatia's only working refinery. The Croatian government holds 45%.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5d0589c9-0789-4138-af68-26f638d311e9",
+    "title": "Croatia's energy passport and its role in the CEE energy system",
+    "url": "https://resurgamhub.org/analytics/europe/eu/croatia-s-energy-passport-and-its-role-in-the-cee-energy-system",
+    "date": "2026-03-21"
+   }
+  ]
+ },
+ {
+  "id": "l-orban-01",
+  "from": "russia",
+  "to": "hungary",
+  "means": "energy",
+  "start": "2011",
+  "text": "A political discount on Urals crude through the Druzhba pipeline works as a hidden fund for Orbán's system.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
+    "date": "2026-04-11"
+   }
+  ]
+ },
+ {
+  "id": "l-orban-02",
+  "from": "mol",
+  "to": "fidesz",
+  "means": "money",
+  "start": "2011",
+  "text": "MOL's excess profits pay, through the \"Robin Hood tax\" and a tax on the Brent–Urals price spread, for low utility prices (Rezsicsökkentés) that keep rural and low-income voters with Fidesz.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
+    "date": "2026-04-11"
+   }
+  ]
+ },
+ {
+  "id": "l-orban-07",
+  "from": "mol",
+  "to": "slovakia",
+  "means": "energy",
+  "start": "2011",
+  "text": "MOL fully owns Slovnaft, Slovakia's largest refinery. This helps to align Fico and Orbán on keeping Russian oil.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
+    "date": "2026-04-11"
+   }
+  ]
+ },
+ {
+  "id": "l-orban-03",
+  "from": "mol",
+  "to": "mcc",
+  "means": "money",
+  "start": "2019",
+  "text": "MCC holds 10% of MOL and receives about €50 million a year in dividends, outside state oversight.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
+    "date": "2026-04-11"
+   }
+  ]
+ },
+ {
+  "id": "l-orban-04",
+  "from": "hernadi",
+  "to": "corvinus-foundation",
+  "means": "money",
+  "start": "2019",
+  "text": "Hernádi leads MOL and also chairs the foundation's supervisory board: he helps make the profit and helps decide how the dividends are spent.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
+    "date": "2026-04-11"
+   }
+  ]
+ },
+ {
+  "id": "l-orban-05",
+  "from": "mcc",
+  "to": "fidesz",
+  "means": "media",
+  "start": "2019",
+  "text": "MCC, led by Balázs Orbán, trains a conservative elite for Fidesz and spreads the government's narratives in Hungary and abroad, also through the Libri book group.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
+    "date": "2026-04-11"
+   }
+  ]
+ },
+ {
+  "id": "l-croatia-01",
+  "from": "croatia",
+  "to": "hungary",
+  "means": "energy",
+  "start": "2021",
+  "text": "Croatia is an alternative route for Hungary: oil through the Adria pipeline and gas through the Krk terminal, where MVM CEEnergy has booked capacity and a ten-year Shell contract for 200 million cubic metres a year.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5d0589c9-0789-4138-af68-26f638d311e9",
+    "title": "Croatia's energy passport and its role in the CEE energy system",
+    "url": "https://resurgamhub.org/analytics/europe/eu/croatia-s-energy-passport-and-its-role-in-the-cee-energy-system",
+    "date": "2026-03-21"
+   }
+  ]
+ },
+ {
+  "id": "l-croatia-04",
+  "from": "usa",
+  "to": "croatia",
+  "means": "energy",
+  "start": "2021",
+  "text": "The US is Croatia's key partner for gas: American LNG through Krk has grown every year since the terminal opened.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5d0589c9-0789-4138-af68-26f638d311e9",
+    "title": "Croatia's energy passport and its role in the CEE energy system",
+    "url": "https://resurgamhub.org/analytics/europe/eu/croatia-s-energy-passport-and-its-role-in-the-cee-energy-system",
+    "date": "2026-03-21"
+   }
+  ]
+ },
+ {
+  "id": "l-eudep-01",
+  "from": "russia",
+  "to": "eu",
+  "means": "energy",
+  "start": "2021",
+  "end": "2027-12",
+  "text": "For decades the EU depended on one supplier that used energy as a political tool again and again. The dependence fell from 45% of gas imports in 2021 to 13% in 2025.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3bf2cc62-ab79-41fd-b023-e3a93412c72a",
+    "title": "How is the European Union getting rid of its energy dependence on Russia?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/how-is-the-european-union-getting-rid-of-its-energy-dependence-on-russia-",
+    "date": "2025-12-06"
+   }
+  ]
+ },
+ {
+  "id": "l-fico-05",
+  "from": "eu",
+  "to": "slovakia",
+  "means": "money",
+  "start": "2021",
+  "text": "EU funds limit Fico's room for conflict with Brussels: €3.25 billion net in 2025, and about 70% of public investment in 2021–2023. A freeze would hurt more than the loss of cheap Russian gas.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "86e65a79-932c-4298-a950-0aaf9198a4dc",
+    "title": "Why Fico opposes phasing out Russian gas even as Slovakia seeks alternatives",
+    "url": "https://resurgamhub.org/analytics/europe/eu/chomu-fico-vistupaye-proti-vidmovi-vid-rosijskogo-gazu-hocha-slovachchina-shukaye-alternativi",
+    "date": "2026-12-12"
+   }
+  ]
+ },
+ {
+  "id": "l-eudep-03",
+  "from": "norway",
+  "to": "eu",
+  "means": "energy",
+  "start": "2022",
+  "text": "Norway now provides 55% of the EU's pipeline gas.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3bf2cc62-ab79-41fd-b023-e3a93412c72a",
+    "title": "How is the European Union getting rid of its energy dependence on Russia?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/how-is-the-european-union-getting-rid-of-its-energy-dependence-on-russia-",
+    "date": "2025-12-06"
+   }
+  ]
+ },
+ {
+  "id": "l-eudep-04",
+  "from": "usa",
+  "to": "eu",
+  "means": "energy",
+  "start": "2022",
+  "text": "The US doubled its LNG supplies compared with 2021 and gives 27% of the EU's total gas imports.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3bf2cc62-ab79-41fd-b023-e3a93412c72a",
+    "title": "How is the European Union getting rid of its energy dependence on Russia?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/how-is-the-european-union-getting-rid-of-its-energy-dependence-on-russia-",
+    "date": "2025-12-06"
+   }
+  ]
+ },
+ {
+  "id": "l-eudep-05",
+  "from": "azerbaijan",
+  "to": "eu",
+  "means": "energy",
+  "start": "2022",
+  "text": "Azerbaijan supplied 11.4 billion cubic metres of pipeline gas in 2024 and plans 20 billion by 2027 through the Southern Gas Corridor.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3bf2cc62-ab79-41fd-b023-e3a93412c72a",
+    "title": "How is the European Union getting rid of its energy dependence on Russia?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/how-is-the-european-union-getting-rid-of-its-energy-dependence-on-russia-",
+    "date": "2025-12-06"
+   }
+  ]
+ },
+ {
+  "id": "l-eudep-06",
+  "from": "algeria",
+  "to": "eu",
+  "means": "energy",
+  "start": "2022",
+  "text": "Algeria provides 19% of the EU's pipeline gas, with exports to Italy of up to 10 billion cubic metres a year.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3bf2cc62-ab79-41fd-b023-e3a93412c72a",
+    "title": "How is the European Union getting rid of its energy dependence on Russia?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/how-is-the-european-union-getting-rid-of-its-energy-dependence-on-russia-",
+    "date": "2025-12-06"
+   }
+  ]
+ },
+ {
+  "id": "l-fico-06",
+  "from": "eu",
+  "to": "hungary",
+  "means": "money",
+  "start": "2022",
+  "text": "The EU froze €6.3 billion for Hungary under the budget protection mechanism.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "86e65a79-932c-4298-a950-0aaf9198a4dc",
+    "title": "Why Fico opposes phasing out Russian gas even as Slovakia seeks alternatives",
+    "url": "https://resurgamhub.org/analytics/europe/eu/chomu-fico-vistupaye-proti-vidmovi-vid-rosijskogo-gazu-hocha-slovachchina-shukaye-alternativi",
+    "date": "2026-12-12"
+   }
+  ]
+ },
+ {
+  "id": "l-orban-06",
+  "from": "mcc",
+  "to": "reform-uk",
+  "means": "money",
+  "start": "2022",
+  "text": "MCC provides 90% of the funding of the British branch of the Roger Scruton Legacy Foundation, which is linked to an adviser of Nigel Farage, and pays British commentators as visiting fellows.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
+    "date": "2026-04-11"
+   }
+  ]
+ },
+ {
+  "id": "l-orban-08",
+  "from": "hungary",
+  "to": "eu",
+  "means": "votes",
+  "start": "2022",
+  "text": "Budapest blocks support for Ukraine and joint sanctions, using an \"energy crisis\" as the reason, while income from Russian oil keeps flowing.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
+    "date": "2026-04-11"
+   }
+  ]
+ },
+ {
+  "id": "l-eudep-02",
+  "from": "eu",
+  "to": "russia",
+  "means": "sanctions",
+  "start": "2022-05",
+  "text": "The energy boycott is the most effective sanction: Russia is losing its largest and most profitable market for good.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3bf2cc62-ab79-41fd-b023-e3a93412c72a",
+    "title": "How is the European Union getting rid of its energy dependence on Russia?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/how-is-the-european-union-getting-rid-of-its-energy-dependence-on-russia-",
+    "date": "2025-12-06"
+   }
+  ]
+ },
+ {
+  "id": "l-blacksea-04",
+  "from": "ukraine",
+  "to": "eu",
+  "means": "energy",
+  "start": "2023",
+  "text": "With 12 underground storage sites of more than 31 billion cubic metres, Ukraine serves as the EU's largest gas \"safe\" and can become a storage, transit and trading place for the region.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5f196876-77b4-475b-a303-7dece288a259",
+    "title": "The energy revolution in the Black Sea. The formation of a new centre of European energy",
+    "url": "https://resurgamhub.org/analytics/europe/eu/the-energy-revolution-in-the-black-sea-the-formation-of-a-new-centre-of-european-energy",
+    "date": "2025-12-02"
+   }
+  ]
+ },
+ {
+  "id": "l-fico-01",
+  "from": "russia",
+  "to": "slovakia",
+  "means": "energy",
+  "start": "2024",
+  "text": "Russian gas through TurkStream was 13–15% cheaper in 2024. The price advantage keeps Fico's government cooperating with Russia and gives Moscow a favourable voice inside the EU.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "86e65a79-932c-4298-a950-0aaf9198a4dc",
+    "title": "Why Fico opposes phasing out Russian gas even as Slovakia seeks alternatives",
+    "url": "https://resurgamhub.org/analytics/europe/eu/chomu-fico-vistupaye-proti-vidmovi-vid-rosijskogo-gazu-hocha-slovachchina-shukaye-alternativi",
+    "date": "2026-12-12"
+   }
+  ]
+ },
+ {
+  "id": "l-fico-08",
+  "from": "azerbaijan",
+  "to": "slovakia",
+  "means": "energy",
+  "start": "2024-12",
+  "text": "Azerbaijani gas through the Solidarity Ring is an alternative to Russian gas for Slovakia.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "86e65a79-932c-4298-a950-0aaf9198a4dc",
+    "title": "Why Fico opposes phasing out Russian gas even as Slovakia seeks alternatives",
+    "url": "https://resurgamhub.org/analytics/europe/eu/chomu-fico-vistupaye-proti-vidmovi-vid-rosijskogo-gazu-hocha-slovachchina-shukaye-alternativi",
+    "date": "2026-12-12"
+   }
+  ]
+ },
+ {
+  "id": "l-blacksea-01",
+  "from": "turkey",
+  "to": "bulgaria",
+  "means": "energy",
+  "start": "2025",
+  "text": "Türkiye changes from a transit country into a regional leader: its LNG terminals, storage and own production make possible a 13-year supply agreement with Bulgaria and supplies to Moldova, Romania and Hungary.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5f196876-77b4-475b-a303-7dece288a259",
+    "title": "The energy revolution in the Black Sea. The formation of a new centre of European energy",
+    "url": "https://resurgamhub.org/analytics/europe/eu/the-energy-revolution-in-the-black-sea-the-formation-of-a-new-centre-of-european-energy",
+    "date": "2025-12-02"
+   }
+  ]
+ },
+ {
+  "id": "l-blacksea-03",
+  "from": "eu",
+  "to": "ukraine",
+  "means": "energy",
+  "start": "2025",
+  "text": "The EU does not bypass Ukraine: it builds interchangeable routes such as the Vertical Corridor, which Ukraine has joined.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5f196876-77b4-475b-a303-7dece288a259",
+    "title": "The energy revolution in the Black Sea. The formation of a new centre of European energy",
+    "url": "https://resurgamhub.org/analytics/europe/eu/the-energy-revolution-in-the-black-sea-the-formation-of-a-new-centre-of-european-energy",
+    "date": "2025-12-02"
+   }
+  ]
+ },
+ {
+  "id": "l-bosnia-01",
+  "from": "russia",
+  "to": "serbia",
+  "means": "energy",
+  "start": "2025",
+  "text": "Gazprom provides about 80% of Serbia's gas imports, through TurkStream and long-term contracts.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3ee67278-ae0a-4167-bc61-13c56247604a",
+    "title": "Will the West Break Russia's Gas Influence in Bosnia and Herzegovina?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/will-the-west-break-russia-s-gas-influence-in-bosnia-and-herzegovina-",
+    "date": "2026-03-04"
+   }
+  ]
+ },
+ {
+  "id": "l-bosnia-06",
+  "from": "eu",
+  "to": "bosnia",
+  "means": "law",
+  "start": "2025",
+  "text": "Moving away from Russian gas is a condition for EU accession talks. EU energy rules limit the room for hidden energy ties between local elites and Russian structures.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3ee67278-ae0a-4167-bc61-13c56247604a",
+    "title": "Will the West Break Russia's Gas Influence in Bosnia and Herzegovina?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/will-the-west-break-russia-s-gas-influence-in-bosnia-and-herzegovina-",
+    "date": "2026-03-04"
+   }
+  ]
+ },
+ {
+  "id": "l-bosnia-07",
+  "from": "turkey",
+  "to": "russia",
+  "means": "energy",
+  "start": "2025",
+  "text": "TurkStream is the only route left for Russian gas to Europe. If Ankara closes it, Russia loses the European market, including the Balkans.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3ee67278-ae0a-4167-bc61-13c56247604a",
+    "title": "Will the West Break Russia's Gas Influence in Bosnia and Herzegovina?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/will-the-west-break-russia-s-gas-influence-in-bosnia-and-herzegovina-",
+    "date": "2026-03-04"
+   }
+  ]
+ },
+ {
+  "id": "l-bosnia-08",
+  "from": "usa",
+  "to": "eu",
+  "means": "energy",
+  "start": "2025",
+  "text": "A new dependence is forming: by 2030 Europe could get 75–80% of its LNG from the US, which makes the EU sensitive to prices and political decisions in Washington.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3ee67278-ae0a-4167-bc61-13c56247604a",
+    "title": "Will the West Break Russia's Gas Influence in Bosnia and Herzegovina?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/will-the-west-break-russia-s-gas-influence-in-bosnia-and-herzegovina-",
+    "date": "2026-03-04"
+   }
+  ]
+ },
+ {
+  "id": "l-croatia-06",
+  "from": "croatia",
+  "to": "bosnia",
+  "means": "energy",
+  "start": "2025",
+  "text": "The planned Southern Interconnector from Krk gives Bosnia and Herzegovina its first real alternative to Russian gas through Serbia.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5d0589c9-0789-4138-af68-26f638d311e9",
+    "title": "Croatia's energy passport and its role in the CEE energy system",
+    "url": "https://resurgamhub.org/analytics/europe/eu/croatia-s-energy-passport-and-its-role-in-the-cee-energy-system",
+    "date": "2026-03-21"
+   }
+  ]
+ },
+ {
+  "id": "l-fico-07",
+  "from": "fico",
+  "to": "smer-sd",
+  "means": "money",
+  "start": "2025",
+  "text": "Cheap energy keeps Smer-SD voters, many of them pensioners and people with low incomes. The government subsidises 86% of gas and electricity bills and plans €250 million for this in 2027.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "86e65a79-932c-4298-a950-0aaf9198a4dc",
+    "title": "Why Fico opposes phasing out Russian gas even as Slovakia seeks alternatives",
+    "url": "https://resurgamhub.org/analytics/europe/eu/chomu-fico-vistupaye-proti-vidmovi-vid-rosijskogo-gazu-hocha-slovachchina-shukaye-alternativi",
+    "date": "2026-12-12"
+   }
+  ]
+ },
+ {
+  "id": "l-fico-09",
+  "from": "hungary",
+  "to": "slovakia",
+  "means": "diplomacy",
+  "start": "2025",
+  "end": "2026-12",
+  "text": "Hungary was Slovakia's traditional ally in defending Russian gas. This support is fading as Hungary prepares its own phase-out.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "86e65a79-932c-4298-a950-0aaf9198a4dc",
+    "title": "Why Fico opposes phasing out Russian gas even as Slovakia seeks alternatives",
+    "url": "https://resurgamhub.org/analytics/europe/eu/chomu-fico-vistupaye-proti-vidmovi-vid-rosijskogo-gazu-hocha-slovachchina-shukaye-alternativi",
+    "date": "2026-12-12"
+   }
+  ]
+ },
+ {
+  "id": "l-gunvor-04",
+  "from": "lukoil",
+  "to": "bulgaria",
+  "means": "energy",
+  "start": "2025",
+  "text": "Bulgaria depends critically on Lukoil's Burgas refinery for more than half of its fuel.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "b65af4e0-d793-4d9f-bbc8-c986e8302bbe",
+    "title": "The end of Lukoil's resale scheme with Gunvor",
+    "url": "https://resurgamhub.org/analytics/north-america/usa/international-relations/the-end-of-lukoil-s-resale-scheme-with-gunvor",
+    "date": "2025-11-11"
+   }
+  ]
+ },
+ {
+  "id": "l-nis-04",
+  "from": "eu",
+  "to": "serbia",
+  "means": "diplomacy",
+  "start": "2025",
+  "text": "Brussels is not inclined to continue the accession dialogue with a country whose economy is largely held by sanctioned Russian assets.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "ebbf1b43-8da5-4019-bd79-a225a830fc1a",
+    "title": "The Balkan Energy Loop: NIS, sanctions and the transformation of Russian influence",
+    "url": "https://resurgamhub.org/analytics/europe/eu/the-balkan-energy-loop-nis-sanctions-and-the-transformation-of-russian-influence",
+    "date": "2026-01-03"
+   }
+  ]
+ },
+ {
+  "id": "l-sktrump-02",
+  "from": "usa",
+  "to": "hungary",
+  "means": "sanctions",
+  "start": "2025",
+  "text": "Orbán obtained an exemption from US sanctions for Russian oil through Druzhba. It is meant to cover MOL's Slovnaft refinery in Bratislava too.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "0a1292ca-2150-4437-808f-5cef6f3460fc",
+    "title": "Is Slovakia's energy policy changing after Donald Trump's inauguration?",
+    "url": "https://resurgamhub.org/analytics/europe/slovakia/politics/is-slovakia-s-energy-policy-changing-after-donald-trump-s-inauguration-",
+    "date": "2026-02-19"
+   }
+  ]
+ },
+ {
+  "id": "l-sktrump-04",
+  "from": "russia",
+  "to": "slovakia",
+  "means": "energy",
+  "start": "2025",
+  "text": "Moscow controls spare parts and servicing for Slovakia's existing nuclear units, supplies a third of its gas, and almost 4.9 million tonnes of oil.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "0a1292ca-2150-4437-808f-5cef6f3460fc",
+    "title": "Is Slovakia's energy policy changing after Donald Trump's inauguration?",
+    "url": "https://resurgamhub.org/analytics/europe/slovakia/politics/is-slovakia-s-energy-policy-changing-after-donald-trump-s-inauguration-",
+    "date": "2026-02-19"
+   }
+  ]
+ },
+ {
+  "id": "l-sktrump-07",
+  "from": "mol",
+  "to": "ukraine",
+  "means": "law",
+  "start": "2025",
+  "text": "MOL changed its contract so that the oil is sold at the Belarusian–Ukrainian border. This gets around Ukraine's sanctions and fills Slovnaft with cheap Russian oil.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "0a1292ca-2150-4437-808f-5cef6f3460fc",
+    "title": "Is Slovakia's energy policy changing after Donald Trump's inauguration?",
+    "url": "https://resurgamhub.org/analytics/europe/slovakia/politics/is-slovakia-s-energy-policy-changing-after-donald-trump-s-inauguration-",
+    "date": "2026-02-19"
+   }
+  ]
+ },
+ {
+  "id": "l-bosnia-04",
+  "from": "usa",
+  "to": "bosnia",
+  "means": "energy",
+  "start": "2025-01",
+  "text": "Washington backs the Southern Interconnector as an alternative to TurkStream. It promotes American gas and strengthens US influence in the Balkans.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3ee67278-ae0a-4167-bc61-13c56247604a",
+    "title": "Will the West Break Russia's Gas Influence in Bosnia and Herzegovina?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/will-the-west-break-russia-s-gas-influence-in-bosnia-and-herzegovina-",
+    "date": "2026-03-04"
+   }
+  ]
+ },
+ {
+  "id": "l-bosnia-05",
+  "from": "trump",
+  "to": "aafs",
+  "means": "money",
+  "start": "2025-01",
+  "text": "AAFS is represented by Jesse Binnall, a lawyer of the Trump campaign, and Joe Flynn, brother of Michael Flynn: business circles loyal to the President carry out the project.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3ee67278-ae0a-4167-bc61-13c56247604a",
+    "title": "Will the West Break Russia's Gas Influence in Bosnia and Herzegovina?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/will-the-west-break-russia-s-gas-influence-in-bosnia-and-herzegovina-",
+    "date": "2026-03-04"
+   }
+  ]
+ },
+ {
+  "id": "l-nis-02",
+  "from": "usa",
+  "to": "serbia",
+  "means": "sanctions",
+  "start": "2025-01",
+  "text": "Sanctions on NIS, and the possibility of secondary sanctions, force Belgrade to choose between special US permits and the sale of the Russian assets.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "ebbf1b43-8da5-4019-bd79-a225a830fc1a",
+    "title": "The Balkan Energy Loop: NIS, sanctions and the transformation of Russian influence",
+    "url": "https://resurgamhub.org/analytics/europe/eu/the-balkan-energy-loop-nis-sanctions-and-the-transformation-of-russian-influence",
+    "date": "2026-01-03"
+   }
+  ]
+ },
+ {
+  "id": "l-nis-03",
+  "from": "usa",
+  "to": "russia",
+  "means": "sanctions",
+  "start": "2025-01",
+  "text": "US diplomatic and sanctions pressure aims to push Russian capital out of energy assets in the European region.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "ebbf1b43-8da5-4019-bd79-a225a830fc1a",
+    "title": "The Balkan Energy Loop: NIS, sanctions and the transformation of Russian influence",
+    "url": "https://resurgamhub.org/analytics/europe/eu/the-balkan-energy-loop-nis-sanctions-and-the-transformation-of-russian-influence",
+    "date": "2026-01-03"
+   }
+  ]
+ },
+ {
+  "id": "l-fico-02",
+  "from": "slovakia",
+  "to": "eu",
+  "means": "votes",
+  "start": "2025-07",
+  "text": "Slovakia uses its veto on sanctions against Russia to get guarantees on gas.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "86e65a79-932c-4298-a950-0aaf9198a4dc",
+    "title": "Why Fico opposes phasing out Russian gas even as Slovakia seeks alternatives",
+    "url": "https://resurgamhub.org/analytics/europe/eu/chomu-fico-vistupaye-proti-vidmovi-vid-rosijskogo-gazu-hocha-slovachchina-shukaye-alternativi",
+    "date": "2026-12-12"
+   }
+  ]
+ },
+ {
+  "id": "l-sktrump-01",
+  "from": "usa",
+  "to": "eu",
+  "means": "money",
+  "start": "2025-07",
+  "text": "Washington presses EU countries to buy American energy: $750 billion over three years.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "0a1292ca-2150-4437-808f-5cef6f3460fc",
+    "title": "Is Slovakia's energy policy changing after Donald Trump's inauguration?",
+    "url": "https://resurgamhub.org/analytics/europe/slovakia/politics/is-slovakia-s-energy-policy-changing-after-donald-trump-s-inauguration-",
+    "date": "2026-02-19"
+   }
+  ]
+ },
+ {
+  "id": "l-gunvor-01",
+  "from": "usa",
+  "to": "russia",
+  "means": "sanctions",
+  "start": "2025-10-22",
+  "text": "Sanctions on Rosneft and Lukoil block their work on international markets and threaten their whole network of foreign assets.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "b65af4e0-d793-4d9f-bbc8-c986e8302bbe",
+    "title": "The end of Lukoil's resale scheme with Gunvor",
+    "url": "https://resurgamhub.org/analytics/north-america/usa/international-relations/the-end-of-lukoil-s-resale-scheme-with-gunvor",
+    "date": "2025-11-11"
+   }
+  ]
+ },
+ {
+  "id": "l-bosnia-02",
+  "from": "russia",
+  "to": "republika-srpska",
+  "means": "energy",
+  "start": "2025-11",
+  "text": "Three levels of dependence: TurkStream, then Serbia's gas system, then Republika Srpska as the final consumer. The Eastern Interconnector can keep Russian gas and Moscow's political leverage in Bosnia and Herzegovina.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3ee67278-ae0a-4167-bc61-13c56247604a",
+    "title": "Will the West Break Russia's Gas Influence in Bosnia and Herzegovina?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/will-the-west-break-russia-s-gas-influence-in-bosnia-and-herzegovina-",
+    "date": "2026-03-04"
+   }
+  ]
+ },
+ {
+  "id": "l-bosnia-03",
+  "from": "serbia",
+  "to": "republika-srpska",
+  "means": "energy",
+  "start": "2025-11",
+  "text": "The Eastern Interconnector connects Republika Srpska directly to Serbia's gas system.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "3ee67278-ae0a-4167-bc61-13c56247604a",
+    "title": "Will the West Break Russia's Gas Influence in Bosnia and Herzegovina?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/will-the-west-break-russia-s-gas-influence-in-bosnia-and-herzegovina-",
+    "date": "2026-03-04"
+   }
+  ]
+ },
+ {
+  "id": "l-gunvor-05",
+  "from": "bulgaria",
+  "to": "lukoil",
+  "means": "law",
+  "start": "2025-11",
+  "text": "Bulgaria and Romania prepare state control over Lukoil's refineries on their territory.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "b65af4e0-d793-4d9f-bbc8-c986e8302bbe",
+    "title": "The end of Lukoil's resale scheme with Gunvor",
+    "url": "https://resurgamhub.org/analytics/north-america/usa/international-relations/the-end-of-lukoil-s-resale-scheme-with-gunvor",
+    "date": "2025-11-11"
+   }
+  ]
+ },
+ {
+  "id": "l-gunvor-03",
+  "from": "us-treasury",
+  "to": "gunvor",
+  "means": "sanctions",
+  "start": "2025-11-06",
+  "text": "The refusal of a licence stops the resale scheme that would have kept Lukoil's foreign assets in friendly hands.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "b65af4e0-d793-4d9f-bbc8-c986e8302bbe",
+    "title": "The end of Lukoil's resale scheme with Gunvor",
+    "url": "https://resurgamhub.org/analytics/north-america/usa/international-relations/the-end-of-lukoil-s-resale-scheme-with-gunvor",
+    "date": "2025-11-11"
+   }
+  ]
+ },
+ {
+  "id": "l-nis-05",
+  "from": "russia",
+  "to": "nis",
+  "means": "money",
+  "start": "2025-12",
+  "text": "Selling to a loyal buyer turns direct influence into indirect influence: Russia keeps control through long-term contracts, logistics and management, and gets around sanctions. Buyers from Hungary or Slovakia would add the legitimacy of EU and NATO membership.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "ebbf1b43-8da5-4019-bd79-a225a830fc1a",
+    "title": "The Balkan Energy Loop: NIS, sanctions and the transformation of Russian influence",
+    "url": "https://resurgamhub.org/analytics/europe/eu/the-balkan-energy-loop-nis-sanctions-and-the-transformation-of-russian-influence",
+    "date": "2026-01-03"
+   }
+  ]
+ },
+ {
+  "id": "l-orban-09",
+  "from": "mol",
+  "to": "serbia",
+  "means": "money",
+  "start": "2026",
+  "text": "MOL expands in the region with a stake in Serbia's oil refiner, and also tried to buy Lukoil's assets in Romania. This advances Hungarian and, at times, Russian interests in Eastern Europe.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
+    "date": "2026-04-11"
+   }
+  ]
+ },
+ {
+  "id": "l-sktrump-05",
+  "from": "france",
+  "to": "slovakia",
+  "means": "diplomacy",
+  "start": "2026",
+  "text": "Fico looks for support from France, the EU's leader in nuclear energy, to avoid the isolation that Orbán met and to insure against an unpredictable US administration.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "0a1292ca-2150-4437-808f-5cef6f3460fc",
+    "title": "Is Slovakia's energy policy changing after Donald Trump's inauguration?",
+    "url": "https://resurgamhub.org/analytics/europe/slovakia/politics/is-slovakia-s-energy-policy-changing-after-donald-trump-s-inauguration-",
+    "date": "2026-02-19"
+   }
+  ]
+ },
+ {
+  "id": "l-sktrump-06",
+  "from": "fico",
+  "to": "eu",
+  "means": "law",
+  "start": "2026",
+  "text": "Fico's government uses the gas ban and the lawsuit to cut its losses at the EU's expense and to win political benefits from Brussels.",
+  "start_estimated": true,
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "0a1292ca-2150-4437-808f-5cef6f3460fc",
+    "title": "Is Slovakia's energy policy changing after Donald Trump's inauguration?",
+    "url": "https://resurgamhub.org/analytics/europe/slovakia/politics/is-slovakia-s-energy-policy-changing-after-donald-trump-s-inauguration-",
+    "date": "2026-02-19"
+   }
+  ]
+ },
+ {
+  "id": "l-croatia-02",
+  "from": "croatia",
+  "to": "slovakia",
+  "means": "energy",
+  "start": "2026-01",
+  "text": "The Adria pipeline can supply the Slovnaft refinery with non-Russian oil.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5d0589c9-0789-4138-af68-26f638d311e9",
+    "title": "Croatia's energy passport and its role in the CEE energy system",
+    "url": "https://resurgamhub.org/analytics/europe/eu/croatia-s-energy-passport-and-its-role-in-the-cee-energy-system",
+    "date": "2026-03-21"
+   }
+  ]
+ },
+ {
+  "id": "l-croatia-03",
+  "from": "mol",
+  "to": "slovakia",
+  "means": "money",
+  "start": "2026-01",
+  "text": "MOL wants to keep the profit from the Urals discount: non-Russian oil through Adria costs Bratislava more than five times as much to transport as oil through Druzhba.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5d0589c9-0789-4138-af68-26f638d311e9",
+    "title": "Croatia's energy passport and its role in the CEE energy system",
+    "url": "https://resurgamhub.org/analytics/europe/eu/croatia-s-energy-passport-and-its-role-in-the-cee-energy-system",
+    "date": "2026-03-21"
+   }
+  ]
+ },
+ {
+  "id": "l-sktrump-03",
+  "from": "usa",
+  "to": "slovakia",
+  "means": "energy",
+  "start": "2026-01-17",
+  "text": "The nuclear memorandum and the Westinghouse unit make the US a key supplier of nuclear technology to Slovakia.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "0a1292ca-2150-4437-808f-5cef6f3460fc",
+    "title": "Is Slovakia's energy policy changing after Donald Trump's inauguration?",
+    "url": "https://resurgamhub.org/analytics/europe/slovakia/politics/is-slovakia-s-energy-policy-changing-after-donald-trump-s-inauguration-",
+    "date": "2026-02-19"
+   }
+  ]
+ },
+ {
+  "id": "l-croatia-07",
+  "from": "hungary",
+  "to": "ukraine",
+  "means": "diplomacy",
+  "start": "2026-01-27",
+  "text": "Orbán's government blames Kyiv for the Druzhba stop and ignores the Russian attack that caused it.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5d0589c9-0789-4138-af68-26f638d311e9",
+    "title": "Croatia's energy passport and its role in the CEE energy system",
+    "url": "https://resurgamhub.org/analytics/europe/eu/croatia-s-energy-passport-and-its-role-in-the-cee-energy-system",
+    "date": "2026-03-21"
+   }
+  ]
+ },
+ {
+  "id": "l-croatia-08",
+  "from": "slovakia",
+  "to": "ukraine",
+  "means": "diplomacy",
+  "start": "2026-01-27",
+  "text": "Fico's government blames Kyiv for the Druzhba stop and ignores the Russian attack that caused it.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5d0589c9-0789-4138-af68-26f638d311e9",
+    "title": "Croatia's energy passport and its role in the CEE energy system",
+    "url": "https://resurgamhub.org/analytics/europe/eu/croatia-s-energy-passport-and-its-role-in-the-cee-energy-system",
+    "date": "2026-03-21"
+   }
+  ]
+ },
+ {
+  "id": "l-fico-03",
+  "from": "fico",
+  "to": "ukraine",
+  "means": "energy",
+  "start": "2026-02",
+  "text": "Fico stops emergency electricity assistance to Ukraine to force the return of Russian oil transit.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "86e65a79-932c-4298-a950-0aaf9198a4dc",
+    "title": "Why Fico opposes phasing out Russian gas even as Slovakia seeks alternatives",
+    "url": "https://resurgamhub.org/analytics/europe/eu/chomu-fico-vistupaye-proti-vidmovi-vid-rosijskogo-gazu-hocha-slovachchina-shukaye-alternativi",
+    "date": "2026-12-12"
+   }
+  ]
+ },
+ {
+  "id": "l-fico-04",
+  "from": "slovakia",
+  "to": "eu",
+  "means": "law",
+  "start": "2026-04-24",
+  "text": "Slovakia challenges the ban on Russian gas imports at the Court of Justice of the EU.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "86e65a79-932c-4298-a950-0aaf9198a4dc",
+    "title": "Why Fico opposes phasing out Russian gas even as Slovakia seeks alternatives",
+    "url": "https://resurgamhub.org/analytics/europe/eu/chomu-fico-vistupaye-proti-vidmovi-vid-rosijskogo-gazu-hocha-slovachchina-shukaye-alternativi",
+    "date": "2026-12-12"
+   }
+  ]
+ },
+ {
+  "id": "l-blacksea-02",
+  "from": "romania",
+  "to": "moldova",
+  "means": "energy",
+  "start": "2027",
+  "text": "From 2027 gas from Neptun Deep can meet the demand of Moldova, and also of Bulgaria and Serbia.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "5f196876-77b4-475b-a303-7dece288a259",
+    "title": "The energy revolution in the Black Sea. The formation of a new centre of European energy",
+    "url": "https://resurgamhub.org/analytics/europe/eu/the-energy-revolution-in-the-black-sea-the-formation-of-a-new-centre-of-european-energy",
+    "date": "2025-12-02"
+   }
+  ]
+ }
+]

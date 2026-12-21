@@ -1,0 +1,116 @@
+{
+ "key": "black-sea",
+ "article": "5f196876-77b4-475b-a303-7dece288a259",
+ "events": [
+  {
+   "id": "e-blacksea-01",
+   "date": "2020",
+   "place": [
+    "TR"
+   ],
+   "actors": [
+    "turkey",
+    "sakarya"
+   ],
+   "text": "The Sakarya gas field, 710 billion cubic metres, is discovered in Turkish waters. The Black Sea is no longer only an annex to Russian pipelines."
+  },
+  {
+   "id": "e-blacksea-02",
+   "date": "2024",
+   "place": [
+    "UA"
+   ],
+   "actors": [
+    "ukraine",
+    "eu"
+   ],
+   "text": "Ukraine adopts REMIT, the European standard for transparent energy trading, and starts publishing trading data on its energy exchange."
+  },
+  {
+   "id": "e-blacksea-03",
+   "date": "2025",
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "eu",
+    "vertical-corridor"
+   ],
+   "text": "The EU gives the Black Sea its own political strategy: \"a secure, interconnected and prosperous space\". It supports the Vertical Corridor from Greece to Ukraine and an undersea power cable between Romania and Georgia."
+  },
+  {
+   "id": "e-blacksea-04",
+   "date": "2025-05-11",
+   "place": [
+    "UA"
+   ],
+   "actors": [
+    "ukraine"
+   ],
+   "text": "Ukraine's underground gas storage falls to its lowest level in at least 11 years: just over 6 billion cubic metres."
+  },
+  {
+   "id": "e-blacksea-05",
+   "date": "2025-10",
+   "date_text": "fourth quarter of 2025",
+   "place": [
+    "BG"
+   ],
+   "actors": [
+    "bulgaria"
+   ],
+   "text": "Bulgaria returns to deep-water exploration: drilling of the Vinekh and Krum wells in the Khan Asparuh block is due to begin."
+  },
+  {
+   "id": "e-blacksea-06",
+   "date": "2027",
+   "planned": true,
+   "place": [
+    "RO"
+   ],
+   "actors": [
+    "romania",
+    "neptun-deep",
+    "moldova",
+    "bulgaria",
+    "serbia"
+   ],
+   "text": "Romania's Neptun Deep, the largest gas project in the EU, is due to start production, rising to about 8 billion cubic metres a year. Romania becomes a net exporter and can supply Moldova, Bulgaria and Serbia."
+  }
+ ],
+ "links": [
+  {
+   "id": "l-blacksea-01",
+   "from": "turkey",
+   "to": "bulgaria",
+   "means": "energy",
+   "start": "2025",
+   "text": "Türkiye changes from a transit country into a regional leader: its LNG terminals, storage and own production make possible a 13-year supply agreement with Bulgaria and supplies to Moldova, Romania and Hungary.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-blacksea-02",
+   "from": "romania",
+   "to": "moldova",
+   "means": "energy",
+   "start": "2027",
+   "text": "From 2027 gas from Neptun Deep can meet the demand of Moldova, and also of Bulgaria and Serbia."
+  },
+  {
+   "id": "l-blacksea-03",
+   "from": "eu",
+   "to": "ukraine",
+   "means": "energy",
+   "start": "2025",
+   "text": "The EU does not bypass Ukraine: it builds interchangeable routes such as the Vertical Corridor, which Ukraine has joined."
+  },
+  {
+   "id": "l-blacksea-04",
+   "from": "ukraine",
+   "to": "eu",
+   "means": "energy",
+   "start": "2023",
+   "text": "With 12 underground storage sites of more than 31 billion cubic metres, Ukraine serves as the EU's largest gas \"safe\" and can become a storage, transit and trading place for the region."
+  }
+ ]
+}

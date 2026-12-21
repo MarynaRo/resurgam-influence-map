@@ -1,0 +1,184 @@
+{
+ "key": "eu-dependence",
+ "article": "3bf2cc62-ab79-41fd-b023-e3a93412c72a",
+ "events": [
+  {
+   "id": "e-eudep-01",
+   "date": "2021",
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "russia",
+    "eu"
+   ],
+   "text": "Russia supplies about 40% of the EU's imported gas, more than a quarter of its oil and more than half of its coal. In some Central and Eastern European countries dependence on Russian gas is 80–100%."
+  },
+  {
+   "id": "e-eudep-02",
+   "date": "2022-05",
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "eu",
+    "russia"
+   ],
+   "text": "The EU launches the REPowerEU plan in answer to Russia's full-scale invasion of Ukraine and its energy blackmail."
+  },
+  {
+   "id": "e-eudep-03",
+   "date": "2025-06",
+   "date_text": "first half of 2025",
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "eu",
+    "norway",
+    "algeria",
+    "russia",
+    "usa",
+    "turkstream"
+   ],
+   "text": "The EU's gas imports have changed: Norway gives 55% of pipeline gas, Algeria 19%, Russia only 10% (through TurkStream). The US gives 27% of all imports. Russian gas is down to 13% of imports, from 45% in 2021."
+  },
+  {
+   "id": "e-eudep-04",
+   "date": "2025-06",
+   "date_text": "first half of 2025",
+   "place": [
+    "FR",
+    "ES",
+    "NL",
+    "BE"
+   ],
+   "actors": [
+    "russia",
+    "eu",
+    "france"
+   ],
+   "text": "A paradox: Russian LNG rises to 16% of the EU's LNG imports. France, Spain, the Netherlands and Belgium are the main entry points. Two thirds are long-term contracts."
+  },
+  {
+   "id": "e-eudep-05",
+   "date": "2025-10-23",
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "eu",
+    "russia",
+    "rosneft",
+    "gazprom-neft"
+   ],
+   "text": "The EU adopts its 19th sanctions package: a phased ban on Russian LNG, a wider ban on deals with Rosneft and Gazprom Neft, sanctions on Chinese intermediaries, and 117 more shadow-fleet vessels (557 in total) banned from EU ports."
+  },
+  {
+   "id": "e-eudep-06",
+   "date": "2026-01-01",
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "eu",
+    "russia"
+   ],
+   "text": "The EU ban on Russian gas starts for new and short-term contracts. The ban on spot deals costs Russia €5 billion a year."
+  },
+  {
+   "id": "e-eudep-07",
+   "date": "2026-04-25",
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "eu",
+    "russia"
+   ],
+   "text": "Deadline to end short-term contracts for Russian LNG under the 19th sanctions package."
+  },
+  {
+   "id": "e-eudep-08",
+   "date": "2027-01-01",
+   "planned": true,
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "eu",
+    "russia"
+   ],
+   "text": "Long-term contracts for Russian LNG end, one year earlier than first planned in REPowerEU."
+  },
+  {
+   "id": "e-eudep-09",
+   "date": "2027-12",
+   "date_text": "end of 2027",
+   "planned": true,
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "eu",
+    "russia"
+   ],
+   "text": "Target date for the complete phase-out of Russian fossil fuel imports into the EU."
+  }
+ ],
+ "links": [
+  {
+   "id": "l-eudep-01",
+   "from": "russia",
+   "to": "eu",
+   "means": "energy",
+   "start": "2021",
+   "end": "2027-12",
+   "text": "For decades the EU depended on one supplier that used energy as a political tool again and again. The dependence fell from 45% of gas imports in 2021 to 13% in 2025."
+  },
+  {
+   "id": "l-eudep-02",
+   "from": "eu",
+   "to": "russia",
+   "means": "sanctions",
+   "start": "2022-05",
+   "text": "The energy boycott is the most effective sanction: Russia is losing its largest and most profitable market for good."
+  },
+  {
+   "id": "l-eudep-03",
+   "from": "norway",
+   "to": "eu",
+   "means": "energy",
+   "start": "2022",
+   "text": "Norway now provides 55% of the EU's pipeline gas.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-eudep-04",
+   "from": "usa",
+   "to": "eu",
+   "means": "energy",
+   "start": "2022",
+   "text": "The US doubled its LNG supplies compared with 2021 and gives 27% of the EU's total gas imports.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-eudep-05",
+   "from": "azerbaijan",
+   "to": "eu",
+   "means": "energy",
+   "start": "2022",
+   "text": "Azerbaijan supplied 11.4 billion cubic metres of pipeline gas in 2024 and plans 20 billion by 2027 through the Southern Gas Corridor.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-eudep-06",
+   "from": "algeria",
+   "to": "eu",
+   "means": "energy",
+   "start": "2022",
+   "text": "Algeria provides 19% of the EU's pipeline gas, with exports to Italy of up to 10 billion cubic metres a year.",
+   "start_estimated": true
+  }
+ ]
+}

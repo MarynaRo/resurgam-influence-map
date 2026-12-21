@@ -1,0 +1,311 @@
+{
+ "key": "fico-gas",
+ "article": "86e65a79-932c-4298-a950-0aaf9198a4dc",
+ "events": [
+  {
+   "id": "e-fico-01",
+   "date": "2022",
+   "place": [
+    "HU"
+   ],
+   "actors": [
+    "eu",
+    "hungary"
+   ],
+   "text": "The EU budget protection mechanism freezes €6.3 billion of funding for Hungary."
+  },
+  {
+   "id": "e-fico-02",
+   "date": "2023-04",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "eustream",
+    "solidarity-ring"
+   ],
+   "text": "Eustream joins the Solidarity Ring project, a route for Azerbaijani gas through Bulgaria, Romania, Hungary and Slovakia."
+  },
+  {
+   "id": "e-fico-03",
+   "date": "2024-06",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "slovakia",
+    "eustream"
+   ],
+   "text": "Slovakia's Council for Budget Responsibility estimates a long-term budget loss of €100–150 million a year from lower Eustream dividends."
+  },
+  {
+   "id": "e-fico-04",
+   "date": "2024-12",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "slovakia",
+    "azerbaijan",
+    "solidarity-ring"
+   ],
+   "text": "Slovakia buys Azerbaijani gas under a short pilot contract."
+  },
+  {
+   "id": "e-fico-05",
+   "date": "2025",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "slovakia",
+    "gazprom",
+    "turkstream",
+    "hungary"
+   ],
+   "text": "Slovakia reroutes part of its Russian gas through TurkStream and Hungary, and buys more from other sources."
+  },
+  {
+   "id": "e-fico-06",
+   "date": "2025-06",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "spp"
+   ],
+   "text": "SPP estimates the extra cost of phasing out Russian gas for the Slovak market at €287–428 million a year."
+  },
+  {
+   "id": "e-fico-07",
+   "date": "2025-07",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "slovakia",
+    "eu",
+    "russia"
+   ],
+   "text": "Slovakia blocks a new EU sanctions package against Russia and demands guarantees about the end of Russian gas imports."
+  },
+  {
+   "id": "e-fico-08",
+   "date": "2025-07",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "european-commission",
+    "slovakia"
+   ],
+   "text": "The European Commission suggests that Slovakia use EU funds to soften the effect of the gas phase-out on households and industry."
+  },
+  {
+   "id": "e-fico-09",
+   "date": "2026-01",
+   "date_text": "after January 2026",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "slovakia",
+    "adria"
+   ],
+   "text": "After the Druzhba stop, Slovakia buys more oil from Norway, Kazakhstan and Libya through the Adria pipeline."
+  },
+  {
+   "id": "e-fico-10",
+   "date": "2026-02",
+   "place": [
+    "SK",
+    "UA"
+   ],
+   "actors": [
+    "fico",
+    "ukraine"
+   ],
+   "text": "Fico suspends emergency electricity assistance to Ukraine and demands that Russian oil transit through Ukraine resumes."
+  },
+  {
+   "id": "e-fico-11",
+   "date": "2026-04-24",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "slovakia",
+    "cjeu",
+    "eu"
+   ],
+   "text": "Slovakia files a lawsuit at the Court of Justice of the EU to annul the regulation on the phase-out of Russian gas."
+  },
+  {
+   "id": "e-fico-12",
+   "date": "2026-05",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "european-parliament",
+    "slovakia"
+   ],
+   "text": "The European Parliament urges the EU to trigger the budget protection mechanism against Slovakia over the rule of law and the use of EU funds."
+  },
+  {
+   "id": "e-fico-13",
+   "date": "2026-10",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "sakova",
+    "spp",
+    "azerbaijan",
+    "algeria",
+    "usa"
+   ],
+   "text": "Economy Minister Saková says SPP needs a five- to seven-year contract for about 1 billion cubic metres of gas a year to replace Russian gas. Possible suppliers: Azerbaijan, Algeria and the US."
+  },
+  {
+   "id": "e-fico-14",
+   "date": "2026-11",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "smer-sd",
+    "progressive-slovakia"
+   ],
+   "text": "Poll: Smer-SD stands at 17.2%. A joint list of Progressive Slovakia and the Democrats could get 24.1%, the far-right Republic party 12.3%."
+  },
+  {
+   "id": "e-fico-15",
+   "date": "2026-12-03",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "blanar",
+    "slovakia",
+    "azerbaijan"
+   ],
+   "text": "Foreign Minister Blanár confirms Slovakia's interest in long-term gas supplies from Azerbaijan."
+  },
+  {
+   "id": "e-fico-16",
+   "date": "2026-12-03",
+   "place": [
+    "HU"
+   ],
+   "actors": [
+    "kapitany",
+    "hungary"
+   ],
+   "text": "Hungarian Economy Minister Kapitány confirms that Hungary is ready to phase out Russian gas by November 2027."
+  },
+  {
+   "id": "e-fico-17",
+   "date": "2026-12-04",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "slovakia",
+    "usa"
+   ],
+   "text": "Slovakia and the US discuss diversifying oil and gas supplies and closer cooperation in nuclear energy."
+  },
+  {
+   "id": "e-fico-18",
+   "date": "2027",
+   "planned": true,
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "fico",
+    "smer-sd",
+    "progressive-slovakia"
+   ],
+   "text": "Parliamentary election in Slovakia."
+  }
+ ],
+ "links": [
+  {
+   "id": "l-fico-01",
+   "from": "russia",
+   "to": "slovakia",
+   "means": "energy",
+   "start": "2024",
+   "text": "Russian gas through TurkStream was 13–15% cheaper in 2024. The price advantage keeps Fico's government cooperating with Russia and gives Moscow a favourable voice inside the EU."
+  },
+  {
+   "id": "l-fico-02",
+   "from": "slovakia",
+   "to": "eu",
+   "means": "votes",
+   "start": "2025-07",
+   "text": "Slovakia uses its veto on sanctions against Russia to get guarantees on gas."
+  },
+  {
+   "id": "l-fico-03",
+   "from": "fico",
+   "to": "ukraine",
+   "means": "energy",
+   "start": "2026-02",
+   "text": "Fico stops emergency electricity assistance to Ukraine to force the return of Russian oil transit."
+  },
+  {
+   "id": "l-fico-04",
+   "from": "slovakia",
+   "to": "eu",
+   "means": "law",
+   "start": "2026-04-24",
+   "text": "Slovakia challenges the ban on Russian gas imports at the Court of Justice of the EU."
+  },
+  {
+   "id": "l-fico-05",
+   "from": "eu",
+   "to": "slovakia",
+   "means": "money",
+   "start": "2021",
+   "text": "EU funds limit Fico's room for conflict with Brussels: €3.25 billion net in 2025, and about 70% of public investment in 2021–2023. A freeze would hurt more than the loss of cheap Russian gas."
+  },
+  {
+   "id": "l-fico-06",
+   "from": "eu",
+   "to": "hungary",
+   "means": "money",
+   "start": "2022",
+   "text": "The EU froze €6.3 billion for Hungary under the budget protection mechanism."
+  },
+  {
+   "id": "l-fico-07",
+   "from": "fico",
+   "to": "smer-sd",
+   "means": "money",
+   "start": "2025",
+   "text": "Cheap energy keeps Smer-SD voters, many of them pensioners and people with low incomes. The government subsidises 86% of gas and electricity bills and plans €250 million for this in 2027.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-fico-08",
+   "from": "azerbaijan",
+   "to": "slovakia",
+   "means": "energy",
+   "start": "2024-12",
+   "text": "Azerbaijani gas through the Solidarity Ring is an alternative to Russian gas for Slovakia."
+  },
+  {
+   "id": "l-fico-09",
+   "from": "hungary",
+   "to": "slovakia",
+   "means": "diplomacy",
+   "start": "2025",
+   "end": "2026-12",
+   "text": "Hungary was Slovakia's traditional ally in defending Russian gas. This support is fading as Hungary prepares its own phase-out.",
+   "start_estimated": true
+  }
+ ]
+}

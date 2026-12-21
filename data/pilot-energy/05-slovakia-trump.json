@@ -1,0 +1,195 @@
+{
+ "key": "slovakia-trump",
+ "article": "0a1292ca-2150-4437-808f-5cef6f3460fc",
+ "events": [
+  {
+   "id": "e-sktrump-01",
+   "date": "2025-03",
+   "place": [
+    "CZ"
+   ],
+   "actors": [
+    "czechia",
+    "russia",
+    "druzhba"
+   ],
+   "text": "The Czech Republic stops buying Russian oil completely. Supplies through Druzhba in this direction end."
+  },
+  {
+   "id": "e-sktrump-02",
+   "date": "2025-07",
+   "place": [
+    "US",
+    "BE"
+   ],
+   "actors": [
+    "usa",
+    "eu",
+    "trump"
+   ],
+   "text": "Washington announces an agreement for the EU to buy $750 billion of American energy over three years."
+  },
+  {
+   "id": "e-sktrump-03",
+   "date": "2025",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "slovakia",
+    "mol",
+    "slovnaft",
+    "druzhba",
+    "ukraine"
+   ],
+   "text": "Slovakia becomes the largest importer of Russian oil through Druzhba: almost 4.9 million tonnes, 24% more than the year before. MOL now takes ownership of the oil at the Belarusian–Ukrainian border, which gets around Kyiv's sanctions. Hungary's imports fall by 8% to 4.35 million tonnes."
+  },
+  {
+   "id": "e-sktrump-04",
+   "date": "2025",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "slovakia",
+    "gazprom",
+    "turkstream"
+   ],
+   "text": "Direct supplies from Gazprom are one third of Slovakia's gas imports. The Polish–Slovak interconnector stays almost unused."
+  },
+  {
+   "id": "e-sktrump-05",
+   "date": "2026-01-17",
+   "end": "2026-01-18",
+   "place": [
+    "US"
+   ],
+   "actors": [
+    "fico",
+    "wright",
+    "usa",
+    "westinghouse",
+    "bohunice"
+   ],
+   "text": "Fico visits Washington and signs a memorandum on nuclear energy with Energy Secretary Chris Wright. It prepares a new 1,200 MW Westinghouse unit at Bohunice, planned for 2041, and small modular reactors."
+  },
+  {
+   "id": "e-sktrump-06",
+   "date": "2026-01-27",
+   "place": [
+    "BE"
+   ],
+   "actors": [
+    "eu",
+    "russia"
+   ],
+   "text": "EU countries adopt the plan for a complete ban on Russian gas imports: LNG from the start of 2027, pipeline gas from autumn 2027."
+  },
+  {
+   "id": "e-sktrump-07",
+   "date": "2026-02",
+   "date_text": "by February 2026",
+   "place": [
+    "HU"
+   ],
+   "actors": [
+    "hungary",
+    "cjeu",
+    "eu"
+   ],
+   "text": "Hungary files a complaint at the Court of Justice of the EU against the ban on Russian gas. Slovakia prepares its own lawsuit."
+  },
+  {
+   "id": "e-sktrump-08",
+   "date": "2026-02",
+   "date_text": "early 2026",
+   "place": [
+    "FR"
+   ],
+   "actors": [
+    "fico",
+    "france",
+    "edf"
+   ],
+   "text": "Fico visits Paris and talks with EDF and Framatome about nuclear energy. The French president calls the talks a \"strategic awakening\"."
+  },
+  {
+   "id": "e-sktrump-09",
+   "date": "2026-02",
+   "place": [
+    "SK"
+   ],
+   "actors": [
+    "fico",
+    "rubio",
+    "ukraine",
+    "hungary",
+    "druzhba"
+   ],
+   "text": "At a press conference with US Secretary of State Rubio in Bratislava, Fico calls the Druzhba stop \"political blackmail of Hungary\" by Ukraine."
+  }
+ ],
+ "links": [
+  {
+   "id": "l-sktrump-01",
+   "from": "usa",
+   "to": "eu",
+   "means": "money",
+   "start": "2025-07",
+   "text": "Washington presses EU countries to buy American energy: $750 billion over three years."
+  },
+  {
+   "id": "l-sktrump-02",
+   "from": "usa",
+   "to": "hungary",
+   "means": "sanctions",
+   "start": "2025",
+   "text": "Orbán obtained an exemption from US sanctions for Russian oil through Druzhba. It is meant to cover MOL's Slovnaft refinery in Bratislava too.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-sktrump-03",
+   "from": "usa",
+   "to": "slovakia",
+   "means": "energy",
+   "start": "2026-01-17",
+   "text": "The nuclear memorandum and the Westinghouse unit make the US a key supplier of nuclear technology to Slovakia."
+  },
+  {
+   "id": "l-sktrump-04",
+   "from": "russia",
+   "to": "slovakia",
+   "means": "energy",
+   "start": "2025",
+   "text": "Moscow controls spare parts and servicing for Slovakia's existing nuclear units, supplies a third of its gas, and almost 4.9 million tonnes of oil.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-sktrump-05",
+   "from": "france",
+   "to": "slovakia",
+   "means": "diplomacy",
+   "start": "2026",
+   "text": "Fico looks for support from France, the EU's leader in nuclear energy, to avoid the isolation that Orbán met and to insure against an unpredictable US administration.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-sktrump-06",
+   "from": "fico",
+   "to": "eu",
+   "means": "law",
+   "start": "2026",
+   "text": "Fico's government uses the gas ban and the lawsuit to cut its losses at the EU's expense and to win political benefits from Brussels.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-sktrump-07",
+   "from": "mol",
+   "to": "ukraine",
+   "means": "law",
+   "start": "2025",
+   "text": "MOL changed its contract so that the oil is sold at the Belarusian–Ukrainian border. This gets around Ukraine's sanctions and fills Slovnaft with cheap Russian oil.",
+   "start_estimated": true
+  }
+ ]
+}

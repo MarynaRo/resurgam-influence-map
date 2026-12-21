@@ -1,0 +1,10 @@
+{
+ "key": "shared",
+ "note": "Events that several articles describe. Each one lists its source articles by key.",
+ "events": [
+  {"id": "e-shared-01", "date": "2025-01-01", "place": ["UA"], "actors": ["ukraine", "gazprom", "slovakia", "eustream"], "sources": ["fico-gas", "slovakia-trump", "eu-dependence"], "text": "Ukraine's gas transit contract with Gazprom ends and Ukraine stops the transit of Russian gas. The EU loses 15 billion cubic metres a year by this route; Eustream's transit falls from 18 billion cubic metres in 2024 to a projected 6 billion in 2026."},
+  {"id": "e-shared-02", "date": "2026-01-27", "place": ["UA"], "actors": ["druzhba", "russia", "ukraine", "hungary", "slovakia"], "sources": ["slovakia-trump", "fico-gas", "croatia-energy"], "text": "Transit of Russian oil through the Ukrainian section of the Druzhba pipeline stops after a Russian attack."},
+  {"id": "e-shared-03", "date": "2027-10", "date_text": "autumn 2027", "planned": true, "place": ["BE"], "actors": ["eu", "russia", "slovakia", "hungary"], "sources": ["fico-gas", "slovakia-trump"], "text": "The EU ban on imports of Russian pipeline gas takes effect."}
+ ],
+ "links": []
+}

@@ -2,7 +2,7 @@
 
 An interactive map of influence and events, in chronological order and by topic, built from the articles of [resurgamhub.org](https://resurgamhub.org) — International information and analytical community Resurgam.
 
-**Status:** in preparation. The map is not built yet.
+**Status:** pilot. The map page and the first topic (energy) are in the `review` branch, waiting for the author.
 
 ## Source and permission
 
@@ -27,7 +27,12 @@ For each batch the author gets one checklist (a GitHub issue) in plain words. A 
 | `site-analysis.md` | First analysis of the site |
 | `scripts/build_index.py` | Makes the list of all articles |
 | `data/articles.json` | The list of articles: title, date, format, region, tags, author, languages |
-| `index.html` | The preview page |
+| `index.html` | The map page: timeline, influence network, world map and list |
+| `data/pilot-energy/` | Pilot topic "Energy as influence": one file per article with its events and influence links |
+| `data/events.json`, `links.json`, `actors.json` | The merged data that the map page reads |
+| `docs/checklist-pilot-energy.md` | The review list for the author |
+| `scripts/build_data.py` | Checks the topic files and makes the merged data and the review list |
+| `vendor/` | D3 (ISC licence) and country shapes from Natural Earth (public domain), so the page needs no outside server |
 
 ## Languages
 

@@ -1,0 +1,130 @@
+{
+ "key": "lukoil-gunvor",
+ "article": "b65af4e0-d793-4d9f-bbc8-c986e8302bbe",
+ "events": [
+  {
+   "id": "e-gunvor-01",
+   "date": "1997",
+   "place": [
+    "CH"
+   ],
+   "actors": [
+    "gunvor",
+    "tornquist",
+    "timchenko"
+   ],
+   "text": "Gunvor Group is founded by Swedish businessman Thorbjorn Tornquist and Russian oligarch Gennady Timchenko, a close friend of Putin. In the 2000s it becomes one of the world's largest traders of Russian oil."
+  },
+  {
+   "id": "e-gunvor-02",
+   "date": "2014",
+   "place": [
+    "CH"
+   ],
+   "actors": [
+    "timchenko",
+    "tornquist",
+    "gunvor",
+    "usa"
+   ],
+   "text": "On the eve of US sanctions over the annexation of Crimea, Timchenko sells his 44% of Gunvor to Tornquist."
+  },
+  {
+   "id": "e-gunvor-03",
+   "date": "2025-10-22",
+   "place": [
+    "US"
+   ],
+   "actors": [
+    "usa",
+    "trump",
+    "bessent",
+    "rosneft",
+    "lukoil"
+   ],
+   "text": "The Trump administration puts large-scale sanctions on Rosneft and Lukoil, as an answer to the Kremlin's lack of serious intent to end the war. The companies get until 21 November to wind down operations."
+  },
+  {
+   "id": "e-gunvor-04",
+   "date": "2025-10-30",
+   "place": [
+    "CH"
+   ],
+   "actors": [
+    "lukoil",
+    "gunvor"
+   ],
+   "text": "Lukoil announces that it accepts Gunvor's offer for all its international assets, valued at about $22 billion: refineries in Bulgaria, Romania and the Netherlands, 75% of an Iraqi oil field and about 2,000 petrol stations."
+  },
+  {
+   "id": "e-gunvor-05",
+   "date": "2025-11-06",
+   "place": [
+    "US"
+   ],
+   "actors": [
+    "us-treasury",
+    "bessent",
+    "gunvor",
+    "lukoil"
+   ],
+   "text": "The US Treasury states that \"the Kremlin's puppet, Gunvor, will never receive a licence\". A few hours later Gunvor withdraws its offer."
+  },
+  {
+   "id": "e-gunvor-06",
+   "date": "2025-11",
+   "place": [
+    "BG"
+   ],
+   "actors": [
+    "bulgaria",
+    "burgas-refinery",
+    "lukoil"
+   ],
+   "text": "The Bulgarian parliament allows the state to appoint a special manager for the Lukoil Neftohim Burgas refinery, which provides more than half of the country's fuel."
+  }
+ ],
+ "links": [
+  {
+   "id": "l-gunvor-01",
+   "from": "usa",
+   "to": "russia",
+   "means": "sanctions",
+   "start": "2025-10-22",
+   "text": "Sanctions on Rosneft and Lukoil block their work on international markets and threaten their whole network of foreign assets."
+  },
+  {
+   "id": "l-gunvor-02",
+   "from": "russia",
+   "to": "gunvor",
+   "means": "money",
+   "start": "1997",
+   "text": "Gunvor grew on Russian oil and on Timchenko's closeness to Putin. The speed of the Lukoil deal, its unclear financing and this history show that the tie to the Kremlin was not cut."
+  },
+  {
+   "id": "l-gunvor-03",
+   "from": "us-treasury",
+   "to": "gunvor",
+   "means": "sanctions",
+   "start": "2025-11-06",
+   "text": "The refusal of a licence stops the resale scheme that would have kept Lukoil's foreign assets in friendly hands."
+  },
+  {
+   "id": "l-gunvor-04",
+   "from": "lukoil",
+   "to": "bulgaria",
+   "means": "energy",
+   "start": "2025",
+   "text": "Bulgaria depends critically on Lukoil's Burgas refinery for more than half of its fuel.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-gunvor-05",
+   "from": "bulgaria",
+   "to": "lukoil",
+   "means": "law",
+   "start": "2025-11",
+   "text": "Bulgaria and Romania prepare state control over Lukoil's refineries on their territory."
+  }
+ ]
+}

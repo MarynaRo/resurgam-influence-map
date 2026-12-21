@@ -1,0 +1,108 @@
+{
+ "key": "nis-serbia",
+ "article": "ebbf1b43-8da5-4019-bd79-a225a830fc1a",
+ "events": [
+  {
+   "id": "e-nis-01",
+   "date": "2008",
+   "place": [
+    "RS"
+   ],
+   "actors": [
+    "serbia",
+    "gazprom-neft",
+    "nis",
+    "russia"
+   ],
+   "text": "Serbia and Gazprom Neft sign the agreement that gives the Russian side control of NIS, at a dumping price and without a competitive tender. Russia used Serbia's crisis after Kosovo declared independence."
+  },
+  {
+   "id": "e-nis-02",
+   "date": "2025-01",
+   "place": [
+    "RS",
+    "US"
+   ],
+   "actors": [
+    "usa",
+    "nis",
+    "gazprom",
+    "gazprom-neft"
+   ],
+   "text": "Washington puts sanctions on NIS and demands the complete exit of Russian capital from Serbia's oil industry."
+  },
+  {
+   "id": "e-nis-03",
+   "date": "2025-10",
+   "date_text": "autumn 2025",
+   "place": [
+    "RS"
+   ],
+   "actors": [
+    "usa",
+    "nis",
+    "adria",
+    "serbia"
+   ],
+   "text": "After a series of temporary licences, the US sanctions on NIS take effect. Oil supplies through the JANAF pipeline stop and the Pančevo refinery is in danger of shutting down."
+  },
+  {
+   "id": "e-nis-04",
+   "date": "2025-12",
+   "date_text": "late 2025",
+   "place": [
+    "RS"
+   ],
+   "actors": [
+    "russia",
+    "gazprom-neft",
+    "nis",
+    "serbia"
+   ],
+   "text": "The Russian side moves to sell its 56.16% of NIS. No buyers are named and there is no haste: Moscow controls the process and looks for a loyal third party."
+  }
+ ],
+ "links": [
+  {
+   "id": "l-nis-01",
+   "from": "russia",
+   "to": "serbia",
+   "means": "energy",
+   "start": "2008",
+   "text": "Russian companies own more than 56% of NIS. This gives Moscow a hold on Serbia's fuel supply, jobs and regional development, and stops Belgrade from joining sanctions."
+  },
+  {
+   "id": "l-nis-02",
+   "from": "usa",
+   "to": "serbia",
+   "means": "sanctions",
+   "start": "2025-01",
+   "text": "Sanctions on NIS, and the possibility of secondary sanctions, force Belgrade to choose between special US permits and the sale of the Russian assets."
+  },
+  {
+   "id": "l-nis-03",
+   "from": "usa",
+   "to": "russia",
+   "means": "sanctions",
+   "start": "2025-01",
+   "text": "US diplomatic and sanctions pressure aims to push Russian capital out of energy assets in the European region."
+  },
+  {
+   "id": "l-nis-04",
+   "from": "eu",
+   "to": "serbia",
+   "means": "diplomacy",
+   "start": "2025",
+   "text": "Brussels is not inclined to continue the accession dialogue with a country whose economy is largely held by sanctioned Russian assets.",
+   "start_estimated": true
+  },
+  {
+   "id": "l-nis-05",
+   "from": "russia",
+   "to": "nis",
+   "means": "money",
+   "start": "2025-12",
+   "text": "Selling to a loyal buyer turns direct influence into indirect influence: Russia keeps control through long-term contracts, logistics and management, and gets around sanctions. Buyers from Hungary or Slovakia would add the legitimacy of EU and NATO membership."
+  }
+ ]
+}

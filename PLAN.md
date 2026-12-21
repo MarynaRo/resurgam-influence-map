@@ -1,6 +1,6 @@
 # Resurgam influence and events map — project plan
 
-Written 21 December 2026. Status: steps 0 and 1 are done (repository, preview page, article index). The map itself is not built yet.
+Written 21 December 2026. Status: steps 0 to 3 are done (repository, article index, pilot data for the energy topic, pilot map page in English). Next: the author's first review (step 4).
 
 ## 1. Goal
 
@@ -58,7 +58,7 @@ Four small tables, kept as plain data files in the repository. The page reads th
 Rules:
 
 - Every event and every link points to its source article. This also meets the site's rule about a visible, followable link to resurgamhub.org.
-- "Means" comes from a fixed list: energy, money, military, media, law, votes, diplomacy. The author can change this list in the first review.
+- "Means" comes from a fixed list: energy, money, sanctions, law, votes, diplomacy, media, military. The author can change this list in the first review. ("Sanctions" was added during the pilot, because it is a main means in the energy articles.)
 - Topics come from the site's own tags, grouped into about 7 lanes (see site-analysis.md).
 - A date can be exact (3 December 2026), a month, or a planned future date (autumn 2027). Planned dates get a different shape on the timeline.
 - Short texts are our own short sentences, not copied paragraphs.
