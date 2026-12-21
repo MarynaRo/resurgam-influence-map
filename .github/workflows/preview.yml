@@ -1,0 +1,46 @@
+# Publishes the preview pages.
+#   main branch   -> https://marynaro.github.io/resurgam-influence-map/         (approved content)
+#   review branch -> https://marynaro.github.io/resurgam-influence-map/review/  (waiting for the author)
+name: Preview pages
+
+on:
+  push:
+    branches: [main, review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the approved content (main)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: site
+      - name: Get the content waiting for review (review)
+        uses: actions/checkout@v7
+        with:
+          ref: review
+          path: waiting
+      - name: Put the review branch under /review/
+        run: |
+          rm -rf site/.git site/.github waiting/.git waiting/.github
+          mkdir -p site/review
+          cp -r waiting/. site/review/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5

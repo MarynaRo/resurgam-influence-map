@@ -12,10 +12,10 @@ All content comes from [resurgamhub.org](https://resurgamhub.org). The materials
 
 Nothing goes on the site before the author has evaluated it.
 
-| Branch | Holds | Who sees it on the preview page |
+| Branch | Holds | Preview address |
 |---|---|---|
-| `main` | Data and pages the author has approved | Everybody |
-| `review` | New data waiting for the author | The author, through the checklist |
+| `main` | Data and pages the author has approved | https://marynaro.github.io/resurgam-influence-map/ |
+| `review` | New data waiting for the author | https://marynaro.github.io/resurgam-influence-map/review/ |
 
 For each batch the author gets one checklist (a GitHub issue) in plain words. A batch moves from `review` to `main` only when every box is ticked.
 
