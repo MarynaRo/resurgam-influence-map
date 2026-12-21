@@ -12,6 +12,7 @@
   --m-energy: #257de0; --m-money: #f47230; --m-sanctions: #00b894; --m-law: #f2a600;
   --m-votes: #ee7fac; --m-diplomacy: #008a17; --m-media: #6a4ce2; --m-military: #ec4647;
   --wait: #8a5a00; --wait-bg: #fff4d6;
+  --c1: #dcdcdc; --c2: #c2c2c2; --c3: #a3a3a3; --c4: #808080;
 }
 @media (prefers-color-scheme: dark) {
   .viz-root {
@@ -21,6 +22,7 @@
     --m-energy: #338ced; --m-money: #e76624; --m-sanctions: #00a888; --m-law: #d28e05;
     --m-votes: #e24d8b; --m-diplomacy: #0aac23; --m-media: #9887ef; --m-military: #eb6263;
     --wait: #fbb315; --wait-bg: #3a2c05;
+    --c1: #353535; --c2: #484848; --c3: #5f5f5f; --c4: #7c7c7c;
   }
 }
 * { box-sizing: border-box; }
@@ -73,6 +75,10 @@ td.nowrap { white-space: nowrap; }
 .dim { opacity: .18; }
 .sel { stroke: var(--ink) !important; stroke-width: 3px !important; }
 #prep { display: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: .8rem; color: var(--ink2); margin-top: 8px; }
+.legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.ctry { cursor: pointer; }
+.ctry:hover { stroke: var(--ink); stroke-width: 1.5px; }
 </style>
 </head>
 <body>
@@ -154,6 +160,15 @@ try {
   return;
 }
 try { world = await fetch("vendor/countries-110m.json").then(r => r.json()); } catch (err) { world = null; }
+// Every country that the site's articles mention (optional layer).
+let siteCountries = [], AR = new Map();
+try {
+  const [cs, arts] = await Promise.all(["countries", "articles"].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); })));
+  AR = new Map(arts.map(a => [a.id, a]));
+  siteCountries = cs.map(c => ({ ...c, arts: c.articles.map(id => AR.get(id)).filter(Boolean).sort((a, b) => (a.date < b.date ? 1 : -1)) }));
+} catch (err) { siteCountries = []; }
+const SC = new Map(siteCountries.map(c => [c.key, c]));
+const STEPS = [[50, "c4", "50 or more"], [20, "c3", "20–49"], [5, "c2", "5–19"], [1, "c1", "1–4"]];
 document.getElementById("app").hidden = false;
 
 const A = new Map(actors.map(a => [a.id, a]));
@@ -173,9 +188,11 @@ const BASE = new Date(2021, 0, 1);
 const now = new Date();
 const state = {
   i: Math.max(0, Math.min(83, (now.getFullYear() - 2021) * 12 + now.getMonth())),
-  means: new Set(MEANS), actor: "", view: "timeline", sel: null, allYears: false, mapWorld: false
+  means: new Set(MEANS), actor: "", view: "timeline", sel: null, allYears: false, mapWorld: false, siteLayer: true, showAll: false
 };
 const cutoff = () => new Date(2021, state.i + 1, 1);
+const cutIso = () => { const d = cutoff(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`; };
+const artsOf = c => { const t = cutIso(); return c.arts.filter(a => a.date < t); };
 const happened = e => e.t0 < cutoff();
 const active = l => l.t0 < cutoff() && (!l.t1 || l.t1 >= new Date(2021, state.i, 1)) && state.means.has(l.means);
 const touchesActor = x => !state.actor || (x.actors ? x.actors.includes(state.actor) : (x.from === state.actor || x.to === state.actor));
@@ -213,7 +230,7 @@ actorSel.addEventListener("change", () => { state.actor = actorSel.value; state.
 document.getElementById("clear").addEventListener("click", () => { state.actor = ""; actorSel.value = ""; state.sel = null; update(); });
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { state.view = b.dataset.view; update(); }));
 function select(sel) {
-  state.sel = sel;
+  state.sel = sel; state.showAll = false;
   if (sel && sel.type === "actor") { state.actor = sel.id; actorSel.value = sel.id; }
   update();
 }
@@ -357,10 +374,13 @@ function renderNetwork() {
 // ---- world map ---------------------------------------------------------
 let mapZoom = null, mapW = 0;
 function renderMap() {
-  const H = Math.round(Math.min(520, Math.max(300, viewEl.clientWidth * 0.8)));
+  const H = Math.round(state.mapWorld ? Math.max(220, viewEl.clientWidth * 0.52) : Math.min(520, Math.max(300, viewEl.clientWidth * 0.8)));
   toolButton("Europe", !state.mapWorld, () => { state.mapWorld = false; mapZoom = null; update(); });
   toolButton("World", state.mapWorld, () => { state.mapWorld = true; mapZoom = null; update(); });
-  hint.textContent = "A circle shows how many events happened in a country up to the date of the slider. An arrow shows influence between two countries; the colour is the means. Influence inside one country is in the network view. Click a circle or an arrow.";
+  if (siteCountries.length) toolButton("All countries on the site", state.siteLayer, () => { state.siteLayer = !state.siteLayer; update(); });
+  const layer = state.siteLayer && siteCountries.length;
+  hint.textContent = (layer ? "The shade of a country shows how many articles on resurgamhub.org mention it up to the date of the slider (see the legend); click a country for the list of articles. " : "") +
+    "A circle shows how many events of the map happened in a country. An arrow shows influence between two countries; the colour is the means. Influence inside one country is in the network view.";
   const { svg, w } = svgRoot(H);
   const proj = d3.geoNaturalEarth1().fitSize([w, H], { type: "Sphere" });
   const path = d3.geoPath(proj);
@@ -377,6 +397,18 @@ function renderMap() {
   const g = svg.append("g");
   if (world) {
     g.append("path").attr("d", path(topojson.feature(world, world.objects.land))).attr("fill", "var(--land)");
+    if (layer) {
+      const fill = c => { const n = artsOf(c).length; const st = STEPS.find(x => n >= x[0]); return st ? `var(--${st[1]})` : "var(--land)"; };
+      const tipOf = c => `<b>${esc(c.name)}</b><br>${artsOf(c).length} article${artsOf(c).length === 1 ? "" : "s"} mention it up to this date`;
+      g.selectAll("path.ctry").data(topojson.feature(world, world.objects.countries).features.map(f => ({ f, c: SC.get(String(f.id ?? f.properties.name)) })).filter(d => d.c))
+        .join("path").attr("class", "ctry").attr("d", d => path(d.f)).attr("fill", d => fill(d.c)).attr("vector-effect", "non-scaling-stroke")
+        .classed("sel", d => state.sel && state.sel.type === "sitecountry" && state.sel.id === d.c.key)
+        .on("mousemove", (ev, d) => showTip(ev, tipOf(d.c))).on("mouseleave", hideTip).on("click", (ev, d) => select({ type: "sitecountry", id: d.c.key }));
+      g.selectAll("circle.small").data(siteCountries.filter(c => !c.shape && artsOf(c).length)).join("circle").attr("class", "small ctry")
+        .attr("cx", c => proj([c.lon, c.lat])[0]).attr("cy", c => proj([c.lon, c.lat])[1]).attr("r", 3 / (mapZoom ? mapZoom.k : 1))
+        .attr("fill", fill).attr("stroke", "var(--ink2)").attr("stroke-width", 1).attr("vector-effect", "non-scaling-stroke")
+        .on("mousemove", (ev, c) => showTip(ev, tipOf(c))).on("mouseleave", hideTip).on("click", (ev, c) => select({ type: "sitecountry", id: c.key }));
+    }
     g.append("path").attr("d", path(topojson.mesh(world, world.objects.countries, (a, b) => a !== b))).attr("fill", "none")
       .attr("stroke", "var(--land-line)").attr("stroke-width", 1).attr("vector-effect", "non-scaling-stroke");
   }
@@ -393,6 +425,7 @@ function renderMap() {
   function draw() {
     const k = mapZoom.k;
     g.attr("transform", mapZoom);
+    g.selectAll("circle.small").attr("r", 3 / k);
     arcsG.selectAll("*").remove(); dotsG.selectAll("*").remove();
     const R = c => (rad(byC.get(c) || 0) + 3) / k;
     const eg = arcsG.selectAll("g").data(agg).join("g").style("cursor", "pointer")
@@ -413,6 +446,13 @@ function renderMap() {
   }
   svg.call(d3.zoom().scaleExtent([1, 40]).on("zoom", ev => { mapZoom = ev.transform; draw(); })).call(d3.zoom().transform, mapZoom);
   draw();
+  if (layer) {
+    const shown = siteCountries.filter(c => artsOf(c).length).length;
+    const lg = document.createElement("div"); lg.className = "legend";
+    lg.innerHTML = `<span>Articles that mention the country:</span>` + [...STEPS].reverse().map(x => `<span><i style="background:var(--${x[1]})"></i>${x[2]}</span>`).join("") +
+      `<span>· ${shown} countries and territories up to this date</span>`;
+    viewEl.appendChild(lg);
+  }
 }
 
 // ---- list (table view) -------------------------------------------------
@@ -437,6 +477,14 @@ const linkHtml = l => `<div class="item"><div class="when">${actorBtn(l.from)} �
   <div class="meta"><span class="chip"><i style="background:var(--m-${l.means})"></i>${l.means}</span>
   ${l.start ? " since " + esc(nice(l.start)) + (l.start_estimated ? " (estimate)" : "") : ""}${l.end ? " until " + esc(nice(l.end)) : ""}</div>
   <p>${esc(l.text)}</p><div class="meta">Source: ${srcLinks(l)}</div></div>`;
+function articleList(c) {
+  const list = artsOf(c), n = state.showAll ? list.length : 25;
+  return list.slice(0, n).map(a => `<div class="item"><div class="when">${esc(nice(a.date))}</div>
+    <p><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title.trim())}</a></p><div class="meta">${esc(a.format)}</div></div>`).join("") +
+    (list.length > n ? `<p><button type="button" id="showAll">Show all ${list.length} articles</button></p>` : "") +
+    (list.length ? "" : '<p class="small">No articles up to this date.</p>');
+}
+const siteByName = name => siteCountries.find(c => c.name === name);
 function renderDetail() {
   const el = document.getElementById("detail"), s = state.sel;
   const byDate = (a, b) => b.tm - a.tm;
@@ -449,6 +497,9 @@ function renderDetail() {
     html = `<h2>Event</h2>${eventHtml(events.find(e => e.id === s.id))}`;
   } else if (s.type === "link") {
     html = `<h2>Influence</h2>${linkHtml(links.find(l => l.id === s.id))}`;
+  } else if (s.type === "sitecountry") {
+    const c = SC.get(s.id);
+    html = `<h2>${esc(c.name)}</h2><p class="small">${artsOf(c).length} articles on resurgamhub.org mention this country up to the slider date. The list is made automatically from the article texts and tags.</p>${articleList(c)}`;
   } else if (s.type === "arc") {
     const [a, b, means] = s.id.split("|");
     const ls = links.filter(l => active(l) && l.means === means && A.get(l.from).country === a && A.get(l.to).country === b);
@@ -463,9 +514,13 @@ function renderDetail() {
       `<h3>Has influence on (${out.length})</h3>${out.map(linkHtml).join("") || '<p class="small">None at this date.</p>'}
        <h3>Is influenced by (${inn.length})</h3>${inn.map(linkHtml).join("") || '<p class="small">None at this date.</p>'}
        <h3>Events (${ev.length})</h3>${ev.map(eventHtml).join("") || '<p class="small">None up to this date.</p>'}`;
+    const sc = !isA && siteByName(cname(s.id));
+    if (sc) html += `<h3>Articles that mention this country (${artsOf(sc).length})</h3>${articleList(sc)}`;
   }
   el.innerHTML = html;
   el.querySelectorAll("[data-actor]").forEach(b => b.addEventListener("click", () => select({ type: "actor", id: b.dataset.actor })));
+  const sa = el.querySelector("#showAll");
+  if (sa) sa.addEventListener("click", () => { state.showAll = true; renderDetail(); });
 }
 
 // ---- update ------------------------------------------------------------
