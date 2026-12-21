@@ -65,9 +65,14 @@ button.chip[aria-pressed="true"] { background: var(--surface); color: var(--ink)
 #detail h3, .storyhead { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); margin: 14px 0 6px; }
 #closeDetail { float: right; width: 34px; height: 34px; padding: 0; margin: -4px -4px 0 8px; }
 @media (max-width: 979px) {
-  #detail.sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 62vh; overflow: auto; margin: 0; z-index: 20;
+  #detail.sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 44vh; overflow: auto; margin: 0; z-index: 20;
     border-radius: 14px 14px 0 0; box-shadow: 0 -8px 28px rgba(0,0,0,.28); padding-bottom: 22px; }
+  .viz-root.sheet-open { padding-bottom: 48vh; } /* room to move the picture above the details */
 }
+.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.3s ease-out infinite; pointer-events: none; }
+@keyframes pulse { from { transform: scale(1); opacity: .95; } to { transform: scale(2.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; transform: scale(1.5); opacity: .8; } }
+.legend svg { vertical-align: middle; margin-right: 4px; color: var(--ink); }
 .item { padding: 8px 0; border-top: 1px solid var(--grid); }
 .item:first-of-type { border-top: 0; }
 .item .when { font-weight: 600; font-size: .9rem; }
@@ -119,12 +124,15 @@ td.nowrap { white-space: nowrap; }
         <label class="small" for="slider">Date:</label>
         <input id="slider" type="range" min="0" max="83" step="1">
         <span id="dateLabel"></span>
+        <button id="prevEv" type="button" title="Go to the event before this one">‹ Previous event</button>
+        <button id="nextEv" type="button" title="Go to the next event">Next event ›</button>
       </div>
       <div class="row" id="searchRow">
         <input id="search" type="search" list="names" placeholder="Type a country or a name" aria-label="Search a country, a person or a company">
         <datalist id="names"></datalist>
         <button id="filterBtn" type="button" aria-expanded="false">Filter</button>
         <button id="clear" type="button">Show everything</button>
+        <button id="copyLink" type="button" title="Copy a link that opens the map with this date and this choice">Copy link</button>
       </div>
       <div class="row" id="filterRow" hidden>
         <span class="small">Kind of influence (click to hide or show):</span>
@@ -254,7 +262,7 @@ const sentence = l => `${aname(l.from)} has influence on ${aname(l.to)} through 
 const now = new Date();
 const NOW_I = Math.max(0, Math.min(83, (now.getFullYear() - 2021) * 12 + now.getMonth()));
 const state = { i: NOW_I, means: new Set(MEANS), actor: "", view: "map", sel: null, allYears: false, mapWorld: false,
-  siteLayer: true, showAll: false, netAll: false, story: null, caption: null };
+  siteLayer: true, showAll: false, netAll: false, story: null, caption: null, panTo: false };
 const monthStart = i => new Date(2021, i, 1);
 const cutoff = () => monthStart(state.i + 1);
 const cutIso = () => { const d = cutoff(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`; };
@@ -273,7 +281,7 @@ let timer = null, queue = [];
 const playBtn = document.getElementById("play");
 function stop() { clearTimeout(timer); timer = null; queue = []; playBtn.textContent = "▶ Play"; }
 function playStep() {
-  if (queue.length) { state.caption = queue.shift().id; drawCaption(); timer = setTimeout(playStep, 2100); return; }
+  if (queue.length) { state.caption = queue.shift().id; update(); timer = setTimeout(playStep, 2100); return; }
   if (state.i >= 83) return stop();
   state.i++; slider.value = state.i;
   queue = events.filter(e => e.t0 >= monthStart(state.i) && e.t0 < monthStart(state.i + 1) && touchesActor(e)).sort((a, b) => a.t0 - b.t0);
@@ -284,10 +292,31 @@ function playStep() {
 }
 playBtn.addEventListener("click", () => {
   if (timer) return stop();
-  closeStory(false);
+  closeStory(false, true);
   if (state.i >= NOW_I) { state.i = 23; slider.value = 23; } // at the end: start again from the end of 2022
   state.caption = null; playBtn.textContent = "❚❚ Pause"; playStep();
 });
+
+// Previous event / Next event: jump straight to the month of that event.
+const evOrder = [...events].filter(e => e.t0 < monthStart(84)).sort((a, b) => a.t0 - b.t0 || (a.id < b.id ? -1 : 1));
+const monthOf = e => Math.max(0, Math.min(83, (e.t0.getFullYear() - 2021) * 12 + e.t0.getMonth()));
+const evList = () => evOrder.filter(touchesActor);
+// The event that the text line under the picture shows: the chosen one, or the newest up to the date.
+function currentIndex(list) {
+  if (state.caption) { const k = list.findIndex(e => e.id === state.caption && happened(e)); if (k >= 0) return k; }
+  let k = -1; list.forEach((e, n) => { if (happened(e)) k = n; });
+  return k;
+}
+const prevBtn = document.getElementById("prevEv"), nextBtn = document.getElementById("nextEv");
+function stepEvent(dir) {
+  const list = evList(), k = currentIndex(list) + dir;
+  if (k < 0 || k >= list.length) return;
+  stop(); closeStory(false, true);
+  state.i = monthOf(list[k]); slider.value = state.i; state.caption = list[k].id;
+  update();
+}
+prevBtn.addEventListener("click", () => stepEvent(-1));
+nextBtn.addEventListener("click", () => stepEvent(1));
 
 const usedMeans = MEANS.filter(m => links.some(l => l.means === m));
 const meansBox = document.getElementById("means");
@@ -323,10 +352,23 @@ function clearAll() { state.actor = ""; state.sel = null; search.value = ""; MEA
 document.getElementById("clear").addEventListener("click", () => { closeStory(false); clearAll(); update(); });
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { state.view = b.dataset.view; update(); }));
 function select(sel) {
-  state.sel = sel; state.showAll = false;
+  state.sel = sel; state.showAll = false; state.panTo = true;
   if (sel && sel.type === "actor") { state.actor = sel.id; search.value = aname(sel.id); }
   update();
+  keepViewVisible();
 }
+function clearSelection() { state.sel = null; state.actor = ""; search.value = ""; update(); }
+// On a narrow screen the details sit at the bottom of the screen: move the page so that the picture stays in sight above them.
+function keepViewVisible() {
+  const el = document.getElementById("detail");
+  if (!el.classList.contains("sheet") || window.innerWidth >= 980 || state.view === "list") return;
+  const r = viewEl.getBoundingClientRect(), free = window.innerHeight - el.offsetHeight;
+  if (r.top < 0 || r.bottom > free) window.scrollBy({ top: r.top - 8, behavior: "smooth" });
+}
+document.addEventListener("keydown", ev => {
+  if (ev.key !== "Escape" || ev.target === search) return;
+  if (state.story) closeStory(); else if (state.sel || state.actor) clearSelection();
+});
 
 // ---- guided stories ----------------------------------------------------
 const storyEl = document.getElementById("story");
@@ -335,12 +377,18 @@ function applyStep() {
   const [y, m] = st.date.split("-").map(Number);
   stop(); clearAll();
   state.i = Math.max(0, Math.min(83, (y - 2021) * 12 + m - 1)); slider.value = state.i;
-  state.view = st.view; state.sel = st.sel; state.caption = null; state.netAll = true; state.mapWorld = false; mapZoom = null; netZoom = d3.zoomIdentity;
+  state.view = st.view; state.sel = st.sel; state.caption = null; state.netAll = false; state.mapWorld = false; mapZoom = null; netZoom = d3.zoomIdentity;
   if (st.sel.type === "actor") state.actor = st.sel.id;
   update();
   storyEl.scrollIntoView({ block: "nearest" });
 }
-function closeStory(redraw = true) { if (!state.story) return; state.story = null; state.netAll = false; if (redraw) { clearAll(); update(); } }
+// Closing a story brings the date back to today, unless the reader goes on from the story's date (Play, next event, a click in the details).
+function closeStory(redraw = true, keepDate = false) {
+  if (!state.story) return;
+  state.story = null; state.netAll = false;
+  if (!keepDate) { state.i = NOW_I; slider.value = state.i; state.caption = null; }
+  if (redraw) { clearAll(); update(); }
+}
 function drawStory() {
   storyEl.hidden = !stories.length;
   if (!stories.length) return;
@@ -454,7 +502,7 @@ function renderTimeline() {
     });
     dots.attr("cx", e => e._x).attr("cy", e => e._y)
       .attr("opacity", e => (!touchesActor(e) ? 0.12 : happened(e) ? 1 : e.planned ? 0.55 : 0.3))
-      .classed("sel", e => state.sel && state.sel.type === "event" && state.sel.id === e.id);
+      .classed("sel", e => (state.sel && state.sel.type === "event" && state.sel.id === e.id) || state.caption === e.id);
   }
   const zoom = d3.zoom().scaleExtent([1, 60]).translateExtent([[ml, 0], [w, 0]]).extent([[ml, 0], [w, 0]]).on("zoom", ev => { tlZoom = ev.transform; draw(); });
   svg.call(zoom).call(zoom.transform, tlZoom);
@@ -475,21 +523,23 @@ function layoutNetwork() {
 }
 function renderNetwork() {
   if (!netPos) layoutNetwork();
-  const all = [...netPos.values()];
-  const main = new Set(all.filter(n => n.deg >= 4).map(n => n.id));
+  const nodes = [...netPos.values()];
   const selLink = state.sel && state.sel.type === "link" ? links.find(l => l.id === state.sel.id) : null;
-  const full = state.netAll || !!state.actor || !!selLink;
-  if (!state.actor && !selLink) toolButton(full ? "Show the main ones only" : `Show all ${all.length}`, null, () => { state.netAll = !state.netAll; update(); });
-  hint.textContent = (full ? "" : `You see the ${main.size} most connected countries and companies. `) +
-    "An arrow goes from the one who has the influence to the one who feels it. The colour shows the kind of influence. Click a circle or an arrow to read more.";
-  const nodes = full ? all : all.filter(n => main.has(n.id));
+  const inLink = state.sel && state.sel.type === "link" && !selLink ? inner.find(l => l.id === state.sel.id) : null;
+  const one = state.actor || (inLink ? inLink.from : null); // the country that the reader chose
+  const pair = selLink ? [selLink.from, selLink.to] : null;
+  if (!one && !pair) toolButton("Show all arrows", state.netAll, () => { state.netAll = !state.netAll; update(); });
+  hint.textContent = "Click a circle to see the arrows of that country. An arrow goes from the one who has the influence to the one who feels it. " +
+    "The colour shows the kind of influence. Click an arrow to read more.";
   const H = Math.round(Math.min(640, Math.max(420, viewEl.clientWidth * 0.9))), { svg, w } = svgRoot(H);
   const sx = d3.scaleLinear().domain(d3.extent(nodes, n => n.x)).range([64, w - 64]);
   const sy = d3.scaleLinear().domain(d3.extent(nodes, n => n.y)).range([34, H - 30]);
-  const r = n => 6 + Math.sqrt(n.deg) * 3.2;
+  const r = () => 15; // every circle has the same size
   const g = svg.append("g").attr("transform", netZoom);
-  const act = links.filter(l => active(l) && (full || (main.has(l.from) && main.has(l.to))));
-  const live = new Set(act.flatMap(l => [l.from, l.to]));
+  const liveLinks = links.filter(active);
+  const live = new Set(liveLinks.flatMap(l => [l.from, l.to]));
+  // The picture starts calm: arrows show only for the chosen country, the chosen arrow, or when the reader asks for all.
+  const act = liveLinks.filter(l => (one ? l.from === one || l.to === one : pair ? pair.includes(l.from) && pair.includes(l.to) : state.netAll));
   const seen = {};
   const edges = act.map(l => {
     const key = [l.from, l.to].sort().join("|"); seen[key] = (seen[key] || 0) + 1;
@@ -497,28 +547,38 @@ function renderNetwork() {
     return { l, d: arc(sx(a.x), sy(a.y), sx(b.x), sy(b.y), 0.12 + 0.1 * seen[key], r(a) + 1, r(b) + 3) };
   });
   const isSel = l => selLink && selLink.id === l.id;
-  const eg = g.selectAll("g.edge").data(edges).join("g").attr("class", "edge").classed("dim", d => !touchesActor(d.l) || (selLink && !isSel(d.l))).style("cursor", "pointer")
+  const eg = g.selectAll("g.edge").data(edges).join("g").attr("class", "edge").classed("dim", d => selLink && !isSel(d.l)).style("cursor", "pointer")
     .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(sentence(d.l))}</b><br>${esc(short(d.l.text))}`))
     .on("mouseleave", hideTip).on("click", (ev, d) => select({ type: "link", id: d.l.id }));
+  // A full line goes out from the chosen country; a dashed line comes in.
   eg.append("path").attr("d", d => d.d).attr("fill", "none").attr("stroke", d => `var(--m-${d.l.means})`)
-    .attr("stroke-width", d => (isSel(d.l) ? 4.5 : 2)).attr("marker-end", d => `url(#arr-${d.l.means})`);
+    .attr("stroke-width", d => (isSel(d.l) ? 4.5 : 2)).attr("stroke-dasharray", d => (one && d.l.to === one ? "7 5" : null)).attr("marker-end", d => `url(#arr-${d.l.means})`);
   eg.append("path").attr("d", d => d.d).attr("fill", "none").attr("stroke", "transparent").attr("stroke-width", 16);
-  const focus = !!state.actor || !!selLink;
-  const near = n => (selLink ? n.id === selLink.from || n.id === selLink.to
-    : !state.actor || n.id === state.actor || act.some(l => (l.from === state.actor && l.to === n.id) || (l.to === state.actor && l.from === n.id)));
+  const focus = !!one || !!pair;
+  const chosen = n => n.id === one || (pair && pair.includes(n.id));
+  const near = n => !focus || chosen(n) || act.some(l => l.from === n.id || l.to === n.id);
+  const capEv = state.caption ? events.find(e => e.id === state.caption && happened(e)) : null;
   const ng = g.selectAll("g.node").data(nodes).join("g").attr("class", "node").attr("transform", n => `translate(${sx(n.x)},${sy(n.y)})`)
     .attr("opacity", n => (!live.has(n.id) ? 0.15 : near(n) ? 1 : 0.3)).style("cursor", "pointer")
-    .on("mousemove", (ev, n) => showTip(ev, `<b>${esc(aname(n.id))}</b><br>${TYPE_TEXT[A.get(n.id).type] || A.get(n.id).type}, ${esc(cname(A.get(n.id).country))}`))
+    .on("mousemove", (ev, n) => showTip(ev, `<b>${esc(aname(n.id))}</b><br>${liveLinks.filter(l => l.from === n.id).length} arrows go out, ${liveLinks.filter(l => l.to === n.id).length} come in at this date`))
     .on("mouseleave", hideTip).on("click", (ev, n) => select({ type: "actor", id: n.id }));
+  ng.filter(n => capEv && capEv.actors.includes(n.id)).append("circle").attr("class", "pulse").attr("r", r).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 3);
   ng.append("circle").attr("r", r).attr("fill", "var(--surface)");
   ng.append("image").attr("href", n => flagUrl(A.get(n.id).country)).attr("x", n => -r(n)).attr("y", n => -r(n)).attr("width", n => 2 * r(n)).attr("height", n => 2 * r(n)).attr("clip-path", "url(#round)");
-  ng.append("circle").attr("r", r).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 1.5).classed("sel", n => state.actor === n.id);
-  ng.append("text").attr("class", "node-label").attr("text-anchor", "middle").attr("dy", n => -r(n) - 4)
-    .text(n => (focus ? (near(n) ? short(aname(n.id), 24) : "") : (!full || n.deg >= 3 || w > 560 ? short(aname(n.id), 24) : "")));
+  ng.append("circle").attr("r", r).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", n => (focus && chosen(n) ? 4 : 1.5));
+  ng.append("text").attr("class", "node-label").attr("text-anchor", "middle").attr("dy", n => -r(n) - 5)
+    .text(n => (near(n) ? short(aname(n.id), 24) : ""));
   const zoom = d3.zoom().scaleExtent([0.6, 6]).on("zoom", ev => { netZoom = ev.transform; g.attr("transform", netZoom); });
   svg.call(zoom).call(zoom.transform, netZoom);
   zoomButtons(svg, zoom, () => svg.transition().duration(200).call(zoom.transform, d3.zoomIdentity));
+  if (one && act.length) directionLegend(aname(one));
 }
+// Under the picture: what a full line and a dashed line mean for the chosen country.
+function directionHtml(name) {
+  const line = dash => `<svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="2"${dash ? ' stroke-dasharray="7 5"' : ""}/></svg>`;
+  return `<div class="legend"><span>${line(false)}${esc(name)} has influence on others</span><span>${line(true)}others have influence on ${esc(name)}</span></div>`;
+}
+function directionLegend(name) { viewEl.insertAdjacentHTML("beforeend", directionHtml(name)); }
 
 // ---- world map ---------------------------------------------------------
 let mapZoom = null, mapW = 0;
@@ -528,7 +588,7 @@ function renderMap() {
   toolButton("World", state.mapWorld, () => { state.mapWorld = true; mapZoom = null; update(); });
   if (siteCountries.length) toolButton("All countries on the site", state.siteLayer, () => { state.siteLayer = !state.siteLayer; update(); });
   const layer = state.siteLayer && siteCountries.length;
-  hint.textContent = "A circle with a flag shows where events happened; bigger means more events. An arrow shows influence from one country on another; the colour shows the kind. " +
+  hint.textContent = "A circle with a flag is a country with events or influence. Click a circle to see the arrows of that country: an arrow shows influence from one country on another, and its colour shows the kind. A thin line leads from a circle to its real place when circles were moved apart. " +
     (layer ? "The colour of a country shows how often resurgamhub.org writes about it: blue for few articles, orange for many (see the legend). " : "") + "Click a circle, an arrow or a country to read more.";
   const { svg, w } = svgRoot(H);
   const proj = d3.geoNaturalEarth1().fitSize([w, H], { type: "Sphere" });
@@ -541,15 +601,36 @@ function renderMap() {
   };
   const k0 = home().k;
   if (!mapZoom || mapW !== w) { mapW = w; mapZoom = home(); }
+  const pos = c => proj([C[c][1], C[c][2]]);
+  // The map starts calm: arrows show only for what the reader chose (a country, an arrow, a story step).
+  // focus holds the chosen countries; want says which arrows to draw.
+  const sel = state.sel, pairOf = l => [A.get(l.from).country, A.get(l.to).country];
+  let want = () => false, focus = [];
+  if (state.actor) { want = () => true; focus = [A.get(state.actor).country]; } // the arrows are already limited to this country
+  else if (sel && sel.type === "country") { focus = [sel.id]; want = d => d.a === sel.id || d.b === sel.id; }
+  else if (sel && sel.type === "sitecountry") { const code = Object.keys(C).find(c => cname(c) === SC.get(sel.id).name); if (code) { focus = [code]; want = d => d.a === code || d.b === code; } }
+  else if (sel && sel.type === "arc") { const [a, b] = sel.id.split("|"); focus = [a, b]; want = d => (d.a === a && d.b === b) || (d.a === b && d.b === a); }
+  else if (sel && sel.type === "link") {
+    const l = links.find(x => x.id === sel.id) || inner.find(x => x.id === sel.id);
+    if (l) { const [a, b] = pairOf(l); focus = a === b ? [a] : [a, b]; want = d => (d.a === a && d.b === b) || (d.a === b && d.b === a); }
+  }
+  const one = focus.length === 1 ? focus[0] : null;
+  const focusNames = new Set(focus.map(cname));
+  if (state.panTo) { // what the reader chose must be inside the picture
+    const sc = sel && sel.type === "sitecountry" ? SC.get(sel.id) : null;
+    const pt = sc ? proj([sc.lon, sc.lat]) : one && C[one] ? pos(one) : null;
+    if (pt) { const [x, y] = mapZoom.apply(pt); if (x < 24 || x > w - 24 || y < 24 || y > H - 24) mapZoom = d3.zoomIdentity.translate(w / 2 - mapZoom.k * pt[0], H / 2 - mapZoom.k * pt[1]).scale(mapZoom.k); }
+  }
   const g = svg.append("g");
   if (world) {
     g.append("path").attr("d", path(topojson.feature(world, world.objects.land))).attr("fill", "var(--land)");
     if (layer) {
       const fill = c => { const n = artsOf(c).length; const st = STEPS.find(x => n >= x[0]); return st ? `var(--${st[1]})` : "var(--land)"; };
+      const tipOf = c => `<b>${esc(c.name)}</b><br>${artsOf(c).length} article${artsOf(c).length === 1 ? "" : "s"} mention it up to this date`;
       const feats = topojson.feature(world, world.objects.countries).features.map(f => ({ f, c: SC.get(String(f.id ?? f.properties.name)) })).filter(d => d.c);
       g.selectAll("path.ctry").data(feats)
         .join("path").attr("class", "ctry").attr("d", d => path(d.f)).attr("fill", d => fill(d.c)).attr("vector-effect", "non-scaling-stroke")
-        .classed("sel", d => state.sel && state.sel.type === "sitecountry" && state.sel.id === d.c.key)
+        .classed("sel", d => (sel && sel.type === "sitecountry" && sel.id === d.c.key) || focusNames.has(d.c.name))
         .on("mousemove", (ev, d) => showTip(ev, tipOf(d.c))).on("mouseleave", hideTip).on("click", (ev, d) => select({ type: "sitecountry", id: d.c.key }));
       g.selectAll("circle.small").data(siteCountries.filter(c => !c.shape && artsOf(c).length)).join("circle").attr("class", "small ctry")
         .attr("cx", c => proj([c.lon, c.lat])[0]).attr("cy", c => proj([c.lon, c.lat])[1])
@@ -559,42 +640,72 @@ function renderMap() {
     g.append("path").attr("d", path(topojson.mesh(world, world.objects.countries, (a, b) => a !== b))).attr("fill", "none")
       .attr("stroke", "var(--land-line)").attr("stroke-width", 1).attr("vector-effect", "non-scaling-stroke").style("pointer-events", "none");
   }
-  const pos = c => proj([C[c][1], C[c][2]]);
   const shown = events.filter(e => happened(e) && touchesActor(e));
   const byC = d3.rollup(shown.flatMap(e => e.place.filter(c => C[c]).map(c => [c, e])), v => v.length, d => d[0]);
-  const rad = d3.scaleSqrt().domain([0, d3.max(d3.rollup(events.flatMap(e => e.place), v => v.length, d => d).values())]).range([0, 17]);
-  const agg = d3.rollups(links.filter(l => active(l) && touchesActor(l)).map(l => ({ l, a: A.get(l.from).country, b: A.get(l.to).country }))
+  const aggAll = d3.rollups(links.filter(l => active(l) && touchesActor(l)).map(l => ({ l, a: A.get(l.from).country, b: A.get(l.to).country }))
     .filter(d => d.a !== d.b && C[d.a] && C[d.b]), v => v.map(d => d.l), d => `${d.a}|${d.b}|${d.l.means}`)
     .map(([key, ls]) => { const [a, b, means] = key.split("|"); return { key, a, b, means, ls }; });
+  const agg = aggAll.filter(want);
   const pairN = {};
   agg.forEach(d => { const p = [d.a, d.b].sort().join("|"); pairN[p] = (pairN[p] || 0) + 1; d.n = pairN[p]; });
-  const selC = state.sel && state.sel.type === "country" ? state.sel.id : null;
+  const lit = new Set([...focus, ...agg.flatMap(d => [d.a, d.b])]); // the chosen countries and the ones their arrows reach
+  const capEv = state.caption ? events.find(e => e.id === state.caption && happened(e)) : null;
+  const cs = Object.keys(C).filter(c => byC.get(c) || aggAll.some(d => d.a === c || d.b === c));
   const arcsG = g.append("g"), dotsG = g.append("g");
   function draw() {
     const k = mapZoom.k;
     g.attr("transform", mapZoom);
     g.selectAll("circle.small").attr("r", 3 / k);
     arcsG.selectAll("*").remove(); dotsG.selectAll("*").remove();
-    const R = c => (rad(byC.get(c) || 0) + 3) / k;
-    const eg = arcsG.selectAll("g").data(agg).join("g").style("cursor", "pointer").classed("dim", d => selC && d.a !== selC && d.b !== selC)
+    // Circles that would lie on top of each other are pushed apart, measured in screen pixels at this zoom.
+    const spots = cs.map(c => { const p = pos(c); return { c, tx: p[0] * k, ty: p[1] * k, x: p[0] * k, y: p[1] * k }; });
+    d3.forceSimulation(spots).force("collide", d3.forceCollide(14.5).iterations(3))
+      .force("x", d3.forceX(n => n.tx).strength(0.2)).force("y", d3.forceY(n => n.ty).strength(0.2)).stop().tick(120);
+    const at = new Map(spots.map(n => [n.c, [n.x / k, n.y / k]]));
+    const P = c => at.get(c) || pos(c);
+    const R = 13 / k, fr = 11 / k; // every circle has the same size
+    const eg = arcsG.selectAll("g").data(agg).join("g").style("cursor", "pointer")
       .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(cname(d.a))} has influence on ${esc(cname(d.b))}</b><br>through ${MEAN_TEXT[d.means][1]}`))
       .on("mouseleave", hideTip).on("click", (ev, d) => select({ type: "arc", id: d.key }));
-    const dOf = d => { const p = pos(d.a), q = pos(d.b); return arc(p[0], p[1], q[0], q[1], 0.1 + 0.09 * d.n, R(d.a), R(d.b) + 2 / k); };
+    const dOf = d => { const p = P(d.a), q = P(d.b); return arc(p[0], p[1], q[0], q[1], 0.1 + 0.09 * d.n, R, R + 2 / k); };
+    // A full line goes out from the chosen country; a dashed line comes in.
     eg.append("path").attr("d", dOf).attr("fill", "none").attr("stroke", d => `var(--m-${d.means})`)
-      .attr("stroke-width", d => (Math.min(4.5, 1.6 + 0.7 * d.ls.length) + (state.sel && state.sel.id === d.key ? 2 : 0)) / k).attr("marker-end", d => `url(#arr-${d.means})`);
+      .attr("stroke-width", d => (Math.min(4.5, 1.6 + 0.7 * d.ls.length) + (sel && sel.id === d.key ? 2 : 0)) / k)
+      .attr("stroke-dasharray", d => (one && d.b === one ? `${7 / k} ${5 / k}` : null)).attr("marker-end", d => `url(#arr-${d.means})`);
     eg.append("path").attr("d", dOf).attr("fill", "none").attr("stroke", "transparent").attr("stroke-width", 16 / k);
-    const cs = Object.keys(C).filter(c => byC.get(c) || agg.some(d => d.a === c || d.b === c));
-    const cg = dotsG.selectAll("g").data(cs).join("g").attr("transform", c => `translate(${pos(c)})`).style("cursor", "pointer")
+    // A thin line and a dot show the real place of a circle that was moved.
+    const moved = spots.filter(n => Math.hypot(n.x - n.tx, n.y - n.ty) > 4);
+    dotsG.selectAll("line").data(moved).join("line").attr("x1", n => n.tx / k).attr("y1", n => n.ty / k).attr("x2", n => n.x / k).attr("y2", n => n.y / k)
+      .attr("stroke", "var(--ink)").attr("stroke-width", 1 / k).style("pointer-events", "none");
+    dotsG.selectAll("circle.real").data(moved).join("circle").attr("class", "real").attr("cx", n => n.tx / k).attr("cy", n => n.ty / k).attr("r", 2 / k)
+      .attr("fill", "var(--ink)").style("pointer-events", "none");
+    const cg = dotsG.selectAll("g").data(cs).join("g").attr("transform", c => `translate(${P(c)})`).style("cursor", "pointer")
+      .attr("opacity", c => (focus.length && !lit.has(c) ? 0.35 : 1))
       .on("mousemove", (ev, c) => showTip(ev, `<b>${esc(cname(c))}</b><br>${byC.get(c) || 0} event${byC.get(c) === 1 ? "" : "s"} up to this date`))
       .on("mouseleave", hideTip).on("click", (ev, c) => select({ type: "country", id: c }));
-    const fr = c => Math.max(7, rad(byC.get(c) || 0)) / k;
+    cg.filter(c => capEv && capEv.place.includes(c)).append("circle").attr("class", "pulse").attr("r", fr).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 3 / k);
     cg.append("circle").attr("r", fr).attr("fill", "var(--surface)");
-    cg.append("image").attr("href", flagUrl).attr("x", c => -fr(c)).attr("y", c => -fr(c)).attr("width", c => 2 * fr(c)).attr("height", c => 2 * fr(c)).attr("clip-path", "url(#round)");
-    cg.append("circle").attr("r", fr).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 1.5 / k).classed("sel", c => selC === c);
-    cg.append("circle").attr("r", c => Math.max(14, rad(byC.get(c) || 0) + 4) / k).attr("fill", "transparent");
-    cg.append("text").attr("class", "node-label").attr("text-anchor", "middle").style("font-size", 11 / k + "px")
-      .style("stroke-width", 3 / k + "px").attr("dy", c => -(Math.max(7, rad(byC.get(c) || 0)) + 4) / k)
-      .text(c => (c === selC || k > k0 * 1.6 || (byC.get(c) || 0) >= 3 || agg.filter(d => d.a === c || d.b === c).length >= 3 ? cname(c) : ""));
+    cg.append("image").attr("href", flagUrl).attr("x", -fr).attr("y", -fr).attr("width", 2 * fr).attr("height", 2 * fr).attr("clip-path", "url(#round)");
+    cg.append("circle").attr("r", fr).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", c => (focus.includes(c) ? 4 : 1.5) / k);
+    cg.append("circle").attr("r", 15 / k).attr("fill", "transparent");
+    // Names: each name goes above, below, right or left of its circle, where it covers the least.
+    const named = c => (focus.length ? lit.has(c) : w >= 480 || k > k0 * 1.6 || (byC.get(c) || 0) >= 3);
+    const boxes = spots.map(n => ({ c: n.c, x0: n.x - 12, x1: n.x + 12, y0: n.y - 12, y1: n.y + 12 }));
+    const cover = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+    const side = new Map();
+    spots.filter(n => named(n.c)).sort((a, b) => focus.includes(b.c) - focus.includes(a.c)).forEach(n => {
+      const wd = cname(n.c).length * 6.3 + 6;
+      const cand = [
+        { anchor: "middle", dx: 0, dy: -16, x0: n.x - wd / 2, x1: n.x + wd / 2, y0: n.y - 28, y1: n.y - 14 },
+        { anchor: "middle", dx: 0, dy: 25, x0: n.x - wd / 2, x1: n.x + wd / 2, y0: n.y + 14, y1: n.y + 28 },
+        { anchor: "start", dx: 15, dy: 4, x0: n.x + 14, x1: n.x + 14 + wd, y0: n.y - 7, y1: n.y + 7 },
+        { anchor: "end", dx: -15, dy: 4, x0: n.x - 14 - wd, x1: n.x - 14, y0: n.y - 7, y1: n.y + 7 }];
+      let best = cand[0], low = Infinity;
+      cand.forEach((b, i) => { const cost = boxes.reduce((sum, o) => sum + (o.c === n.c ? 0 : cover(b, o)), 0) + i; if (cost < low) { low = cost; best = b; } });
+      boxes.push({ ...best, c: null }); side.set(n.c, best);
+    });
+    cg.filter(c => side.has(c)).append("text").attr("class", "node-label").attr("text-anchor", c => side.get(c).anchor).style("font-size", 11 / k + "px")
+      .style("stroke-width", 3 / k + "px").attr("dx", c => side.get(c).dx / k).attr("dy", c => side.get(c).dy / k).text(cname);
   }
   const zoom = d3.zoom().scaleExtent([1, 40]).on("zoom", ev => { mapZoom = ev.transform; draw(); });
   svg.call(zoom).call(zoom.transform, mapZoom);
@@ -607,6 +718,7 @@ function renderMap() {
       `<span>· ${n} countries up to this date</span>`;
     viewEl.appendChild(lg);
   }
+  if (one && agg.length) directionLegend(cname(one));
 }
 
 // ---- list (table view) -------------------------------------------------
@@ -626,8 +738,7 @@ function renderList() {
 // ---- caption: the newest event in words ---------------------------------
 const capEl = document.getElementById("caption");
 function drawCaption() {
-  const past = events.filter(e => happened(e) && touchesActor(e)).sort((a, b) => b.t0 - a.t0);
-  const e = (state.caption && events.find(x => x.id === state.caption && happened(x))) || past[0];
+  const list = evList(), e = list[currentIndex(list)];
   capEl.hidden = !e || state.view === "list" || !!state.story;
   if (!e) return;
   capEl.innerHTML = `<b>${esc(when(e))}</b>${esc(short(e.text, 190))}`;
@@ -692,7 +803,8 @@ function renderDetail() {
     const inn = links.filter(l => active(l) && (isA ? l.to === s.id : inC(l.to) && !inC(l.from)));
     const ev = events.filter(e => (happened(e) || e.planned) && (isA ? e.actors.includes(s.id) : e.place.includes(s.id))).sort(byDate);
     const ins = inner.filter(l => active(l) && (isA ? l.from === s.id : inC(l.from)));
-    html = `<h2>${esc(isA ? a.name : cname(s.id))}</h2>` + sourceList([...out, ...inn, ...ins, ...ev]) +
+    const title = isA ? a.name : cname(s.id);
+    html = `<h2>${esc(title)}</h2>` + (out.length + inn.length && state.view !== "list" && state.view !== "timeline" ? directionHtml(title) : "") + sourceList([...out, ...inn, ...ins, ...ev]) +
       `<h3>Inside this country (${ins.length})</h3>${ins.map(innerHtml).join("") || none("Nothing at this date.")}
        <h3>Has influence on others (${out.length})</h3>${out.map(linkHtml).join("") || none("Nothing at this date.")}
        <h3>Others have influence on it (${inn.length})</h3>${inn.map(linkHtml).join("") || none("Nothing at this date.")}
@@ -703,13 +815,14 @@ function renderDetail() {
   // On a phone the details slide up from the bottom, so a click always shows something.
   const sheet = !!s && !state.story;
   el.classList.toggle("sheet", sheet);
+  document.querySelector(".viz-root").classList.toggle("sheet-open", sheet);
   el.innerHTML = (s ? `<button type="button" id="closeDetail" aria-label="Close">✕</button>` : "") + html;
   if (sheet) el.scrollTop = 0;
-  el.querySelectorAll("[data-actor]").forEach(b => b.addEventListener("click", () => { closeStory(false); select({ type: "actor", id: b.dataset.actor }); }));
+  el.querySelectorAll("[data-actor]").forEach(b => b.addEventListener("click", () => { closeStory(false, true); select({ type: "actor", id: b.dataset.actor }); }));
   const sa = el.querySelector("#showAll");
   if (sa) sa.addEventListener("click", () => { state.showAll = true; renderDetail(); });
   const cd = el.querySelector("#closeDetail");
-  if (cd) cd.addEventListener("click", () => { state.sel = null; state.actor = ""; search.value = ""; update(); });
+  if (cd) cd.addEventListener("click", clearSelection);
 }
 
 // ---- update ------------------------------------------------------------
@@ -725,7 +838,49 @@ function update() {
   tools.innerHTML = ""; hideTip();
   ({ timeline: renderTimeline, network: renderNetwork, map: renderMap, list: renderList })[state.view]();
   drawCaption(); drawStory(); renderDetail();
+  const list = evList(), k = currentIndex(list);
+  prevBtn.disabled = k <= 0; nextBtn.disabled = k >= list.length - 1;
+  state.panTo = false;
+  saveHash();
 }
+
+// ---- the page address remembers the view, so a link opens the same picture ----
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const d = /^(\d{4})-(\d{2})$/.exec(p.get("date") || "");
+  state.i = d ? Math.max(0, Math.min(83, (+d[1] - 2021) * 12 + +d[2] - 1)) : NOW_I;
+  state.view = ["map", "network", "timeline", "list"].includes(p.get("view")) ? p.get("view") : "map";
+  state.mapWorld = p.get("map") === "world";
+  const raw = p.get("sel") || "", type = raw.split(":")[0], id = raw.slice(type.length + 1);
+  const known = { country: () => !!C[id], actor: () => A.has(id), sitecountry: () => SC.has(id), event: () => events.some(e => e.id === id),
+    link: () => links.concat(inner).some(l => l.id === id), arc: () => { const [a, b, m] = id.split("|"); return !!C[a] && !!C[b] && MEANS.includes(m); } }[type];
+  state.sel = known && known() ? { type, id } : null;
+  state.actor = state.sel && type === "actor" ? id : A.has(p.get("about")) ? p.get("about") : "";
+  state.caption = null; state.panTo = true; mapZoom = null;
+  slider.value = state.i; search.value = state.actor ? aname(state.actor) : "";
+}
+function writeHash() {
+  const parts = [];
+  if (state.i !== NOW_I) { const d = monthStart(state.i); parts.push(`date=${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`); }
+  if (state.view !== "map") parts.push("view=" + state.view);
+  if (state.mapWorld) parts.push("map=world");
+  if (state.sel) parts.push(`sel=${state.sel.type}:${encodeURIComponent(state.sel.id)}`);
+  if (state.actor && !(state.sel && state.sel.type === "actor")) parts.push("about=" + encodeURIComponent(state.actor));
+  const h = state.story ? "" : parts.join("&"); // a story is not kept in the address
+  if (h === location.hash.slice(1)) return;
+  try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (err) { /* the address cannot be changed here */ }
+}
+// The address is written a moment after the last change, so that Play and the slider do not write it many times a second.
+let hashT = null;
+function saveHash() { clearTimeout(hashT); hashT = setTimeout(writeHash, 300); }
+window.addEventListener("hashchange", () => { stop(); closeStory(false); readHash(); update(); });
+const copyBtn = document.getElementById("copyLink");
+copyBtn.addEventListener("click", async () => {
+  clearTimeout(hashT); writeHash();
+  try { await navigator.clipboard.writeText(location.href); } catch (err) { window.prompt("Copy this link:", location.href); return; }
+  copyBtn.textContent = "Link copied"; setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1600);
+});
+if (location.hash.length > 1) readHash();
 let rs = null, lastW = window.innerWidth;
 window.addEventListener("resize", () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rs); rs = setTimeout(update, 150); });
 update();
