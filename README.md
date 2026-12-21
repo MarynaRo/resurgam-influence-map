@@ -1,0 +1,34 @@
+# Resurgam influence and events map
+
+An interactive map of influence and events, in chronological order and by topic, built from the articles of [resurgamhub.org](https://resurgamhub.org) — International information and analytical community Resurgam.
+
+**Status:** in preparation. The map is not built yet.
+
+## Source and permission
+
+All content comes from [resurgamhub.org](https://resurgamhub.org). The materials are used and adapted with the permission of the site owner. Every event and every influence link on the map points to its source article.
+
+## How the work is checked
+
+Nothing goes on the site before the author has evaluated it.
+
+| Branch | Holds | Who sees it on the preview page |
+|---|---|---|
+| `main` | Data and pages the author has approved | Everybody |
+| `review` | New data waiting for the author | The author, through the checklist |
+
+For each batch the author gets one checklist (a GitHub issue) in plain words. A batch moves from `review` to `main` only when every box is ticked.
+
+## What is in this repository
+
+| Path | What |
+|---|---|
+| `PLAN.md` | The project plan |
+| `site-analysis.md` | First analysis of the site |
+| `scripts/build_index.py` | Makes the list of all articles |
+| `data/articles.json` | The list of articles: title, date, format, region, tags, author, languages |
+| `index.html` | The preview page |
+
+## Languages
+
+English, Ukrainian, German, French, Spanish, Slovak. Texts are written in English first and translated after approval.
