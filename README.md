@@ -19,6 +19,15 @@ Nothing goes on the site before the author has evaluated it.
 
 For each batch the author gets one checklist (a GitHub issue) in plain words. A batch moves from `review` to `main` only when every box is ticked.
 
+## Download
+
+| What | Where |
+|---|---|
+| The map as one file. Open it with a double click; it needs no installation and no internet | [resurgam-influence-map.html](https://github.com/MarynaRo/resurgam-influence-map/releases/download/review-download/resurgam-influence-map.html) (review version) |
+| All project files as a ZIP | [review branch](https://github.com/MarynaRo/resurgam-influence-map/archive/refs/heads/review.zip) |
+
+The one-file copy is made automatically after each change of the `review` branch (`.github/workflows/download.yml`). To make it on your own computer: `python scripts/build_offline.py`. The files in the ZIP need a web server to run; the one-file copy does not.
+
 ## What is in this repository
 
 | Path | What |
@@ -34,6 +43,8 @@ For each batch the author gets one checklist (a GitHub issue) in plain words. A 
 | `scripts/build_data.py` | Checks the topic files and makes the merged data and the review list |
 | `data/countries.json` | Every country that the articles mention (173), with the articles for each. Made by `scripts/build_countries.py` |
 | `data/stories.json` | Guided stories for new readers (3). Checked by `scripts/build_stories.py`, which also writes `docs/checklist-stories.md` for the author |
+| `scripts/build_offline.py` | Makes the download copy: one HTML file with the page, the data, the libraries and the flags inside |
+| `docs/download-notes.md` | The text shown next to the download on GitHub |
 | `vendor/` | D3 (ISC licence) and country shapes from Natural Earth (public domain), so the page needs no outside server. `vendor/flags/` holds 25 round-cut flags from [flag-icons](https://github.com/lipis/flag-icons) 7.9.0 (MIT licence, text in `vendor/flags/LICENSE`); the page shows them inside the country circles. Crimea is drawn as part of Ukraine (borders of 1991): the page moves it when it loads, the map file is unchanged |
 
 ## Languages

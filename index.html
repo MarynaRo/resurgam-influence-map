@@ -221,7 +221,11 @@ const C = {
   ES:["Spain",-3.7,40.42], NL:["Netherlands",4.9,52.37]
 };
 const cname = c => (C[c] ? C[c][0] : c);
-const getJson = n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); });
+// A download copy holds all its files inside the page, so it works without a server (see scripts/build_offline.py).
+const BUNDLE = window.RESURGAM_BUNDLE || null;
+const loadJson = path => (BUNDLE && BUNDLE.files[path] ? Promise.resolve(BUNDLE.files[path])
+  : fetch(path).then(r => { if (!r.ok) throw new Error(path); return r.json(); }));
+const getJson = n => loadJson(`data/${n}.json`);
 
 let events, links, actors, world;
 try {
@@ -251,7 +255,7 @@ let inner = []; // influence inside one country: no arrow, shown under the count
   const made = [...countryActor].filter(([, id]) => id.startsWith("c-")).map(([c, id]) => ({ id, name: cname(c), type: "country", country: c }));
   actors = actors.filter(a => a.type === "country" || a.id === "eu").concat(made);
 }
-try { world = await fetch("vendor/countries-110m.json").then(r => r.json()); } catch (err) { world = null; }
+try { world = await loadJson("vendor/countries-110m.json"); } catch (err) { world = null; }
 // Ukraine in its borders of 1991: the map file draws Crimea with Russia, so the page moves it to Ukraine.
 if (world) {
   try {
@@ -275,7 +279,8 @@ try {
 } catch (err) { siteCountries = []; }
 try { stories = await getJson("stories"); } catch (err) { stories = []; }
 // Round flags for the circles (flag-icons, MIT licence, saved in vendor/flags). BE stands for the European Union here.
-const flagUrl = c => `vendor/flags/${c === "BE" ? "eu" : c.toLowerCase()}.svg`;
+const flagName = c => (c === "BE" ? "eu" : c.toLowerCase());
+const flagUrl = c => (BUNDLE && BUNDLE.flags[flagName(c)]) || `vendor/flags/${flagName(c)}.svg`;
 const SC = new Map(siteCountries.map(c => [c.key, c]));
 const STEPS = [[50, "c4", "50 or more"], [20, "c3", "20–49"], [5, "c2", "5–19"], [1, "c1", "1–4"]];
 document.getElementById("app").hidden = false;
@@ -283,6 +288,7 @@ document.getElementById("app").hidden = false;
 const A = new Map(actors.map(a => [a.id, a]));
 const aname = id => (A.get(id) ? A.get(id).name : id);
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+if (BUNDLE) document.querySelector(".src").insertAdjacentHTML("beforeend", ` <span class="small">· Download copy, made on ${esc(BUNDLE.made)}${BUNDLE.note ? " (" + esc(BUNDLE.note) + ")" : ""}</span>`);
 const short = (s, n = 150) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 
 // ---- dates -------------------------------------------------------------
@@ -928,7 +934,8 @@ window.addEventListener("hashchange", () => { stop(); closeStory(false); readHas
 const copyBtn = document.getElementById("copyLink");
 copyBtn.addEventListener("click", async () => {
   clearTimeout(hashT); writeHash();
-  try { await navigator.clipboard.writeText(location.href); } catch (err) { window.prompt("Copy this link:", location.href); return; }
+  const link = BUNDLE && BUNDLE.online ? BUNDLE.online + location.hash : location.href; // a download copy gives the online address
+  try { await navigator.clipboard.writeText(link); } catch (err) { window.prompt("Copy this link:", link); return; }
   copyBtn.textContent = "Link copied"; setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1600);
 });
 if (location.hash.length > 1) readHash();

@@ -1,0 +1,40 @@
+# Makes the download: one HTML file with the whole review map inside.
+# The file is attached to a GitHub release, so anyone can download it:
+#   https://github.com/MarynaRo/resurgam-influence-map/releases/tag/review-download
+# Every push to the review branch replaces the release, so the download always matches the online review map.
+name: Download copy
+
+on:
+  push:
+    branches: [review]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the review branch
+        uses: actions/checkout@v7
+        with:
+          ref: review
+      - name: Build the one-file copy
+        run: >
+          python3 scripts/build_offline.py dist/resurgam-influence-map.html
+          --note "review version, waiting for the author's approval"
+          --online "https://marynaro.github.io/resurgam-influence-map/review/"
+      - name: Replace the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete review-download --cleanup-tag --yes || true
+          gh release create review-download dist/resurgam-influence-map.html \
+            --target review --prerelease \
+            --title "Download: review copy of the map" \
+            --notes-file docs/download-notes.md
