@@ -4,946 +4,127 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resurgam influence and events map</title>
-<style>
-.viz-root {
-  color-scheme: light;
-  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
-  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.10); --land: #ececec; --land-line: #ffffff;
-  --m-energy: #257de0; --m-money: #f47230; --m-sanctions: #00b894; --m-law: #f2a600;
-  --m-votes: #ee7fac; --m-diplomacy: #008a17; --m-media: #6a4ce2; --m-military: #ec4647;
-  --wait: #8a5a00; --wait-bg: #fff4d6; --soft: #f1f1f1;
-  --c1: #8db4e2; --c2: #c3bccb; --c3: #e6b592; --c4: #f09a4a;
-}
-@media (prefers-color-scheme: dark) {
-  .viz-root {
-    color-scheme: dark;
-    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
-    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10); --land: #2a2a2a; --land-line: #191919;
-    --m-energy: #338ced; --m-money: #e76624; --m-sanctions: #00a888; --m-law: #d28e05;
-    --m-votes: #e24d8b; --m-diplomacy: #0aac23; --m-media: #9887ef; --m-military: #eb6263;
-    --wait: #fbb315; --wait-bg: #3a2c05; --soft: #242424;
-    --c1: #2c5a94; --c2: #5f5a7a; --c3: #96644a; --c4: #cf7a2c;
+<meta name="description" content="An interactive map of how countries influence each other, step by step and in the order of time. Made from the articles of resurgamhub.org.">
+<!--
+  Three files make the page:  index.html (this frame), assets/map.css (all styles), assets/map.js (all behaviour).
+  The content comes from data/*.json. Nothing is loaded from another server.
+  How to put the map on a site: docs/embed.md
+-->
+<script>
+// Before the first paint: light or dark, and "inside another page" or "on its own".
+// Light or dark comes from ?theme= in the address, then from the site's own choice (localStorage "theme"), then from the system.
+(function () {
+  var q = new URLSearchParams(location.search), t = q.get("theme"), e = q.get("embed"), s = null;
+  try { s = localStorage.getItem("theme"); } catch (err) { /* storage can be closed */ }
+  if (t !== "dark" && t !== "light") t = s;
+  if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.className = t + (e === "1" || (e !== "0" && window.parent !== window) ? " embed" : "");
+})();
+// When a script file is missing or cut off, the reader gets a true message and not "Loading" for ever.
+window.mapFailed = function () {
+  var m = document.getElementById("msg"), b = document.getElementById("again");
+  document.getElementById("app").hidden = true; m.hidden = false; m.querySelector(".sec").classList.remove("load");
+  m.querySelector("h1").textContent = "The map did not load"; m.querySelector("p").textContent = "Please check your internet connection and try again.";
+  b.hidden = false; b.onclick = function () { location.reload(); };
+  if (window.noStyle) { // without styles the logo would fill the window, and black letters could stand on a dark page
+    document.querySelector("header.site").hidden = true; document.documentElement.style.background = "#fff";
   }
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body { background: var(--page); }
-.viz-root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--page);
-  min-height: 100vh; padding: 16px 14px 32px; line-height: 1.45; font-size: 15px; }
-.wrap { max-width: 1180px; margin: 0 auto; }
-h1 { font-size: 1.35rem; line-height: 1.2; margin: 0 0 2px; }
-.src { margin: 0 0 12px; color: var(--ink2); font-size: .9rem; }
-a { color: var(--m-energy); }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
-.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
-.row + .row { margin-top: 10px; }
-.small { font-size: .82rem; color: var(--ink2); }
-button, input[type=search] { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 6px 11px; }
-button { cursor: pointer; }
-button:hover { border-color: var(--ink2); }
-button:disabled { opacity: .4; cursor: default; }
-button[aria-pressed="true"], .tabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-button.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-input[type=range] { flex: 1 1 160px; min-width: 120px; accent-color: var(--ink); }
-input[type=search] { flex: 1 1 200px; min-width: 150px; cursor: text; }
-#dateLabel { font-weight: 600; min-width: 8.5em; }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--axis); background: var(--surface); font-size: .85rem; }
-.chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
-button.chip[aria-pressed="false"] { opacity: .45; background: var(--surface); color: var(--ink); border-color: var(--axis); }
-button.chip[aria-pressed="true"] { background: var(--surface); color: var(--ink); border-color: var(--ink2); }
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-#view { position: relative; }
-#view svg { display: block; width: 100%; touch-action: none; }
-.zoombtns { position: absolute; top: 6px; right: 6px; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
-.zoombtns button { width: 34px; height: 34px; padding: 0; font-size: 1.1rem; line-height: 1; }
-#caption { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--soft); border: 0; width: 100%; text-align: left; display: block; }
-#caption b { margin-right: 6px; white-space: nowrap; }
-.hint { font-size: .82rem; color: var(--ink2); margin: 8px 0 0; }
-.layout { display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 980px) { .layout { grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr); align-items: start; } }
-#detail h2 { font-size: 1.05rem; margin: 0 0 6px; }
-#detail h3, .storyhead { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); margin: 14px 0 6px; }
-#closeDetail { float: right; width: 34px; height: 34px; padding: 0; margin: -4px -4px 0 8px; }
-@media (max-width: 979px) {
-  #detail.sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 44vh; overflow: auto; margin: 0; z-index: 20;
-    border-radius: 14px 14px 0 0; box-shadow: 0 -8px 28px rgba(0,0,0,.28); padding-bottom: 22px; }
-  .viz-root.sheet-open { padding-bottom: 48vh; } /* room to move the picture above the details */
-}
-.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.3s ease-out infinite; pointer-events: none; }
-@keyframes pulse { from { transform: scale(1); opacity: .95; } to { transform: scale(2.8); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .pulse { animation: none; transform: scale(1.5); opacity: .8; } }
-.legend svg { vertical-align: middle; margin-right: 4px; color: var(--ink); }
-.item { padding: 8px 0; border-top: 1px solid var(--grid); }
-.item:first-of-type { border-top: 0; }
-.item .when { font-weight: 600; font-size: .9rem; }
-.item p { margin: 2px 0 4px; }
-ul.arts { margin: 4px 0 10px; padding-left: 18px; } ul.arts li { margin: 0 0 6px; }
-.item .meta { font-size: .82rem; color: var(--ink2); }
-.badge { display: inline-block; font-size: .74rem; font-weight: 400; padding: 1px 7px; border-radius: 999px; background: var(--wait-bg); color: var(--wait); margin-left: 6px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
-.linkbtn { border: 0; background: none; padding: 0; color: var(--m-energy); text-decoration: underline; cursor: pointer; font: inherit; }
-#story h2 { font-size: 1.05rem; margin: 0 0 4px; }
-#story .steptitle { font-weight: 600; margin: 8px 0 2px; }
-#story p { margin: 2px 0 8px; }
-#tip { position: fixed; pointer-events: none; z-index: 30; max-width: 300px; background: var(--ink); color: var(--surface); padding: 6px 9px; border-radius: 6px; font-size: .82rem; line-height: 1.35; display: none; }
-table { border-collapse: collapse; width: 100%; font-size: .88rem; }
-th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-top: 1px solid var(--grid); }
-th { color: var(--ink2); font-weight: 600; border-top: 0; }
-td.nowrap { white-space: nowrap; }
-.tablewrap { overflow-x: auto; }
-.axis text, .lane-label { fill: var(--ink2); font-size: 11px; }
-.axis path, .axis line { stroke: var(--axis); }
-.lane-line { stroke: var(--grid); }
-.node-label { fill: var(--ink); font-size: 11px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
-.dim { opacity: .18; }
-.sel { stroke: var(--ink) !important; stroke-width: 3px !important; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: .8rem; color: var(--ink2); margin-top: 8px; }
-.legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
-.ctry { cursor: pointer; }
-.ctry:hover { stroke: var(--ink); stroke-width: 1.5px; }
-.tools { margin-bottom: 8px; }
-#hintBox > summary { display: none; }
-.phone-only { display: none !important; }
-/* Phone: a compact top, the picture high on the first screen, long texts folded away. */
-@media (max-width: 520px) {
-  .phone-only { display: revert !important; }
-  .wide-only { display: none !important; }
-  .viz-root { padding: 10px 10px 28px; }
-  .card { padding: 10px; margin-bottom: 10px; }
-  h1 { font-size: 1.1rem; }
-  .src { font-size: .8rem; margin-bottom: 8px; }
-  #story:not(.active) { padding: 0; border: 0; background: none; }
-  #storyToggle { display: block !important; width: 100%; text-align: left; }
-  #story:not(.open):not(.active) .storylist { display: none; }
-  .storylist { margin-top: 8px; }
-  .storylist button { flex: 1 1 100%; text-align: left; }
-  #app.in-story #controls { display: none; }
-  #dateRow { gap: 8px; }
-  #dateRow label { display: none; }
-  #play { order: 1; }
-  #prevEv { order: 2; min-width: 40px; }
-  #dateLabel { order: 3; min-width: 0; flex: 1 1 auto; text-align: center; }
-  #nextEv { order: 4; min-width: 40px; }
-  #moreBtn { order: 5; }
-  #slider { order: 6; flex: 1 1 100%; }
-  #controls:not(.more-open) #searchRow, #controls:not(.more-open) #filterRow { display: none; }
-  #viewCard { display: flex; flex-direction: column; }
-  .tabs { order: 1; flex-wrap: nowrap; overflow-x: auto; }
-  .tabs button, .tools button { flex: none; white-space: nowrap; }
-  #view { order: 2; }
-  .tools { order: 3; flex-wrap: nowrap; overflow-x: auto; margin: 8px 0 0; }
-  #caption { order: 4; }
-  #hintBox { order: 5; }
-  #hintBox > summary { display: list-item; cursor: pointer; font-size: .85rem; color: var(--ink2); margin-top: 8px; }
-}
-#prep { display: none; }
-[hidden] { display: none !important; }
-</style>
+  if (window.parent === window) return;
+  addEventListener("message", function (ev) { // inside the site the message still follows light and dark; the map script may be the missing file
+    var d = ev.data, r = document.documentElement;
+    if (ev.source !== window.parent || !d || d.to !== "resurgam-map" || d.type !== "theme" || (d.theme !== "dark" && d.theme !== "light")) return;
+    r.classList.toggle("dark", d.theme === "dark"); r.classList.toggle("light", d.theme !== "dark");
+  });
+  window.parent.postMessage({ from: "resurgam-map", v: 1, type: "ready" }, "*");
+};
+addEventListener("error", function (e) {
+  if (e.target.rel === "stylesheet") window.noStyle = true; // assets/map.js sees this and shows the message
+  if (!document.documentElement.dataset.map && (e.target === window || e.target.tagName === "SCRIPT")) window.mapFailed();
+}, true);
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23050505' d='M0 0h32v32H0z'/%3E%3Cpath d='M6 22C10 10 18 9 24 13' fill='none' stroke='%23ffd500' stroke-width='4'/%3E%3Cpath fill='%23ffd500' d='m28 17-9 1 5-9z'/%3E%3C/svg%3E">
+<link rel="preload" href="vendor/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/events.json" as="fetch" crossorigin>
+<link rel="preload" href="data/links.json" as="fetch" crossorigin>
+<link rel="preload" href="data/actors.json" as="fetch" crossorigin>
+<link rel="preload" href="vendor/countries-110m.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="assets/map.css">
 </head>
 <body>
-<div class="viz-root">
-<div class="wrap">
-  <h1 id="title">Resurgam influence and events map</h1>
-  <p class="src">Source: <a href="https://resurgamhub.org" target="_blank" rel="noopener">resurgamhub.org</a><span class="wide-only"> — International information and analytical community Resurgam</span></p>
+<header class="site">
+  <a class="logo" href="https://resurgamhub.org" target="_blank" rel="noopener" aria-label="Resurgam, opens in a new tab"><img src="assets/logo.svg" alt=""></a>
+  <div class="lines">International<br>information and analytical<br>community</div>
+  <button class="switch" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+    <svg class="moon" viewBox="0 0 16 17" aria-hidden="true"><path fill="#fff" d="M4.24 3.49c0-1.22.17-2.44.6-3.49C1.96 1.32 0 4.42 0 7.93c0 4.74 3.66 8.57 8.18 8.57 3.36 0 6.31-2.04 7.57-5.07-1 .45-2.17.63-3.33.63-4.52 0-8.18-3.84-8.18-8.57Z"/></svg>
+    <svg class="sun" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="4.3" fill="#ffd500"/><g stroke="#ffd500" stroke-width="1.7" stroke-linecap="round"><path d="M9 1v1.6M9 15.4V17M1 9h1.6M15.4 9H17M3.3 3.3l1.2 1.2M13.5 13.5l1.2 1.2M3.3 14.7l1.2-1.2M13.5 4.5l1.2-1.2"/></g></svg>
+    <i></i></button>
+  <a class="home" href="https://resurgamhub.org" target="_blank" rel="noopener">resurgamhub.org</a>
+</header>
 
-  <div class="card" id="prep">
-    <p><strong>In preparation.</strong> The map has no approved content yet.</p>
-    <p>This page will show events in chronological order by topic, the influence between actors, and a world map. Only content approved by the author appears here.</p>
-  </div>
+<div class="msg" id="msg" role="status">
+  <div class="sec first load">Influence map</div>
+  <h1>Loading the map…</h1>
+  <p></p>
+  <button type="button" class="main-btn" id="again" hidden>Try again</button>
+  <noscript><style>#msg h1, #msg > p, #msg .sec::after { display: none }</style><h2>The map needs JavaScript.</h2><p>All articles are at <a href="https://resurgamhub.org">resurgamhub.org</a>.</p></noscript>
+</div>
 
-  <div id="app" hidden>
-    <div class="card" id="story" hidden></div>
-
-    <div class="card" id="controls">
-      <div class="row" id="dateRow">
-        <button id="play" type="button" class="primary">▶ Play</button>
-        <label class="small" for="slider">Date:</label>
-        <input id="slider" type="range" min="0" max="83" step="1">
-        <span id="dateLabel"></span>
-        <button id="prevEv" type="button" title="Go to the event before this one" aria-label="Previous event">‹<span class="wide-only"> Previous event</span></button>
-        <button id="nextEv" type="button" title="Go to the next event" aria-label="Next event"><span class="wide-only">Next event </span>›</button>
-        <button id="moreBtn" type="button" class="phone-only" aria-expanded="false">More</button>
-      </div>
-      <div class="row" id="searchRow">
-        <input id="search" type="search" list="names" placeholder="Type a country or a name" aria-label="Search a country, a person or a company">
-        <datalist id="names"></datalist>
-        <button id="filterBtn" type="button" aria-expanded="false">Filter</button>
-        <button id="clear" type="button">Show everything</button>
-        <button id="copyLink" type="button" title="Copy a link that opens the map with this date and this choice">Copy link</button>
-      </div>
-      <div class="row" id="filterRow" hidden>
-        <span class="small">Kind of influence (click to hide or show):</span>
-        <span id="means" class="row" style="gap:6px"></span>
-      </div>
-    </div>
-
-    <div class="layout">
-      <div class="card" id="viewCard">
-        <div class="tabs" role="tablist">
-          <button role="tab" data-view="map" type="button" aria-label="World map"><span class="wide-only">World map</span><span class="phone-only">Map</span></button>
-          <button role="tab" data-view="network" type="button" aria-label="Who influences whom"><span class="wide-only">Who influences whom</span><span class="phone-only">Influence</span></button>
-          <button role="tab" data-view="timeline" type="button">Timeline</button>
-          <button role="tab" data-view="list" type="button">List</button>
-        </div>
-        <div id="viewTools" class="row tools"></div>
-        <div id="view"></div>
-        <button id="caption" type="button" title="Click to read more"></button>
-        <details id="hintBox" open><summary>How to read this</summary><p class="hint" id="hint"></p></details>
-      </div>
-      <div class="card" id="detail" aria-live="polite"></div>
+<main class="app" id="app" data-mode="start" data-view="map" hidden>
+  <!-- free exploring: search -->
+  <div class="find">
+    <button type="button" class="back" id="backBtn"><svg class="ch" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1.5 1 5 5-5 5"/></svg><span>Stories</span></button>
+    <div class="search">
+      <svg class="lens" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="m12 12 5 5"/></svg>
+      <input id="search" type="text" inputmode="search" enterkeyhint="search" placeholder="Find a country or a name" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" aria-label="Find a country, a name or an article">
+      <button type="button" class="x" id="searchX" aria-label="Clear the choice" hidden><svg width="12" height="12" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1 12 12M13 1 1 13"/></svg></button>
+      <div class="pop hits" id="hits" role="listbox" aria-label="Search results" hidden></div>
     </div>
   </div>
-</div>
-<div id="tip"></div>
-</div>
+  <!-- free exploring: views and tools -->
+  <div class="bar" id="bar">
+    <div class="tabs" role="group" aria-label="View">
+      <button class="txt-btn" type="button" data-view="map">Map</button>
+      <button class="txt-btn" type="button" data-view="timeline">Timeline</button>
+      <button class="txt-btn" type="button" data-view="list">List</button>
+    </div>
+    <div class="tools">
+      <div class="duo" id="duoMap" role="group" aria-label="Part of the world"><button class="txt-btn" type="button" data-frame="europe">Europe</button><button class="txt-btn" type="button" data-frame="world">World</button></div>
+      <div class="duo" id="duoTl" role="group" aria-label="Years"><button class="txt-btn" type="button" data-years="near">Since 2021</button><button class="txt-btn" type="button" data-years="all">All years</button></div>
+      <button class="txt-btn" type="button" id="allArrows"><span class="long">Show all arrows</span><span class="brief">All arrows</span></button>
+      <button class="txt-btn" type="button" id="filterBtn" aria-expanded="false" aria-controls="filter">Filter</button>
+      <button class="txt-btn more-btn" type="button" id="moreBtn" aria-expanded="false" aria-controls="extra" aria-label="Language and link" title="Language and link"><svg width="18" height="4" viewBox="0 0 18 4" fill="currentColor" aria-hidden="true"><path d="M0 0h4v4H0zM7 0h4v4H7zM14 0h4v4h-4z"/></svg></button>
+    </div>
+    <div class="extra" id="extra">
+      <label>Articles in <select id="langSel"></select></label>
+      <button type="button" class="txt-btn" id="copyLink">Copy link</button>
+    </div>
+    <div class="pop filter" id="filter" role="group" aria-label="Kinds of influence" hidden></div>
+    <div class="pop linkbox" id="linkBox" hidden><label for="linkText">Copy this link:</label><input id="linkText" type="text" readonly></div>
+  </div>
+  <!-- time, or the stories, or the steps of a story -->
+  <section class="strip" id="strip" aria-label="Stories and time"></section>
+  <!-- the map -->
+  <div class="map" id="mapBox"></div>
+  <div class="over" id="over">
+    <div class="zoom" id="zoom">
+      <button type="button" data-z="in" aria-label="Zoom in" title="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg></button>
+      <button type="button" data-z="out" aria-label="Zoom out" title="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h12"/></svg></button>
+      <button type="button" data-z="home" aria-label="Fit the picture" title="Fit the picture"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5"/></svg></button>
+    </div>
+    <div class="mapnote" id="mapNote" hidden></div>
+    <div class="hint" id="hint" aria-hidden="true"></div>
+    <div class="pop help" id="help" role="group" aria-label="How to read the map" hidden></div>
+    <div class="key" id="key"></div>
+  </div>
+  <section class="alt" id="alt" aria-label="Timeline and list"></section>
+  <!-- the text column: start text, story text or details -->
+  <aside class="col" id="col" aria-label="Text"></aside>
+</main>
+<div class="vh" id="say" role="status"></div>
+<div id="tip" aria-hidden="true"></div>
 
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
-<script>
-(async function () {
-"use strict";
-const MEANS = ["energy", "money", "sanctions", "law", "votes", "diplomacy", "media", "military"];
-// Plain words for each kind of influence: [short label, words used in a sentence]
-const MEAN_TEXT = {
-  energy: ["energy", "energy (gas, oil, nuclear)"], money: ["money", "money and ownership"], sanctions: ["sanctions", "sanctions"],
-  law: ["law and courts", "law and courts"], votes: ["votes and vetoes", "votes and vetoes"], diplomacy: ["diplomacy", "diplomacy"],
-  media: ["media and ideas", "media and ideas"], military: ["military", "military force"]
-};
-const TYPE_TEXT = { country: "country", person: "person", company: "company", organisation: "organisation", party: "political party", region: "region", infrastructure: "pipeline, plant or project" };
-const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-// Country: name, longitude and latitude of the capital.
-const C = {
-  RU:["Russia",37.62,55.75], UA:["Ukraine",30.52,50.45], SK:["Slovakia",17.11,48.15], HU:["Hungary",19.04,47.5],
-  CZ:["Czech Republic",14.42,50.09], HR:["Croatia",15.98,45.81], BA:["Bosnia and Herzegovina",18.41,43.86],
-  RS:["Serbia",20.46,44.8], BG:["Bulgaria",23.32,42.7], RO:["Romania",26.1,44.43], MD:["Moldova",28.86,47.01],
-  TR:["Türkiye",32.85,39.93], AZ:["Azerbaijan",49.87,40.41], NO:["Norway",10.75,59.91], DZ:["Algeria",3.06,36.75],
-  FR:["France",2.35,48.86], US:["United States",-77.04,38.9], BE:["EU (Brussels)",4.35,50.85], LU:["Luxembourg",6.13,49.61],
-  CH:["Switzerland",7.45,46.95], GB:["United Kingdom",-0.13,51.5], AT:["Austria",16.37,48.21], GR:["Greece",23.73,37.98],
-  ES:["Spain",-3.7,40.42], NL:["Netherlands",4.9,52.37]
-};
-const cname = c => (C[c] ? C[c][0] : c);
-// A download copy holds all its files inside the page, so it works without a server (see scripts/build_offline.py).
-const BUNDLE = window.RESURGAM_BUNDLE || null;
-const loadJson = path => (BUNDLE && BUNDLE.files[path] ? Promise.resolve(BUNDLE.files[path])
-  : fetch(path).then(r => { if (!r.ok) throw new Error(path); return r.json(); }));
-const getJson = n => loadJson(`data/${n}.json`);
-
-let events, links, actors, world;
-try {
-  [events, links, actors] = await Promise.all(["events", "links", "actors"].map(getJson));
-  if (!events.length) throw new Error("empty");
-} catch (err) {
-  document.getElementById("prep").style.display = "block";
-  return;
-}
-// The picture shows only countries and the European Union. What a person, a company, a party,
-// a pipeline or a foundation does counts for its country. The names stay in the texts and in the
-// articles, and the data files still hold every actor.
-let inner = []; // influence inside one country: no arrow, shown under the country
-{
-  const EU_BODIES = new Set(["european-commission", "european-parliament", "cjeu"]);
-  const countryActor = new Map(actors.filter(a => a.type === "country").map(a => [a.country, a.id]));
-  actors.forEach(a => {
-    if (a.type === "country" || a.id === "eu" || EU_BODIES.has(a.id) || countryActor.has(a.country)) return;
-    countryActor.set(a.country, "c-" + a.country); // a country that had no circle yet
-  });
-  const home = new Map(actors.map(a => [a.id, a.type === "country" || a.id === "eu" ? a.id : EU_BODIES.has(a.id) ? "eu" : countryActor.get(a.country)]));
-  const fold = id => home.get(id) || id;
-  links.forEach(l => { l.from = fold(l.from); l.to = fold(l.to); });
-  inner = links.filter(l => l.from === l.to);
-  links = links.filter(l => l.from !== l.to);
-  events.forEach(e => { e.actors = [...new Set(e.actors.map(fold))]; });
-  const made = [...countryActor].filter(([, id]) => id.startsWith("c-")).map(([c, id]) => ({ id, name: cname(c), type: "country", country: c }));
-  actors = actors.filter(a => a.type === "country" || a.id === "eu").concat(made);
-}
-try { world = await loadJson("vendor/countries-110m.json"); } catch (err) { world = null; }
-// Ukraine in its borders of 1991: the map file draws Crimea with Russia, so the page moves it to Ukraine.
-if (world) {
-  try {
-    const gs = world.objects.countries.geometries, ru = gs.find(g => +g.id === 643), ua = gs.find(g => +g.id === 804);
-    const polys = g => (g.type === "Polygon" ? [g.arcs] : g.arcs);
-    const isCrimea = arcs => { const [lon, lat] = d3.geoCentroid(topojson.feature(world, { type: "Polygon", arcs })); return lon > 32.4 && lon < 36.8 && lat > 44.2 && lat < 46.3; };
-    const crimea = polys(ru).filter(isCrimea);
-    if (crimea.length) {
-      ru.type = "MultiPolygon"; ru.arcs = polys(ru).filter(a => !crimea.includes(a));
-      const merged = topojson.mergeArcs(world, polys(ua).concat(crimea).map(arcs => ({ type: "Polygon", arcs })));
-      ua.type = merged.type; ua.arcs = merged.arcs;
-    }
-  } catch (err) { /* keep the map as it is */ }
-}
-// Optional: every country that the site's articles mention, and the guided stories.
-let siteCountries = [], AR = new Map(), stories = [];
-try {
-  const [cs, arts] = await Promise.all(["countries", "articles"].map(getJson));
-  AR = new Map(arts.map(a => [a.id, a]));
-  siteCountries = cs.map(c => ({ ...c, arts: c.articles.map(id => AR.get(id)).filter(Boolean).sort((a, b) => (a.date < b.date ? 1 : -1)) }));
-} catch (err) { siteCountries = []; }
-try { stories = await getJson("stories"); } catch (err) { stories = []; }
-// Round flags for the circles (flag-icons, MIT licence, saved in vendor/flags). BE stands for the European Union here.
-const flagName = c => (c === "BE" ? "eu" : c.toLowerCase());
-const flagUrl = c => (BUNDLE && BUNDLE.flags[flagName(c)]) || `vendor/flags/${flagName(c)}.svg`;
-const SC = new Map(siteCountries.map(c => [c.key, c]));
-const STEPS = [[50, "c4", "50 or more"], [20, "c3", "20–49"], [5, "c2", "5–19"], [1, "c1", "1–4"]];
-document.getElementById("app").hidden = false;
-
-const A = new Map(actors.map(a => [a.id, a]));
-const aname = id => (A.get(id) ? A.get(id).name : id);
-const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-if (BUNDLE) document.querySelector(".src").insertAdjacentHTML("beforeend", ` <span class="small">· Download copy, made on ${esc(BUNDLE.made)}${BUNDLE.note ? " (" + esc(BUNDLE.note) + ")" : ""}</span>`);
-const short = (s, n = 150) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
-
-// ---- dates -------------------------------------------------------------
-function startOf(s) { const p = s.split("-").map(Number); return new Date(p[0], (p[1] || 1) - 1, p[2] || 1); }
-function midOf(s) { const p = s.split("-").map(Number); return new Date(p[0], p.length > 1 ? p[1] - 1 : 6, p.length > 2 ? p[2] : (p.length > 1 ? 15 : 1)); }
-function nice(s) { const p = s.split("-"); return p.length === 1 ? p[0] : p.length === 2 ? `${MONTHS[+p[1] - 1]} ${p[0]}` : `${+p[2]} ${MONTHS[+p[1] - 1]} ${p[0]}`; }
-const when = e => (e.date_text || nice(e.date)) + (e.planned ? " (planned)" : "");
-events.forEach(e => { e.t0 = startOf(e.date); e.tm = midOf(e.date); });
-links.concat(inner).forEach(l => { l.t0 = l.start ? startOf(l.start) : new Date(1900, 0, 1); l.t1 = l.end ? startOf(l.end) : null; });
-const sentence = l => `${aname(l.from)} has influence on ${aname(l.to)} through ${MEAN_TEXT[l.means][1]}`;
-
-// ---- state -------------------------------------------------------------
-const now = new Date();
-const NOW_I = Math.max(0, Math.min(83, (now.getFullYear() - 2021) * 12 + now.getMonth()));
-const state = { i: NOW_I, means: new Set(MEANS), actor: "", view: "map", sel: null, allYears: false, mapWorld: false,
-  siteLayer: true, showAll: false, netAll: false, story: null, storyOpen: false, caption: null, panTo: false };
-// Phone layout: the same page, more compact (see the styles for the same width).
-const phoneMq = window.matchMedia("(max-width: 520px)");
-const hintBox = document.getElementById("hintBox"), controls = document.getElementById("controls"), moreBtn = document.getElementById("moreBtn");
-hintBox.open = !phoneMq.matches; // on a phone the explaining text opens with a tap
-moreBtn.addEventListener("click", () => { const open = controls.classList.toggle("more-open"); moreBtn.setAttribute("aria-expanded", open); });
-const monthStart = i => new Date(2021, i, 1);
-const cutoff = () => monthStart(state.i + 1);
-const cutIso = () => { const d = cutoff(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`; };
-const artsOf = c => { const t = cutIso(); return c.arts.filter(a => a.date < t); };
-const happened = e => e.t0 < cutoff();
-const active = l => l.t0 < cutoff() && (!l.t1 || l.t1 >= monthStart(state.i)) && state.means.has(l.means);
-const touchesActor = x => !state.actor || (x.actors ? x.actors.includes(state.actor) : (x.from === state.actor || x.to === state.actor));
-
-// ---- controls ----------------------------------------------------------
-const slider = document.getElementById("slider");
-slider.value = state.i;
-slider.addEventListener("input", () => { stop(); state.i = +slider.value; state.caption = null; update(); });
-
-// Play: quiet months pass quickly; a month with events waits so that each event can be read.
-let timer = null, queue = [];
-const playBtn = document.getElementById("play");
-function stop() { clearTimeout(timer); timer = null; queue = []; playBtn.textContent = "▶ Play"; }
-function playStep() {
-  if (queue.length) { state.caption = queue.shift().id; update(); timer = setTimeout(playStep, 2100); return; }
-  if (state.i >= 83) return stop();
-  state.i++; slider.value = state.i;
-  queue = events.filter(e => e.t0 >= monthStart(state.i) && e.t0 < monthStart(state.i + 1) && touchesActor(e)).sort((a, b) => a.t0 - b.t0);
-  const fresh = queue.length > 0;
-  if (fresh) state.caption = queue.shift().id;
-  update();
-  timer = setTimeout(playStep, fresh ? 2100 : 160);
-}
-playBtn.addEventListener("click", () => {
-  if (timer) return stop();
-  closeStory(false, true);
-  if (state.i >= NOW_I) { state.i = 23; slider.value = 23; } // at the end: start again from the end of 2022
-  state.caption = null; playBtn.textContent = "❚❚ Pause"; playStep();
-});
-
-// Previous event / Next event: jump straight to the month of that event.
-const evOrder = [...events].filter(e => e.t0 < monthStart(84)).sort((a, b) => a.t0 - b.t0 || (a.id < b.id ? -1 : 1));
-const monthOf = e => Math.max(0, Math.min(83, (e.t0.getFullYear() - 2021) * 12 + e.t0.getMonth()));
-const evList = () => evOrder.filter(touchesActor);
-// The event that the text line under the picture shows: the chosen one, or the newest up to the date.
-function currentIndex(list) {
-  if (state.caption) { const k = list.findIndex(e => e.id === state.caption && happened(e)); if (k >= 0) return k; }
-  let k = -1; list.forEach((e, n) => { if (happened(e)) k = n; });
-  return k;
-}
-const prevBtn = document.getElementById("prevEv"), nextBtn = document.getElementById("nextEv");
-function stepEvent(dir) {
-  const list = evList(), k = currentIndex(list) + dir;
-  if (k < 0 || k >= list.length) return;
-  stop(); closeStory(false, true);
-  state.i = monthOf(list[k]); slider.value = state.i; state.caption = list[k].id;
-  update();
-}
-prevBtn.addEventListener("click", () => stepEvent(-1));
-nextBtn.addEventListener("click", () => stepEvent(1));
-
-const usedMeans = MEANS.filter(m => links.some(l => l.means === m));
-const meansBox = document.getElementById("means");
-const chipButtons = {};
-usedMeans.forEach(m => {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "true");
-  b.innerHTML = `<i style="background:var(--m-${m})"></i>${MEAN_TEXT[m][0]}`;
-  b.addEventListener("click", () => { state.means.has(m) ? state.means.delete(m) : state.means.add(m); update(); });
-  meansBox.appendChild(b); chipButtons[m] = b;
-});
-const filterBtn = document.getElementById("filterBtn"), filterRow = document.getElementById("filterRow");
-filterBtn.addEventListener("click", () => { filterRow.hidden = !filterRow.hidden; filterBtn.setAttribute("aria-expanded", !filterRow.hidden); });
-
-// Search: one box for actors and for countries of the site.
-const search = document.getElementById("search"), names = document.getElementById("names");
-const searchIndex = new Map();
-actors.forEach(a => searchIndex.set(a.name.toLowerCase(), { type: "actor", id: a.id, name: a.name }));
-siteCountries.forEach(c => { if (!searchIndex.has(c.name.toLowerCase())) searchIndex.set(c.name.toLowerCase(), { type: "sitecountry", id: c.key, name: c.name }); });
-const searchList = [...searchIndex.values()].sort((a, b) => a.name.localeCompare(b.name));
-searchList.forEach(x => { const o = document.createElement("option"); o.value = x.name; names.appendChild(o); });
-function doSearch() {
-  const q = search.value.trim().toLowerCase(); if (!q) return;
-  const hit = searchIndex.get(q) || searchList.find(x => x.name.toLowerCase().startsWith(q)) || searchList.find(x => x.name.toLowerCase().includes(q));
-  if (!hit) return;
-  closeStory(false); search.value = hit.name;
-  if (hit.type === "sitecountry") { state.actor = ""; state.view = "map"; select({ type: "sitecountry", id: hit.id }); }
-  else { if (state.view === "list" || state.view === "timeline") state.view = "network"; select({ type: "actor", id: hit.id }); }
-}
-search.addEventListener("change", doSearch);
-search.addEventListener("keydown", ev => { if (ev.key === "Enter") doSearch(); });
-function clearAll() { state.actor = ""; state.sel = null; search.value = ""; MEANS.forEach(m => state.means.add(m)); }
-document.getElementById("clear").addEventListener("click", () => { closeStory(false); clearAll(); update(); });
-document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { state.view = b.dataset.view; update(); }));
-function select(sel) {
-  state.sel = sel; state.showAll = false; state.panTo = true;
-  if (sel && sel.type === "actor") { state.actor = sel.id; search.value = aname(sel.id); }
-  update();
-  keepViewVisible();
-}
-function clearSelection() { state.sel = null; state.actor = ""; search.value = ""; update(); }
-// On a narrow screen the details sit at the bottom of the screen: move the page so that the picture stays in sight above them.
-function keepViewVisible() {
-  const el = document.getElementById("detail");
-  if (!el.classList.contains("sheet") || window.innerWidth >= 980 || state.view === "list") return;
-  const r = viewEl.getBoundingClientRect(), free = window.innerHeight - el.offsetHeight;
-  if (r.top < 0 || r.bottom > free) window.scrollBy({ top: r.top - 8, behavior: "smooth" });
-}
-document.addEventListener("keydown", ev => {
-  if (ev.key !== "Escape" || ev.target === search) return;
-  if (state.story) closeStory(); else if (state.sel || state.actor) clearSelection();
-});
-
-// ---- guided stories ----------------------------------------------------
-const storyEl = document.getElementById("story");
-function applyStep() {
-  const st = stories.find(s => s.id === state.story.id).steps[state.story.step];
-  const [y, m] = st.date.split("-").map(Number);
-  stop(); clearAll();
-  state.i = Math.max(0, Math.min(83, (y - 2021) * 12 + m - 1)); slider.value = state.i;
-  state.view = st.view; state.sel = st.sel; state.caption = null; state.netAll = false; state.mapWorld = false; mapZoom = null; netZoom = d3.zoomIdentity;
-  if (st.sel.type === "actor") state.actor = st.sel.id;
-  update();
-  storyEl.scrollIntoView({ block: "nearest" });
-}
-// Closing a story brings the date back to today, unless the reader goes on from the story's date (Play, next event, a click in the details).
-function closeStory(redraw = true, keepDate = false) {
-  if (!state.story) return;
-  state.story = null; state.netAll = false;
-  if (!keepDate) { state.i = NOW_I; slider.value = state.i; state.caption = null; }
-  if (redraw) { clearAll(); update(); }
-}
-function drawStory() {
-  storyEl.hidden = !stories.length;
-  if (!stories.length) return;
-  storyEl.classList.toggle("active", !!state.story);
-  storyEl.classList.toggle("open", state.storyOpen);
-  if (!state.story) {
-    // On a phone the stories are one button that opens the list.
-    storyEl.innerHTML = `<button type="button" id="storyToggle" class="phone-only" aria-expanded="${state.storyOpen}">${state.storyOpen ? "▾" : "▸"} New here? Start with a story</button>
-      <div class="storyhead wide-only" style="margin-top:0">New here? Start with a story</div><div class="row storylist">` +
-      stories.map(s => `<button type="button" data-story="${esc(s.id)}">${esc(s.title)}</button>`).join("") + `</div>`;
-    storyEl.querySelector("#storyToggle").addEventListener("click", () => { state.storyOpen = !state.storyOpen; drawStory(); });
-    storyEl.querySelectorAll("[data-story]").forEach(b => b.addEventListener("click", () => { state.story = { id: b.dataset.story, step: 0 }; state.storyOpen = false; applyStep(); }));
-    return;
-  }
-  const s = stories.find(x => x.id === state.story.id), n = state.story.step, st = s.steps[n];
-  storyEl.innerHTML = `<div class="storyhead" style="margin-top:0">Story · step ${n + 1} of ${s.steps.length}${s.status === "review" ? '<span class="badge">waiting for review</span>' : ""}</div>
-    <h2>${esc(s.title)}</h2>${n === 0 ? `<p class="small">${esc(s.intro)}</p>` : ""}
-    <div class="steptitle">${esc(nice(st.date))} — ${esc(st.title)}</div><p>${esc(st.text)}</p>
-    <div class="row"><button type="button" id="stBack" ${n === 0 ? "disabled" : ""}>← Back</button>
-    <button type="button" id="stNext" class="primary" ${n === s.steps.length - 1 ? "disabled" : ""}>Next →</button>
-    <button type="button" id="stClose">Close the story</button></div>`;
-  storyEl.querySelector("#stBack").addEventListener("click", () => { state.story.step--; applyStep(); });
-  storyEl.querySelector("#stNext").addEventListener("click", () => { state.story.step++; applyStep(); });
-  storyEl.querySelector("#stClose").addEventListener("click", () => closeStory());
-}
-
-// ---- tooltip -----------------------------------------------------------
-const tip = document.getElementById("tip");
-function showTip(ev, html) {
-  tip.innerHTML = html; tip.style.display = "block";
-  const w = tip.offsetWidth, h = tip.offsetHeight;
-  tip.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, ev.clientX + 12)) + "px";
-  tip.style.top = (ev.clientY + h + 24 > window.innerHeight ? ev.clientY - h - 10 : ev.clientY + 16) + "px";
-}
-const hideTip = () => { tip.style.display = "none"; };
-
-// ---- shared drawing helpers -------------------------------------------
-const viewEl = document.getElementById("view");
-const tools = document.getElementById("viewTools");
-const hint = document.getElementById("hint");
-function svgRoot(h) {
-  viewEl.innerHTML = "";
-  const w = Math.max(300, viewEl.clientWidth);
-  const svg = d3.select(viewEl).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h).attr("role", "img");
-  const defs = svg.append("defs");
-  defs.append("clipPath").attr("id", "round").attr("clipPathUnits", "objectBoundingBox").append("circle").attr("cx", 0.5).attr("cy", 0.5).attr("r", 0.5);
-  usedMeans.forEach(m => defs.append("marker").attr("id", "arr-" + m).attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5)
-    .attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto-start-reverse")
-    .append("path").attr("d", "M0,1 L10,5 L0,9 z").attr("fill", `var(--m-${m})`));
-  return { svg, w };
-}
-function toolButton(label, pressed, fn) {
-  const b = document.createElement("button"); b.type = "button"; b.textContent = label;
-  if (pressed !== null) b.setAttribute("aria-pressed", pressed);
-  b.addEventListener("click", fn); tools.appendChild(b);
-}
-// Plus and minus buttons, for people who do not know that they can scroll or pinch.
-function zoomButtons(svg, zoom, reset) {
-  const box = document.createElement("div"); box.className = "zoombtns";
-  [["+", "Zoom in", () => svg.transition().duration(200).call(zoom.scaleBy, 1.6)],
-   ["−", "Zoom out", () => svg.transition().duration(200).call(zoom.scaleBy, 1 / 1.6)],
-   ["⟲", "Back to the start view", reset]].forEach(([t, label, fn]) => {
-    const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.title = label; b.setAttribute("aria-label", label);
-    b.addEventListener("click", fn); box.appendChild(b);
-  });
-  viewEl.appendChild(box);
-}
-// A curved arrow from a to b that stops at distance ra / rb from the ends.
-function arc(ax, ay, bx, by, bend, ra, rb) {
-  const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
-  const nx = -dy / len, ny = dx / len;
-  const cx = (ax + bx) / 2 + nx * len * bend, cy = (ay + by) / 2 + ny * len * bend;
-  const d1 = Math.hypot(cx - ax, cy - ay) || 1, d2 = Math.hypot(bx - cx, by - cy) || 1;
-  return `M${ax + (cx - ax) / d1 * ra},${ay + (cy - ay) / d1 * ra} Q${cx},${cy} ${bx - (bx - cx) / d2 * rb},${by - (by - cy) / d2 * rb}`;
-}
-
-// ---- timeline ----------------------------------------------------------
-let tlZoom = d3.zoomIdentity;
-function renderTimeline() {
-  toolButton("Since 2020", !state.allYears, () => { state.allYears = false; tlZoom = d3.zoomIdentity; update(); });
-  toolButton("All years", state.allYears, () => { state.allYears = true; tlZoom = d3.zoomIdentity; update(); });
-  hint.textContent = "One row per country. A dot is an event; a ring is a planned date. The dotted line is the date you chose. Click a dot to read what happened.";
-  const counts = d3.rollup(events, v => v.length, e => e.place[0]);
-  const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 9).map(d => d[0]);
-  const lanes = [...top, "other"];
-  const laneOf = e => (top.includes(e.place[0]) ? e.place[0] : "other");
-  const LH = 58, mt = 8, mb = 30;
-  const { svg, w } = svgRoot(mt + lanes.length * LH + mb);
-  const ml = w < 520 ? 84 : 132;
-  const x0 = d3.scaleTime().domain(state.allYears ? [new Date(1978, 0, 1), new Date(2028, 3, 1)] : [new Date(2019, 9, 1), new Date(2028, 3, 1)]).range([ml, w - 48]);
-  svg.append("clipPath").attr("id", "tlclip").append("rect").attr("x", ml - 8).attr("y", 0).attr("width", w - ml + 8).attr("height", mt + lanes.length * LH);
-  lanes.forEach((c, i) => {
-    svg.append("line").attr("class", "lane-line").attr("x1", 0).attr("x2", w).attr("y1", mt + i * LH).attr("y2", mt + i * LH);
-    const name = c === "other" ? "Other countries" : cname(c);
-    svg.append("text").attr("class", "lane-label").attr("x", 2).attr("y", mt + i * LH + LH / 2 + 4)
-      .text(w < 520 && name.length > 13 ? name.slice(0, 12) + "…" : name).style("fill", "var(--ink)");
-  });
-  const gx = svg.append("g").attr("class", "axis").attr("transform", `translate(0,${mt + lanes.length * LH})`);
-  const plot = svg.append("g").attr("clip-path", "url(#tlclip)");
-  const nowLine = plot.append("line").attr("stroke", "var(--ink)").attr("stroke-width", 1.5).attr("stroke-dasharray", "4 3").attr("y1", 0).attr("y2", mt + lanes.length * LH);
-  const dots = plot.selectAll("circle.ev").data(events).join("circle").attr("class", "ev").attr("r", 6).style("cursor", "pointer")
-    .attr("fill", e => (e.planned ? "var(--surface)" : "var(--ink)"))
-    .attr("stroke", e => (e.planned ? "var(--ink)" : "var(--surface)")).attr("stroke-width", 2)
-    .on("mousemove", (ev, e) => showTip(ev, `<b>${esc(when(e))}</b><br>${esc(short(e.text))}`)).on("mouseleave", hideTip)
-    .on("click", (ev, e) => select({ type: "event", id: e.id }));
-  function draw() {
-    const x = tlZoom.rescaleX(x0);
-    gx.call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((w - ml) / 80))).tickSizeOuter(0));
-    const cx = x(new Date(cutoff() - 864e5));
-    nowLine.attr("x1", cx).attr("x2", cx);
-    const levels = {};
-    [...events].sort((a, b) => a.tm - b.tm).forEach(e => {
-      const lane = laneOf(e), px = x(e.tm), lv = (levels[lane] = levels[lane] || []);
-      let k = 0; while (k < lv.length && px - lv[k] < 13) k++;
-      lv[k] = px; e._x = px; e._y = mt + lanes.indexOf(lane) * LH + 12 + (k % 4) * 11;
-    });
-    dots.attr("cx", e => e._x).attr("cy", e => e._y)
-      .attr("opacity", e => (!touchesActor(e) ? 0.12 : happened(e) ? 1 : e.planned ? 0.55 : 0.3))
-      .classed("sel", e => (state.sel && state.sel.type === "event" && state.sel.id === e.id) || state.caption === e.id);
-  }
-  const zoom = d3.zoom().scaleExtent([1, 60]).translateExtent([[ml, 0], [w, 0]]).extent([[ml, 0], [w, 0]]).on("zoom", ev => { tlZoom = ev.transform; draw(); });
-  svg.call(zoom).call(zoom.transform, tlZoom);
-  draw();
-  zoomButtons(svg, zoom, () => svg.transition().duration(200).call(zoom.transform, d3.zoomIdentity));
-}
-
-// ---- who influences whom (network) --------------------------------------
-let netPos = null, netZoom = d3.zoomIdentity;
-function layoutNetwork() {
-  const ids = [...new Set(links.flatMap(l => [l.from, l.to]))];
-  const nodes = ids.map(id => ({ id, deg: links.filter(l => l.from === id || l.to === id).length }));
-  const pairs = links.map(l => ({ source: l.from, target: l.to }));
-  d3.forceSimulation(nodes).force("link", d3.forceLink(pairs).id(d => d.id).distance(130).strength(0.18))
-    .force("charge", d3.forceManyBody().strength(-900).distanceMax(420)).force("x", d3.forceX().strength(0.13)).force("y", d3.forceY().strength(0.16))
-    .force("collide", d3.forceCollide(d => 38 + Math.sqrt(d.deg) * 4)).stop().tick(600);
-  netPos = new Map(nodes.map(n => [n.id, n]));
-}
-function renderNetwork() {
-  if (!netPos) layoutNetwork();
-  const nodes = [...netPos.values()];
-  const selLink = state.sel && state.sel.type === "link" ? links.find(l => l.id === state.sel.id) : null;
-  const inLink = state.sel && state.sel.type === "link" && !selLink ? inner.find(l => l.id === state.sel.id) : null;
-  const one = state.actor || (inLink ? inLink.from : null); // the country that the reader chose
-  const pair = selLink ? [selLink.from, selLink.to] : null;
-  if (!one && !pair) toolButton("Show all arrows", state.netAll, () => { state.netAll = !state.netAll; update(); });
-  hint.textContent = "Click a circle to see the arrows of that country. An arrow goes from the one who has the influence to the one who feels it. " +
-    "The colour shows the kind of influence. Click an arrow to read more.";
-  const H = Math.round(Math.min(640, Math.max(420, viewEl.clientWidth * 0.9))), { svg, w } = svgRoot(H);
-  const sx = d3.scaleLinear().domain(d3.extent(nodes, n => n.x)).range([64, w - 64]);
-  const sy = d3.scaleLinear().domain(d3.extent(nodes, n => n.y)).range([34, H - 30]);
-  const r = () => 15; // every circle has the same size
-  const g = svg.append("g").attr("transform", netZoom);
-  const liveLinks = links.filter(active);
-  const live = new Set(liveLinks.flatMap(l => [l.from, l.to]));
-  // The picture starts calm: arrows show only for the chosen country, the chosen arrow, or when the reader asks for all.
-  const act = liveLinks.filter(l => (one ? l.from === one || l.to === one : pair ? pair.includes(l.from) && pair.includes(l.to) : state.netAll));
-  const seen = {};
-  const edges = act.map(l => {
-    const key = [l.from, l.to].sort().join("|"); seen[key] = (seen[key] || 0) + 1;
-    const a = netPos.get(l.from), b = netPos.get(l.to);
-    return { l, d: arc(sx(a.x), sy(a.y), sx(b.x), sy(b.y), 0.12 + 0.1 * seen[key], r(a) + 1, r(b) + 3) };
-  });
-  const isSel = l => selLink && selLink.id === l.id;
-  const eg = g.selectAll("g.edge").data(edges).join("g").attr("class", "edge").classed("dim", d => selLink && !isSel(d.l)).style("cursor", "pointer")
-    .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(sentence(d.l))}</b><br>${esc(short(d.l.text))}`))
-    .on("mouseleave", hideTip).on("click", (ev, d) => select({ type: "link", id: d.l.id }));
-  // A full line goes out from the chosen country; a dashed line comes in.
-  eg.append("path").attr("d", d => d.d).attr("fill", "none").attr("stroke", d => `var(--m-${d.l.means})`)
-    .attr("stroke-width", d => (isSel(d.l) ? 4.5 : 2)).attr("stroke-dasharray", d => (one && d.l.to === one ? "7 5" : null)).attr("marker-end", d => `url(#arr-${d.l.means})`);
-  eg.append("path").attr("d", d => d.d).attr("fill", "none").attr("stroke", "transparent").attr("stroke-width", 16);
-  const focus = !!one || !!pair;
-  const chosen = n => n.id === one || (pair && pair.includes(n.id));
-  const near = n => !focus || chosen(n) || act.some(l => l.from === n.id || l.to === n.id);
-  const capEv = state.caption ? events.find(e => e.id === state.caption && happened(e)) : null;
-  const ng = g.selectAll("g.node").data(nodes).join("g").attr("class", "node").attr("transform", n => `translate(${sx(n.x)},${sy(n.y)})`)
-    .attr("opacity", n => (!live.has(n.id) ? 0.15 : near(n) ? 1 : 0.3)).style("cursor", "pointer")
-    .on("mousemove", (ev, n) => showTip(ev, `<b>${esc(aname(n.id))}</b><br>${liveLinks.filter(l => l.from === n.id).length} arrows go out, ${liveLinks.filter(l => l.to === n.id).length} come in at this date`))
-    .on("mouseleave", hideTip).on("click", (ev, n) => select({ type: "actor", id: n.id }));
-  ng.filter(n => capEv && capEv.actors.includes(n.id)).append("circle").attr("class", "pulse").attr("r", r).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 3);
-  ng.append("circle").attr("r", r).attr("fill", "var(--surface)");
-  ng.append("image").attr("href", n => flagUrl(A.get(n.id).country)).attr("x", n => -r(n)).attr("y", n => -r(n)).attr("width", n => 2 * r(n)).attr("height", n => 2 * r(n)).attr("clip-path", "url(#round)");
-  ng.append("circle").attr("r", r).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", n => (focus && chosen(n) ? 4 : 1.5));
-  ng.append("text").attr("class", "node-label").attr("text-anchor", "middle").attr("dy", n => -r(n) - 5)
-    .text(n => (near(n) ? short(aname(n.id), 24) : ""));
-  const zoom = d3.zoom().scaleExtent([0.6, 6]).on("zoom", ev => { netZoom = ev.transform; g.attr("transform", netZoom); });
-  svg.call(zoom).call(zoom.transform, netZoom);
-  zoomButtons(svg, zoom, () => svg.transition().duration(200).call(zoom.transform, d3.zoomIdentity));
-  if (one && act.length) directionLegend(aname(one));
-}
-// Under the picture: what a full line and a dashed line mean for the chosen country.
-function directionHtml(name) {
-  const line = dash => `<svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="currentColor" stroke-width="2"${dash ? ' stroke-dasharray="7 5"' : ""}/></svg>`;
-  return `<div class="legend"><span>${line(false)}${esc(name)} has influence on others</span><span>${line(true)}others have influence on ${esc(name)}</span></div>`;
-}
-function directionLegend(name) { viewEl.insertAdjacentHTML("beforeend", directionHtml(name)); }
-
-// ---- world map ---------------------------------------------------------
-let mapZoom = null, mapW = 0;
-function renderMap() {
-  // On a phone the map of Europe takes a bit more than half of the screen height.
-  const H = Math.round(state.mapWorld ? Math.max(220, viewEl.clientWidth * 0.52)
-    : phoneMq.matches ? Math.min(560, Math.max(300, window.innerHeight * 0.55)) : Math.min(520, Math.max(300, viewEl.clientWidth * 0.8)));
-  toolButton("Europe", !state.mapWorld, () => { state.mapWorld = false; mapZoom = null; update(); });
-  toolButton("World", state.mapWorld, () => { state.mapWorld = true; mapZoom = null; update(); });
-  if (siteCountries.length) toolButton("All countries on the site", state.siteLayer, () => { state.siteLayer = !state.siteLayer; update(); });
-  const layer = state.siteLayer && siteCountries.length;
-  hint.textContent = "A circle with a flag is a country with events or influence. Click a circle to see the arrows of that country: an arrow shows influence from one country on another, and its colour shows the kind. A thin line leads from a circle to its real place when circles were moved apart. " +
-    (layer ? "The colour of a country shows how often resurgamhub.org writes about it: blue for few articles, orange for many (see the legend). " : "") + "Click a circle, an arrow or a country to read more.";
-  const { svg, w } = svgRoot(H);
-  const proj = d3.geoNaturalEarth1().fitSize([w, H], { type: "Sphere" });
-  const path = d3.geoPath(proj);
-  const home = () => {
-    if (state.mapWorld) return d3.zoomIdentity;
-    const [x0, y0] = proj([-11, 62]), [x1, y1] = proj([52, 33]);
-    const k = Math.min(w / (x1 - x0), H / (y1 - y0));
-    return d3.zoomIdentity.translate(w / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k);
-  };
-  const k0 = home().k;
-  if (!mapZoom || mapW !== w) { mapW = w; mapZoom = home(); }
-  const pos = c => proj([C[c][1], C[c][2]]);
-  // The map starts calm: arrows show only for what the reader chose (a country, an arrow, a story step).
-  // focus holds the chosen countries; want says which arrows to draw.
-  const sel = state.sel, pairOf = l => [A.get(l.from).country, A.get(l.to).country];
-  let want = () => false, focus = [];
-  if (state.actor) { want = () => true; focus = [A.get(state.actor).country]; } // the arrows are already limited to this country
-  else if (sel && sel.type === "country") { focus = [sel.id]; want = d => d.a === sel.id || d.b === sel.id; }
-  else if (sel && sel.type === "sitecountry") { const code = Object.keys(C).find(c => cname(c) === SC.get(sel.id).name); if (code) { focus = [code]; want = d => d.a === code || d.b === code; } }
-  else if (sel && sel.type === "arc") { const [a, b] = sel.id.split("|"); focus = [a, b]; want = d => (d.a === a && d.b === b) || (d.a === b && d.b === a); }
-  else if (sel && sel.type === "link") {
-    const l = links.find(x => x.id === sel.id) || inner.find(x => x.id === sel.id);
-    if (l) { const [a, b] = pairOf(l); focus = a === b ? [a] : [a, b]; want = d => (d.a === a && d.b === b) || (d.a === b && d.b === a); }
-  }
-  const one = focus.length === 1 ? focus[0] : null;
-  const focusNames = new Set(focus.map(cname));
-  if (state.panTo) { // what the reader chose must be inside the picture
-    const sc = sel && sel.type === "sitecountry" ? SC.get(sel.id) : null;
-    const pt = sc ? proj([sc.lon, sc.lat]) : one && C[one] ? pos(one) : null;
-    if (pt) { const [x, y] = mapZoom.apply(pt); if (x < 24 || x > w - 24 || y < 24 || y > H - 24) mapZoom = d3.zoomIdentity.translate(w / 2 - mapZoom.k * pt[0], H / 2 - mapZoom.k * pt[1]).scale(mapZoom.k); }
-  }
-  const g = svg.append("g");
-  if (world) {
-    g.append("path").attr("d", path(topojson.feature(world, world.objects.land))).attr("fill", "var(--land)");
-    if (layer) {
-      const fill = c => { const n = artsOf(c).length; const st = STEPS.find(x => n >= x[0]); return st ? `var(--${st[1]})` : "var(--land)"; };
-      const tipOf = c => `<b>${esc(c.name)}</b><br>${artsOf(c).length} article${artsOf(c).length === 1 ? "" : "s"} mention it up to this date`;
-      const feats = topojson.feature(world, world.objects.countries).features.map(f => ({ f, c: SC.get(String(f.id ?? f.properties.name)) })).filter(d => d.c);
-      g.selectAll("path.ctry").data(feats)
-        .join("path").attr("class", "ctry").attr("d", d => path(d.f)).attr("fill", d => fill(d.c)).attr("vector-effect", "non-scaling-stroke")
-        .classed("sel", d => (sel && sel.type === "sitecountry" && sel.id === d.c.key) || focusNames.has(d.c.name))
-        .on("mousemove", (ev, d) => showTip(ev, tipOf(d.c))).on("mouseleave", hideTip).on("click", (ev, d) => select({ type: "sitecountry", id: d.c.key }));
-      g.selectAll("circle.small").data(siteCountries.filter(c => !c.shape && artsOf(c).length)).join("circle").attr("class", "small ctry")
-        .attr("cx", c => proj([c.lon, c.lat])[0]).attr("cy", c => proj([c.lon, c.lat])[1])
-        .attr("fill", fill).attr("stroke", "var(--ink2)").attr("stroke-width", 1).attr("vector-effect", "non-scaling-stroke")
-        .on("mousemove", (ev, c) => showTip(ev, tipOf(c))).on("mouseleave", hideTip).on("click", (ev, c) => select({ type: "sitecountry", id: c.key }));
-    }
-    g.append("path").attr("d", path(topojson.mesh(world, world.objects.countries, (a, b) => a !== b))).attr("fill", "none")
-      .attr("stroke", "var(--land-line)").attr("stroke-width", 1).attr("vector-effect", "non-scaling-stroke").style("pointer-events", "none");
-  }
-  const shown = events.filter(e => happened(e) && touchesActor(e));
-  const byC = d3.rollup(shown.flatMap(e => e.place.filter(c => C[c]).map(c => [c, e])), v => v.length, d => d[0]);
-  const aggAll = d3.rollups(links.filter(l => active(l) && touchesActor(l)).map(l => ({ l, a: A.get(l.from).country, b: A.get(l.to).country }))
-    .filter(d => d.a !== d.b && C[d.a] && C[d.b]), v => v.map(d => d.l), d => `${d.a}|${d.b}|${d.l.means}`)
-    .map(([key, ls]) => { const [a, b, means] = key.split("|"); return { key, a, b, means, ls }; });
-  const agg = aggAll.filter(want);
-  const pairN = {};
-  agg.forEach(d => { const p = [d.a, d.b].sort().join("|"); pairN[p] = (pairN[p] || 0) + 1; d.n = pairN[p]; });
-  const lit = new Set([...focus, ...agg.flatMap(d => [d.a, d.b])]); // the chosen countries and the ones their arrows reach
-  const capEv = state.caption ? events.find(e => e.id === state.caption && happened(e)) : null;
-  const cs = Object.keys(C).filter(c => byC.get(c) || aggAll.some(d => d.a === c || d.b === c));
-  const arcsG = g.append("g"), dotsG = g.append("g");
-  function draw() {
-    const k = mapZoom.k;
-    g.attr("transform", mapZoom);
-    g.selectAll("circle.small").attr("r", 3 / k);
-    arcsG.selectAll("*").remove(); dotsG.selectAll("*").remove();
-    // Circles that would lie on top of each other are pushed apart, measured in screen pixels at this zoom.
-    const spots = cs.map(c => { const p = pos(c); return { c, tx: p[0] * k, ty: p[1] * k, x: p[0] * k, y: p[1] * k }; });
-    d3.forceSimulation(spots).force("collide", d3.forceCollide(14.5).iterations(3))
-      .force("x", d3.forceX(n => n.tx).strength(0.2)).force("y", d3.forceY(n => n.ty).strength(0.2)).stop().tick(120);
-    const at = new Map(spots.map(n => [n.c, [n.x / k, n.y / k]]));
-    const P = c => at.get(c) || pos(c);
-    const R = 13 / k, fr = 11 / k; // every circle has the same size
-    const eg = arcsG.selectAll("g").data(agg).join("g").style("cursor", "pointer")
-      .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(cname(d.a))} has influence on ${esc(cname(d.b))}</b><br>through ${MEAN_TEXT[d.means][1]}`))
-      .on("mouseleave", hideTip).on("click", (ev, d) => select({ type: "arc", id: d.key }));
-    const dOf = d => { const p = P(d.a), q = P(d.b); return arc(p[0], p[1], q[0], q[1], 0.1 + 0.09 * d.n, R, R + 2 / k); };
-    // A full line goes out from the chosen country; a dashed line comes in.
-    eg.append("path").attr("d", dOf).attr("fill", "none").attr("stroke", d => `var(--m-${d.means})`)
-      .attr("stroke-width", d => (Math.min(4.5, 1.6 + 0.7 * d.ls.length) + (sel && sel.id === d.key ? 2 : 0)) / k)
-      .attr("stroke-dasharray", d => (one && d.b === one ? `${7 / k} ${5 / k}` : null)).attr("marker-end", d => `url(#arr-${d.means})`);
-    eg.append("path").attr("d", dOf).attr("fill", "none").attr("stroke", "transparent").attr("stroke-width", 16 / k);
-    // A thin line and a dot show the real place of a circle that was moved.
-    const moved = spots.filter(n => Math.hypot(n.x - n.tx, n.y - n.ty) > 4);
-    dotsG.selectAll("line").data(moved).join("line").attr("x1", n => n.tx / k).attr("y1", n => n.ty / k).attr("x2", n => n.x / k).attr("y2", n => n.y / k)
-      .attr("stroke", "var(--ink)").attr("stroke-width", 1 / k).style("pointer-events", "none");
-    dotsG.selectAll("circle.real").data(moved).join("circle").attr("class", "real").attr("cx", n => n.tx / k).attr("cy", n => n.ty / k).attr("r", 2 / k)
-      .attr("fill", "var(--ink)").style("pointer-events", "none");
-    const cg = dotsG.selectAll("g").data(cs).join("g").attr("transform", c => `translate(${P(c)})`).style("cursor", "pointer")
-      .attr("opacity", c => (focus.length && !lit.has(c) ? 0.35 : 1))
-      .on("mousemove", (ev, c) => showTip(ev, `<b>${esc(cname(c))}</b><br>${byC.get(c) || 0} event${byC.get(c) === 1 ? "" : "s"} up to this date`))
-      .on("mouseleave", hideTip).on("click", (ev, c) => select({ type: "country", id: c }));
-    cg.filter(c => capEv && capEv.place.includes(c)).append("circle").attr("class", "pulse").attr("r", fr).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 3 / k);
-    cg.append("circle").attr("r", fr).attr("fill", "var(--surface)");
-    cg.append("image").attr("href", flagUrl).attr("x", -fr).attr("y", -fr).attr("width", 2 * fr).attr("height", 2 * fr).attr("clip-path", "url(#round)");
-    cg.append("circle").attr("r", fr).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", c => (focus.includes(c) ? 4 : 1.5) / k);
-    cg.append("circle").attr("r", 15 / k).attr("fill", "transparent");
-    // Names: each name goes above, below, right or left of its circle, where it covers the least.
-    const named = c => (focus.length ? lit.has(c) : w >= 480 || k > k0 * 1.6 || (byC.get(c) || 0) >= 3);
-    const boxes = spots.map(n => ({ c: n.c, x0: n.x - 12, x1: n.x + 12, y0: n.y - 12, y1: n.y + 12 }));
-    const cover = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
-    const side = new Map();
-    spots.filter(n => named(n.c)).sort((a, b) => focus.includes(b.c) - focus.includes(a.c)).forEach(n => {
-      const wd = cname(n.c).length * 6.3 + 6;
-      const cand = [
-        { anchor: "middle", dx: 0, dy: -16, x0: n.x - wd / 2, x1: n.x + wd / 2, y0: n.y - 28, y1: n.y - 14 },
-        { anchor: "middle", dx: 0, dy: 25, x0: n.x - wd / 2, x1: n.x + wd / 2, y0: n.y + 14, y1: n.y + 28 },
-        { anchor: "start", dx: 15, dy: 4, x0: n.x + 14, x1: n.x + 14 + wd, y0: n.y - 7, y1: n.y + 7 },
-        { anchor: "end", dx: -15, dy: 4, x0: n.x - 14 - wd, x1: n.x - 14, y0: n.y - 7, y1: n.y + 7 }];
-      let best = cand[0], low = Infinity;
-      // a name must also stay inside the picture: the part outside counts as covered
-      const outside = b => (Math.max(0, -(b.x0 + mapZoom.x)) + Math.max(0, b.x1 + mapZoom.x - w)) * 14 + (Math.max(0, -(b.y0 + mapZoom.y)) + Math.max(0, b.y1 + mapZoom.y - H)) * (b.x1 - b.x0);
-      cand.forEach((b, i) => { const cost = boxes.reduce((sum, o) => sum + (o.c === n.c ? 0 : cover(b, o)), 0) + outside(b) + i; if (cost < low) { low = cost; best = b; } });
-      boxes.push({ ...best, c: null }); side.set(n.c, best);
-    });
-    cg.filter(c => side.has(c)).append("text").attr("class", "node-label").attr("text-anchor", c => side.get(c).anchor).style("font-size", 11 / k + "px")
-      .style("stroke-width", 3 / k + "px").attr("dx", c => side.get(c).dx / k).attr("dy", c => side.get(c).dy / k).text(cname);
-  }
-  const zoom = d3.zoom().scaleExtent([1, 40]).on("zoom", ev => { mapZoom = ev.transform; draw(); });
-  svg.call(zoom).call(zoom.transform, mapZoom);
-  draw();
-  zoomButtons(svg, zoom, () => svg.transition().duration(250).call(zoom.transform, home()));
-  if (layer) {
-    const n = siteCountries.filter(c => artsOf(c).length).length;
-    const lg = document.createElement("div"); lg.className = "legend";
-    lg.innerHTML = `<span>Articles that mention the country:</span>` + [...STEPS].reverse().map(x => `<span><i style="background:var(--${x[1]})"></i>${x[2]}</span>`).join("") +
-      `<span>· ${n} countries up to this date</span>`;
-    viewEl.appendChild(lg);
-  }
-  if (one && agg.length) directionLegend(cname(one));
-}
-
-// ---- list (table view) -------------------------------------------------
-const srcLinks = x => x.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title.trim())}</a>`).join("; ");
-const chip = m => `<span class="chip"><i style="background:var(--m-${m})"></i>${MEAN_TEXT[m][0]}</span>`;
-function renderList() {
-  hint.textContent = "The same content as a table: what happened up to the date you chose, and then who has influence on whom at that date.";
-  const ev = events.filter(e => (happened(e) || e.planned) && touchesActor(e)).sort((a, b) => b.tm - a.tm);
-  const ls = links.filter(l => active(l) && touchesActor(l));
-  viewEl.innerHTML = `<div class="tablewrap"><table><thead><tr><th>Date</th><th>What happened</th><th>Article</th></tr></thead><tbody>` +
-    ev.map(e => `<tr><td class="nowrap">${esc(when(e))}</td><td>${esc(e.text)}</td><td>${srcLinks(e)}</td></tr>`).join("") +
-    `</tbody></table></div><div class="tablewrap" style="margin-top:18px"><table><thead><tr><th>Who has influence on whom</th><th>Kind</th><th>How</th><th>Article</th></tr></thead><tbody>` +
-    ls.concat(inner.filter(l => active(l) && touchesActor(l))).map(l => `<tr><td>${l.from === l.to ? "Inside " + esc(aname(l.from)) : esc(aname(l.from)) + " → " + esc(aname(l.to))}</td><td class="nowrap">${chip(l.means)}</td><td>${esc(l.text)}</td><td>${srcLinks(l)}</td></tr>`).join("") +
-    `</tbody></table></div>`;
-}
-
-// ---- caption: the newest event in words ---------------------------------
-const capEl = document.getElementById("caption");
-function drawCaption() {
-  const list = evList(), e = list[currentIndex(list)];
-  capEl.hidden = !e || state.view === "list" || !!state.story;
-  if (!e) return;
-  capEl.innerHTML = `<b>${esc(when(e))}</b>${esc(short(e.text, 190))}`;
-  capEl.onclick = () => { stop(); select({ type: "event", id: e.id }); };
-}
-
-// ---- detail panel ------------------------------------------------------
-const waiting = x => (x.status === "review" ? `<span class="badge">waiting for review</span>` : "");
-const actorBtn = id => `<button class="linkbtn" data-actor="${esc(id)}">${esc(aname(id))}</button>`;
-const eventHtml = e => `<div class="item"><div class="when">${esc(when(e))}${waiting(e)}</div><p>${esc(e.text)}</p>
-  <div class="meta">About: ${e.actors.map(actorBtn).join(", ")}</div><div class="meta">Read the article: ${srcLinks(e)}</div></div>`;
-const linkHtml = l => `<div class="item"><div class="when">${actorBtn(l.from)} has influence on ${actorBtn(l.to)} through ${MEAN_TEXT[l.means][1]}${waiting(l)}</div>
-  <p>${esc(l.text)}</p><div class="meta">${chip(l.means)}
-  ${l.start ? " since " + esc(nice(l.start)) + (l.start_estimated ? " (estimate)" : "") : ""}${l.end ? " until " + esc(nice(l.end)) : ""}</div>
-  <div class="meta">Read the article: ${srcLinks(l)}</div></div>`;
-function articleList(c) {
-  const list = artsOf(c), n = state.showAll ? list.length : 25;
-  return list.slice(0, n).map(a => `<div class="item"><div class="when">${esc(nice(a.date))}</div>
-    <p><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title.trim())}</a></p></div>`).join("") +
-    (list.length > n ? `<p><button type="button" id="showAll">Show all ${list.length} articles</button></p>` : "") +
-    (list.length ? "" : '<p class="small">No articles up to this date.</p>');
-}
-const innerHtml = l => `<div class="item"><div class="when">Inside ${esc(aname(l.from))}: ${MEAN_TEXT[l.means][1]}${waiting(l)}</div>
-  <p>${esc(l.text)}</p><div class="meta">${chip(l.means)}
-  ${l.start ? " since " + esc(nice(l.start)) + (l.start_estimated ? " (estimate)" : "") : ""}${l.end ? " until " + esc(nice(l.end)) : ""}</div>
-  <div class="meta">Read the article: ${srcLinks(l)}</div></div>`;
-// One list of the articles behind everything that is shown for a country.
-function sourceList(items) {
-  const seen = new Map();
-  items.forEach(x => (x.sources || []).forEach(a => { if (!seen.has(a.url)) seen.set(a.url, a); }));
-  const list = [...seen.values()].sort((a, b) => ((a.date || "") < (b.date || "") ? 1 : -1));
-  return `<h3>Articles (${list.length})</h3>` + (list.length ? `<ul class="arts">` + list.map(a =>
-    `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title.trim())}</a>${a.date ? ` <span class="small">${esc(nice(a.date.slice(0, 10)))}</span>` : ""}</li>`).join("") + `</ul>`
-    : `<p class="small">Nothing up to this date.</p>`);
-}
-const siteByName = name => siteCountries.find(c => c.name === name);
-function renderDetail() {
-  const el = document.getElementById("detail"), s = state.sel;
-  const byDate = (a, b) => b.tm - a.tm;
-  const none = t => `<p class="small">${t}</p>`;
-  let html;
-  if (!s) {
-    const recent = events.filter(e => happened(e) && touchesActor(e)).sort(byDate).slice(0, 5);
-    html = `<h2>What happened most recently</h2><p class="small">Up to the date you chose. Click anything on the map to read more here.</p>
-      ${recent.map(eventHtml).join("") || none("Nothing yet at this date.")}`;
-  } else if (s.type === "event") {
-    html = `<h2>What happened</h2>${eventHtml(events.find(e => e.id === s.id))}`;
-  } else if (s.type === "link") {
-    const il = inner.find(l => l.id === s.id);
-    html = il ? `<h2>Inside ${esc(aname(il.from))}</h2>${innerHtml(il)}` : `<h2>Influence</h2>${linkHtml(links.find(l => l.id === s.id))}`;
-  } else if (s.type === "sitecountry") {
-    const c = SC.get(s.id);
-    html = `<h2>${esc(c.name)}</h2><p class="small">${artsOf(c).length} articles on resurgamhub.org mention this country up to the date you chose. This list is made automatically.</p>${articleList(c)}`;
-  } else if (s.type === "arc") {
-    const [a, b, means] = s.id.split("|");
-    const ls = links.filter(l => active(l) && l.means === means && A.get(l.from).country === a && A.get(l.to).country === b);
-    html = `<h2>${esc(cname(a))} has influence on ${esc(cname(b))}</h2>${ls.map(linkHtml).join("") || none("Not at this date.")}`;
-  } else {
-    const isA = s.type === "actor", a = isA ? A.get(s.id) : null;
-    const inC = id => A.get(id).country === s.id;
-    const out = links.filter(l => active(l) && (isA ? l.from === s.id : inC(l.from)));
-    const inn = links.filter(l => active(l) && (isA ? l.to === s.id : inC(l.to) && !inC(l.from)));
-    const ev = events.filter(e => (happened(e) || e.planned) && (isA ? e.actors.includes(s.id) : e.place.includes(s.id))).sort(byDate);
-    const ins = inner.filter(l => active(l) && (isA ? l.from === s.id : inC(l.from)));
-    const title = isA ? a.name : cname(s.id);
-    html = `<h2>${esc(title)}</h2>` + (out.length + inn.length && state.view !== "list" && state.view !== "timeline" ? directionHtml(title) : "") + sourceList([...out, ...inn, ...ins, ...ev]) +
-      `<h3>Inside this country (${ins.length})</h3>${ins.map(innerHtml).join("") || none("Nothing at this date.")}
-       <h3>Has influence on others (${out.length})</h3>${out.map(linkHtml).join("") || none("Nothing at this date.")}
-       <h3>Others have influence on it (${inn.length})</h3>${inn.map(linkHtml).join("") || none("Nothing at this date.")}
-       <h3>What happened (${ev.length})</h3>${ev.map(eventHtml).join("") || none("Nothing up to this date.")}`;
-    const sc = !isA && siteByName(cname(s.id));
-    if (sc) html += `<h3>Articles that mention this country (${artsOf(sc).length})</h3>${articleList(sc)}`;
-  }
-  // On a phone the details slide up from the bottom, so a click always shows something.
-  const sheet = !!s && !state.story;
-  el.classList.toggle("sheet", sheet);
-  document.querySelector(".viz-root").classList.toggle("sheet-open", sheet);
-  el.innerHTML = (s ? `<button type="button" id="closeDetail" aria-label="Close">✕</button>` : "") + html;
-  if (sheet) el.scrollTop = 0;
-  el.querySelectorAll("[data-actor]").forEach(b => b.addEventListener("click", () => { closeStory(false, true); select({ type: "actor", id: b.dataset.actor }); }));
-  const sa = el.querySelector("#showAll");
-  if (sa) sa.addEventListener("click", () => { state.showAll = true; renderDetail(); });
-  const cd = el.querySelector("#closeDetail");
-  if (cd) cd.addEventListener("click", clearSelection);
-}
-
-// ---- update ------------------------------------------------------------
-function update() {
-  const d = monthStart(state.i);
-  document.getElementById("dateLabel").textContent = `${phoneMq.matches ? MONTHS[d.getMonth()].slice(0, 3) : MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-  document.getElementById("app").classList.toggle("in-story", !!state.story);
-  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === state.view));
-  usedMeans.forEach(m => chipButtons[m].setAttribute("aria-pressed", state.means.has(m)));
-  const hidden = usedMeans.filter(m => !state.means.has(m)).length;
-  filterBtn.textContent = hidden ? `Filter (${hidden} hidden)` : "Filter";
-  document.getElementById("searchRow").hidden = !!state.story; // a story needs no search: keep the picture close to the text
-  if (state.story) filterRow.hidden = true;
-  tools.innerHTML = ""; hideTip();
-  ({ timeline: renderTimeline, network: renderNetwork, map: renderMap, list: renderList })[state.view]();
-  drawCaption(); drawStory(); renderDetail();
-  const list = evList(), k = currentIndex(list);
-  prevBtn.disabled = k <= 0; nextBtn.disabled = k >= list.length - 1;
-  state.panTo = false;
-  saveHash();
-}
-
-// ---- the page address remembers the view, so a link opens the same picture ----
-function readHash() {
-  const p = new URLSearchParams(location.hash.slice(1));
-  const d = /^(\d{4})-(\d{2})$/.exec(p.get("date") || "");
-  state.i = d ? Math.max(0, Math.min(83, (+d[1] - 2021) * 12 + +d[2] - 1)) : NOW_I;
-  state.view = ["map", "network", "timeline", "list"].includes(p.get("view")) ? p.get("view") : "map";
-  state.mapWorld = p.get("map") === "world";
-  const raw = p.get("sel") || "", type = raw.split(":")[0], id = raw.slice(type.length + 1);
-  const known = { country: () => !!C[id], actor: () => A.has(id), sitecountry: () => SC.has(id), event: () => events.some(e => e.id === id),
-    link: () => links.concat(inner).some(l => l.id === id), arc: () => { const [a, b, m] = id.split("|"); return !!C[a] && !!C[b] && MEANS.includes(m); } }[type];
-  state.sel = known && known() ? { type, id } : null;
-  state.actor = state.sel && type === "actor" ? id : A.has(p.get("about")) ? p.get("about") : "";
-  state.caption = null; state.panTo = true; mapZoom = null;
-  slider.value = state.i; search.value = state.actor ? aname(state.actor) : "";
-}
-function writeHash() {
-  const parts = [];
-  if (state.i !== NOW_I) { const d = monthStart(state.i); parts.push(`date=${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`); }
-  if (state.view !== "map") parts.push("view=" + state.view);
-  if (state.mapWorld) parts.push("map=world");
-  if (state.sel) parts.push(`sel=${state.sel.type}:${encodeURIComponent(state.sel.id)}`);
-  if (state.actor && !(state.sel && state.sel.type === "actor")) parts.push("about=" + encodeURIComponent(state.actor));
-  const h = state.story ? "" : parts.join("&"); // a story is not kept in the address
-  if (h === location.hash.slice(1)) return;
-  try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (err) { /* the address cannot be changed here */ }
-}
-// The address is written a moment after the last change, so that Play and the slider do not write it many times a second.
-let hashT = null;
-function saveHash() { clearTimeout(hashT); hashT = setTimeout(writeHash, 300); }
-window.addEventListener("hashchange", () => { stop(); closeStory(false); readHash(); update(); });
-const copyBtn = document.getElementById("copyLink");
-copyBtn.addEventListener("click", async () => {
-  clearTimeout(hashT); writeHash();
-  const link = BUNDLE && BUNDLE.online ? BUNDLE.online + location.hash : location.href; // a download copy gives the online address
-  try { await navigator.clipboard.writeText(link); } catch (err) { window.prompt("Copy this link:", link); return; }
-  copyBtn.textContent = "Link copied"; setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1600);
-});
-if (location.hash.length > 1) readHash();
-phoneMq.addEventListener("change", () => { hintBox.open = !phoneMq.matches; });
-let rs = null, lastW = window.innerWidth;
-window.addEventListener("resize", () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rs); rs = setTimeout(update, 150); });
-update();
-})();
-</script>
+<script src="assets/map.js"></script>
 </body>
 </html>

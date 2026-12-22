@@ -12,10 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-VIEWS = {"map": "world map", "network": "who influences whom", "timeline": "timeline"}
+VIEWS = {"map": "world map", "timeline": "timeline"}
 # The plain words that the page uses. The author checks these too.
 WORDS = [
-    ("Who influences whom", "name of the view with circles and arrows"),
+    ("Show all arrows", "button on the map that shows every influence at once"),
     ("A has influence on B through …", "how every arrow is described in a sentence"),
     ("energy (gas, oil, nuclear)", "kind of influence"),
     ("money and ownership", "kind of influence"),
@@ -71,7 +71,9 @@ def main():
                 shows = f"actor {sel['id']}"
             else:
                 shows = f"country {sel['id']}"
-            md.append(f"- [ ] `{s['id']}-{n}` **{MONTHS[int(m) - 1]} {y} — {st['title']}** — {st['text']} *(shows: {shows}, in the view \"{VIEWS.get(st['view'], st['view'])}\")*")
+            month = f"{MONTHS[int(m) - 1]} {y}"  # date_text: what the reader sees when the thing itself is older than the map
+            when = f"{st['date_text']} (the map shows {month})" if st.get("date_text") else month
+            md.append(f"- [ ] `{s['id']}-{n}` **{when} — {st['title']}** — {st['text']} *(shows: {shows}, in the view \"{VIEWS.get(st['view'], st['view'])}\")*")
         md.append("")
     md += ["## Words on the page", "", "The page uses plain words so that ordinary readers understand it.", ""]
     md += [f"- [ ] **{w}** — {what}" for w, what in WORDS]

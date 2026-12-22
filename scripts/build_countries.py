@@ -1,4 +1,4 @@
-"""Find every country that the articles mention and write data/countries.json.
+"""Find every country (and the European Union) that the articles mention and write data/countries.json.
 
 It reads the full article records in cache/ (made by build_index.py) and looks for
 country names in the title, the text, the tags and the site's own country field.
@@ -65,7 +65,9 @@ GEORGIA_PROOF = ["Tbilisi", "Georgian", "Caucasus", "Abkhazia", "Ossetia", "Geor
 # The site's own tag spellings.
 TAGS = {"columbia": "Colombia", "usa": "United States of America", "moscovia": "Russia", "great britain": "United Kingdom",
         "republic of korea": "South Korea", "turkey": "Turkey", "czech republic": "Czechia",
-        "bosnia and herzegovina": "Bosnia and Herz."}
+        "bosnia and herzegovina": "Bosnia and Herz.", "eu": "European Union"}
+# The European Union has its own flag on the map, so its articles are counted by the same rule. It has no shape.
+UNION = {"key": "EU", "name": "European Union", "lon": 4.35, "lat": 50.85, "shape": False}
 
 
 def texts(node, out):
@@ -91,6 +93,8 @@ def main():
         show, names = SPECIAL.get(r["name"], (r["name"], [r["name"]]))
         countries[r["name"]] = {"key": r["key"], "name": show, "lon": r["lon"], "lat": r["lat"], "shape": r["shape"], "articles": []}
         patterns += [(n, r["name"]) for n in names]
+    countries["European Union"] = {**UNION, "articles": []}
+    patterns += [("European Union", "European Union"), ("EU", "European Union")]
     patterns.sort(key=lambda p: -len(p[0]))  # longest first: "South Sudan" before "Sudan"
     compiled = [(re.compile(r"(?<![A-Za-z])" + re.escape(n) + r"(?![A-Za-z])"), c) for n, c in patterns]
     by_show = {v["name"].lower(): k for k, v in countries.items()}
@@ -125,7 +129,7 @@ def main():
 
     out = sorted((v for v in countries.values() if v["articles"]), key=lambda v: -len(v["articles"]))
     (ROOT / "data" / "countries.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    print(len(out), "countries and territories are mentioned;", sum(1 for v in out if not v["shape"]), "of them are too small for a shape on the map")
+    print(len(out) - 1, "countries and territories are mentioned, and the European Union;", sum(1 for v in out if not v["shape"] and v["key"] != "EU"), "of them are too small for a shape on the map")
     print("most mentioned:", ", ".join(f"{v['name']} {len(v['articles'])}" for v in out[:15]))
     print("least mentioned:", ", ".join(f"{v['name']} {len(v['articles'])}" for v in out[-25:]))
     for k in ("Georgia", "Jordan", "Chad", "Niger", "Guinea", "Dominica", "Mali", "Togo", "Jersey", "Guam", "Oman", "Macao", "Congo"):

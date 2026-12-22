@@ -6923,7 +6923,10 @@
    "es",
    "sk"
   ],
-  "updated": "2025-03-10"
+  "updated": "2025-03-10",
+  "lang_paths": {
+   "fr": "analytics/europe/eu/pourquoi-l-europe-ne-devrait-pas-suivre-les-conseils-de-colby-bedworth-et-continuer-sur-la-voie-d-une-autonomie-de-defense-"
+  }
  },
  {
   "id": "a9e1f6fa-ed52-4f2a-91e0-27f6af33b619",
@@ -6956,7 +6959,10 @@
    "fr",
    "es"
   ],
-  "updated": "2025-03-10"
+  "updated": "2025-03-10",
+  "lang_paths": {
+   "fr": "analytics/north-america/usa/international-relations/pourquoi-l-occident-devrait-permettre-a-l-ukraine-de-mener-des-frappes-profondes-sur-le-territoire-de-la-moscovie-des-contre-arguments-a-l-article-de-stephen-biddle-sur-foreign-affairs"
+  }
  },
  {
   "id": "5a4eb6d9-22e3-4670-9bbf-edde7aff597e",
@@ -7295,7 +7301,10 @@
    "fr",
    "es"
   ],
-  "updated": "2025-03-10"
+  "updated": "2025-03-10",
+  "lang_paths": {
+   "es": "analytics/north-america/usa/politics/ayuda-estadounidense-a-ucrania-habia-posibilidades-para-que-kiev-recibiera-asistencia-sin-la-demora-de-6-meses-"
+  }
  },
  {
   "id": "dddf121e-4c65-4d15-8aaf-e87743830d49",
@@ -7553,7 +7562,11 @@
    "fr",
    "es"
   ],
-  "updated": "2025-03-10"
+  "updated": "2025-03-10",
+  "lang_paths": {
+   "fr": "osint/russian-invasion-of-ukraine/le-potentiel-d-epuisement-des-reserves-de-chars-de-l-armee-d-occupation-de-la-moscovie",
+   "es": "osint/russian-invasion-of-ukraine/potencial-de-agotamiento-de-los-tanques-de-combate-en-reserva-del-ejercito-de-ocupacion-de-moscovia"
+  }
  },
  {
   "id": "46de5460-1404-4811-8b3d-9f2ee847ff5b",

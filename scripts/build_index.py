@@ -3,6 +3,8 @@
 Reads the "All materials" list pages of the site (28 pages, 8 articles each),
 slowly, one request every few seconds. It stores only facts about each article
 (title, date, format, region, tags, author, languages) in data/articles.json.
+For each article it also notes which language versions exist, so that the map can
+link to the reader's language and fall back to English where a version is missing.
 The full article records go to cache/, which is not put on GitHub.
 
 Run from the repository folder:  python scripts/build_index.py
@@ -71,9 +73,13 @@ def author_of(a):
 def row(story):
     c = story["content"]
     parts = story["full_slug"].split("/")
-    langs = ["en"] + [t["lang"] for t in story.get("translated_slugs") or [] if t.get("published")]
+    # Language versions. The address of a version is SITE/<language>/<path>; English has no language part.
+    # The path is nearly always the same as the English one; where it differs it is kept in "lang_paths".
+    versions = {t["lang"]: t["path"] for t in story.get("translated_slugs") or [] if t.get("published") and t["lang"] in LANGS}
+    langs = ["en"] + list(versions)
+    other_paths = {l: p for l, p in versions.items() if p and p != story["full_slug"]}
     authors = [author_of(a) for a in c.get("author") or [] if isinstance(a, dict)]
-    return {
+    r = {
         "id": story["uuid"],
         "url": f"{SITE}/{story['full_slug']}",
         "path": story["full_slug"],
@@ -91,6 +97,9 @@ def row(story):
         "languages": [l for l in LANGS if l in langs],
         "updated": (story.get("updated_at") or "")[:10],
     }
+    if other_paths:
+        r["lang_paths"] = other_paths
+    return r
 
 
 def main():

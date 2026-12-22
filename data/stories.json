@@ -3,18 +3,13 @@
   "id": "slovak-gas",
   "status": "review",
   "title": "How Russian gas shapes Slovak politics",
-  "intro": "Cheap Russian gas gives Moscow a voice inside the EU. Follow how this works in Slovakia, step by step.",
+  "intro": "Cheap Russian gas gives Russia a voice inside the EU. Follow how this works in Slovakia, step by step.",
   "steps": [
-   {"date": "2025-01", "view": "map", "sel": {"type": "country", "id": "SK"}, "title": "The gas route through Ukraine closes",
-    "text": "On 1 January 2025 Ukraine stops the transit of Russian gas. Slovakia loses most of its transit business and has to choose: keep Russian gas by another route, or find new suppliers."},
-   {"date": "2025-07", "view": "network", "sel": {"type": "link", "id": "l-fico-02"}, "title": "Slovakia blocks sanctions",
-    "text": "Russian gas through TurkStream is cheaper. To protect it, Fico's government blocks a new EU sanctions package against Russia and asks for guarantees."},
-   {"date": "2026-02", "view": "network", "sel": {"type": "link", "id": "l-fico-03"}, "title": "Pressure on Ukraine",
-    "text": "After Russian oil stops flowing through the Druzhba pipeline, Fico suspends emergency electricity help for Ukraine and demands that the oil transit returns."},
-   {"date": "2026-04", "view": "timeline", "sel": {"type": "event", "id": "e-fico-11"}, "title": "Slovakia goes to court",
-    "text": "The EU decides to ban Russian gas from autumn 2027. Slovakia files a lawsuit at the Court of Justice of the EU to cancel this ban."},
-   {"date": "2026-12", "view": "network", "sel": {"type": "link", "id": "l-fico-05"}, "title": "Why Fico cannot go too far",
-    "text": "EU money pays for about 70% of Slovakia's public investment. A freeze would hurt more than expensive gas. So the government fights the ban and, at the same time, talks to Azerbaijan and the US about new supplies."}
+   {"date": "2025-01", "view": "map", "sel": {"type": "country", "id": "SK"}, "title": "The gas route through Ukraine closes", "text": "On 1 January 2025 Ukraine stops the transit of Russian gas. Slovakia loses most of its transit business and has to choose: keep Russian gas by another route, or find new suppliers."},
+   {"date": "2025-07", "view": "map", "sel": {"type": "link", "id": "l-fico-02"}, "title": "Slovakia blocks sanctions", "text": "Russian gas through the TurkStream pipeline is cheaper. To protect it, the government of Prime Minister Robert Fico blocks a new EU sanctions package against Russia and asks for guarantees."},
+   {"date": "2026-02", "view": "map", "sel": {"type": "link", "id": "l-fico-03"}, "title": "Pressure on Ukraine", "text": "After Russian oil stops flowing through the Druzhba pipeline, Fico suspends emergency electricity help for Ukraine and demands that the oil transit returns."},
+   {"date": "2026-04", "view": "timeline", "sel": {"type": "event", "id": "e-fico-11"}, "title": "Slovakia goes to court", "text": "The EU decides to ban Russian gas from autumn 2027. Slovakia files a lawsuit at the Court of Justice of the EU to cancel this ban."},
+   {"date": "2026-12", "view": "map", "sel": {"type": "link", "id": "l-fico-05"}, "title": "Why Fico cannot go too far", "text": "EU money pays for about 70% of Slovakia's public investment. A freeze would hurt more than expensive gas. So the government fights the ban and, at the same time, talks to Azerbaijan and the US about new supplies."}
   ]
  },
  {
@@ -23,16 +18,11 @@
   "title": "Where the money for Orbán's system comes from",
   "intro": "Hungary's oil company MOL turns cheap Russian oil into political power. Follow the money.",
   "steps": [
-   {"date": "2021-01", "view": "network", "sel": {"type": "link", "id": "l-orban-01"}, "title": "Cheap oil from Russia",
-    "text": "Russian oil arrives through the Druzhba pipeline at a political discount. Since 2011 the Hungarian government is the largest owner of MOL, the company that earns from this discount."},
-   {"date": "2021-12", "view": "network", "sel": {"type": "link", "id": "l-orban-03"}, "title": "The shares move to foundations",
-    "text": "In 2019 the government gives 10% of MOL each to two foundations. One fifth of MOL's profit no longer goes to the state budget, and a future government needs a two-thirds majority to take the shares back."},
-   {"date": "2022-12", "view": "network", "sel": {"type": "link", "id": "l-orban-02"}, "title": "Low bills keep voters",
-    "text": "MOL's extra profit pays for low gas and electricity prices. This keeps rural and low-income voters with the Fidesz party."},
-   {"date": "2023-12", "view": "network", "sel": {"type": "link", "id": "l-orban-06"}, "title": "Money for ideas, also abroad",
-    "text": "The MCC foundation receives about €50 million a year from MOL. It trains a conservative elite, buys Hungary's largest book group, and funds partners in the United Kingdom."},
-   {"date": "2026-04", "view": "network", "sel": {"type": "link", "id": "l-orban-08"}, "title": "The price for Europe",
-    "text": "Budapest blocks help for Ukraine and joint sanctions and gives an \"energy crisis\" as the reason, while the income from Russian oil continues."}
+   {"date": "2021-01", "date_text": "Since 2011", "view": "map", "sel": {"type": "link", "id": "l-orban-01"}, "title": "Cheap oil from Russia", "text": "Russian oil arrives through the Druzhba pipeline at a political discount. Since 2011 the Hungarian government is the largest owner of MOL, the company that earns from this discount."},
+   {"date": "2021-12", "date_text": "2019", "view": "map", "sel": {"type": "link", "id": "l-orban-03"}, "title": "The shares move to foundations", "text": "In 2019 the government gives 10% of MOL each to two foundations. One fifth of MOL's profit no longer goes to the state budget, and a future government needs a two-thirds majority to take the shares back."},
+   {"date": "2022-12", "view": "map", "sel": {"type": "link", "id": "l-orban-02"}, "title": "Low bills keep voters", "text": "MOL's extra profit pays for low gas and electricity prices. This keeps rural and low-income voters with Fidesz, the party of Viktor Orbán."},
+   {"date": "2023-12", "view": "map", "sel": {"type": "link", "id": "l-orban-06"}, "title": "Money for ideas, also abroad", "text": "The MCC foundation receives about €50 million a year from MOL. It trains a conservative elite, buys Hungary's largest book group, and funds partners in the United Kingdom."},
+   {"date": "2026-04", "view": "map", "sel": {"type": "link", "id": "l-orban-08"}, "title": "The price for Europe", "text": "The Hungarian government blocks help for Ukraine and joint sanctions and gives an \"energy crisis\" as the reason, while the income from Russian oil continues."}
   ]
  },
  {
@@ -41,16 +31,11 @@
   "title": "The Balkans between two gas pipes",
   "intro": "In the Balkans, the one who controls the pipes also has political influence. Russia and the West are building in opposite directions.",
   "steps": [
-   {"date": "2025-01", "view": "map", "sel": {"type": "country", "id": "BA"}, "title": "A pipe from the West",
-    "text": "In January 2025 Bosnia and Herzegovina approves the Southern Interconnector, a gas pipeline to Croatia. An American company close to President Trump is involved. It would be the first real alternative to Russian gas."},
-   {"date": "2025-02", "view": "network", "sel": {"type": "link", "id": "l-nis-02"}, "title": "Sanctions on Serbia's oil company",
-    "text": "In the same month the US puts sanctions on NIS, Serbia's oil company, because Russian companies own more than half of it. Belgrade must choose between Russia's shares and its fuel supply."},
-   {"date": "2025-11", "view": "network", "sel": {"type": "link", "id": "l-bosnia-02"}, "title": "A pipe from the East",
-    "text": "Republika Srpska answers with the Eastern Interconnector, a link to Serbia. Through it, Russian gas and Moscow's influence can stay in Bosnia and Herzegovina."},
-   {"date": "2025-12", "view": "network", "sel": {"type": "link", "id": "l-nis-05"}, "title": "Russia sells, but does not leave",
-    "text": "Russia moves to sell its shares in NIS. A loyal buyer would let Moscow keep control through contracts and management, and get around the sanctions."},
-   {"date": "2026-03", "view": "network", "sel": {"type": "link", "id": "l-bosnia-07"}, "title": "Türkiye holds the key",
-    "text": "TurkStream is now the only route for Russian gas to Europe. Türkiye extended its contract with Russia for one year only. If Ankara closes the route, Russia loses the Balkans."}
+   {"date": "2025-01", "view": "map", "sel": {"type": "country", "id": "BA"}, "title": "A pipe from the West", "text": "In January 2025 Bosnia and Herzegovina approves the Southern Interconnector, a gas pipeline to Croatia. An American company close to President Trump is involved. It would be the first real alternative to Russian gas."},
+   {"date": "2025-01", "view": "map", "sel": {"type": "link", "id": "l-nis-02"}, "title": "Sanctions on Serbia's oil company", "text": "In the same month the US puts sanctions on NIS, Serbia's oil company, because Russian companies own more than half of it. Serbia must choose between Russia's shares and its fuel supply."},
+   {"date": "2025-11", "view": "map", "sel": {"type": "link", "id": "l-bosnia-02"}, "title": "A pipe from the East", "text": "Republika Srpska, one of the two parts of the country, answers with the Eastern Interconnector, a link to Serbia. Through it, Russian gas and influence can stay in Bosnia and Herzegovina."},
+   {"date": "2025-12", "view": "map", "sel": {"type": "link", "id": "l-nis-05"}, "title": "Russia sells, but does not leave", "text": "Russia moves to sell its shares in NIS. A loyal buyer would let it keep control through contracts and management, and get around the sanctions."},
+   {"date": "2026-03", "view": "map", "sel": {"type": "link", "id": "l-bosnia-07"}, "title": "Türkiye holds the key", "text": "The TurkStream pipeline is now the only route for Russian gas to Europe. Türkiye extended its contract with Russia for one year only. If Türkiye closes the route, Russia loses the Balkans."}
   ]
  }
 ]

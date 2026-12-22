@@ -236,7 +236,7 @@
   "id": "e-eudep-01",
   "date": "2021",
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "russia",
@@ -346,7 +346,7 @@
   "id": "e-eudep-02",
   "date": "2022-05",
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "eu",
@@ -502,7 +502,7 @@
   "id": "e-blacksea-03",
   "date": "2025",
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "eu",
@@ -727,7 +727,7 @@
   "date": "2025-06",
   "date_text": "first half of 2025",
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "usa",
@@ -750,7 +750,7 @@
   "date": "2025-06",
   "date_text": "first half of 2025",
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "eu",
@@ -870,7 +870,7 @@
   "date": "2025-07",
   "place": [
    "US",
-   "BE"
+   "EU"
   ],
   "actors": [
    "usa",
@@ -988,7 +988,7 @@
   "id": "e-eudep-05",
   "date": "2025-10-23",
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "eu",
@@ -1173,31 +1173,6 @@
   ]
  },
  {
-  "id": "e-orban-08",
-  "date": "2026",
-  "date_text": "by April 2026",
-  "place": [
-   "RS"
-  ],
-  "actors": [
-   "mol",
-   "gazprom-neft",
-   "nis",
-   "serbia"
-  ],
-  "text": "MOL acquires a stake in Serbia's only oil refiner from Gazprom Neft, after US sanctions over its Russian ownership.",
-  "topic": "Energy as influence",
-  "status": "review",
-  "sources": [
-   {
-    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
-    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
-    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
-    "date": "2026-04-11"
-   }
-  ]
- },
- {
   "id": "e-fico-09",
   "date": "2026-01",
   "date_text": "after January 2026",
@@ -1224,7 +1199,7 @@
   "id": "e-eudep-06",
   "date": "2026-01-01",
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "eu",
@@ -1309,7 +1284,7 @@
   "id": "e-sktrump-06",
   "date": "2026-01-27",
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "eu",
@@ -1522,6 +1497,31 @@
   ]
  },
  {
+  "id": "e-orban-08",
+  "date": "2026-04",
+  "date_text": "by April 2026",
+  "place": [
+   "RS"
+  ],
+  "actors": [
+   "mol",
+   "gazprom-neft",
+   "nis",
+   "serbia"
+  ],
+  "text": "MOL acquires a stake in Serbia's only oil refiner from Gazprom Neft, after US sanctions over its Russian ownership.",
+  "topic": "Energy as influence",
+  "status": "review",
+  "sources": [
+   {
+    "id": "a975f431-be7d-4f51-98bd-0a8ebfee2387",
+    "title": "How Russian Oil Became the Financial Pillar of Orbán’s Rule?",
+    "url": "https://resurgamhub.org/analytics/europe/eu/yak-rosijska-nafta-stala-finansovim-fundamentom-rezhimu-orbana",
+    "date": "2026-04-11"
+   }
+  ]
+ },
+ {
   "id": "e-fico-11",
   "date": "2026-04-24",
   "place": [
@@ -1548,7 +1548,7 @@
   "id": "e-eudep-07",
   "date": "2026-04-25",
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "eu",
@@ -1757,7 +1757,7 @@
   "date": "2027-01-01",
   "planned": true,
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "eu",
@@ -1781,7 +1781,7 @@
   "date_text": "autumn 2027",
   "planned": true,
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "eu",
@@ -1813,7 +1813,7 @@
   "date_text": "end of 2027",
   "planned": true,
   "place": [
-   "BE"
+   "EU"
   ],
   "actors": [
    "eu",

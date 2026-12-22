@@ -111,19 +111,19 @@
   "id": "eu",
   "name": "European Union",
   "type": "organisation",
-  "country": "BE"
+  "country": "EU"
  },
  {
   "id": "european-commission",
   "name": "European Commission",
   "type": "organisation",
-  "country": "BE"
+  "country": "EU"
  },
  {
   "id": "european-parliament",
   "name": "European Parliament",
   "type": "organisation",
-  "country": "BE"
+  "country": "EU"
  },
  {
   "id": "cjeu",
